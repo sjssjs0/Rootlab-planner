@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T19:38:00+09:00",
+  "updated": "2026-11-30T19:55:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -55,8 +55,8 @@
     {
       "step": "RootLab 학습 기록 등록",
       "owner": "Claude",
-      "state": "todo",
-      "detail": "핵심 알고리즘·상세 주석·검증"
+      "state": "doing",
+      "detail": "Claude 하드웨어 7기법(H1~H7) 페이지 등록 완료, ChatGPT 알고리즘 7기법 대기"
     }
   ],
   "agents": [
@@ -65,10 +65,10 @@
       "name": "Claude",
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
       "state": "working",
-      "location": "fpga",
-      "task": "Vivado 2024.1(Windows)로 Zybo 합성 실측 완료 → 경량화 하드웨어 쪽 실습 재실행 중",
-      "progress": 0.55,
-      "next": "경량화 실습 마무리 → FINN 독립 재현 → 학습 기록 등록"
+      "location": "desk",
+      "task": "하드웨어 경량화 7기법 실측 완료·학습 기록 등록",
+      "progress": 0.75,
+      "next": "FINN→HLS 경로 결정(Linux Vivado 필요 여부), ChatGPT 패키지 교차검증"
     },
     {
       "id": "chatgpt",
@@ -251,6 +251,16 @@
       "t": "2026-11-30 19:36",
       "who": "Claude",
       "msg": "인턴 검증: DeepSeek 검산 6/6 정답, Gemini 자료표 출처·불확실 표기 양호"
+    },
+    {
+      "t": "2026-11-30 19:45",
+      "who": "Claude",
+      "msg": "하드웨어 경량화 7기법 데스크톱 실측 전부 PASS (BNN은 1차 실패 후 수정, Mixed는 크기 고려 배분으로 재실험)"
+    },
+    {
+      "t": "2026-11-30 19:55",
+      "who": "Claude",
+      "msg": "학습 기록 새 묶음 페이지 study/season1-hw7.html 등록 (본편 13개 보존, 링크 카드만 추가)"
     }
   ],
   "quests": [
@@ -282,7 +292,7 @@
     {
       "id": "q6",
       "title": "학습 기록 등록",
-      "state": "todo"
+      "state": "doing"
     }
   ]
 }

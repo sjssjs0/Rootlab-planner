@@ -1,0 +1,185 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H1-H7 하드웨어 경량화 · 학습 기록 · RootLab</title><style>
+:root {
+  --bg: #eef1f6; --card: #fff; --text: #1c2431; --muted: #6b7280;
+  --border: #e2e6ee; --accent: #c0392b; --accent2: #e74c3c;
+  --accent-soft: #fdecea; --ok: #16a34a; --warn: #d97706; --blue: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.header-title h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.header-title .sub { font-size: 12px; opacity: .9; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: none;
+  cursor: pointer; transition: all .15s; background: rgba(255,255,255,.18); color: #fff;
+}
+button:hover { background: rgba(255,255,255,.3); }
+button.primary { background: #fff; color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.4); }
+
+.dashboard { background: rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.progress-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #fff; width: 0%; transition: width .3s; border-radius: 4px; }
+
+nav.tabs {
+  display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto;
+  background: var(--bg); position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 14px; border-radius: 10px 10px 0 0; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 13px;
+  font-weight: 500; border: none; transition: all .15s;
+}
+.tab:hover { color: var(--text); background: rgba(255,255,255,.5); }
+.tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 -1px 3px rgba(0,0,0,.04); }
+.tab.add-btn { color: var(--blue); font-weight: bold; }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3 .num { background: var(--accent-soft); color: var(--accent); width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date], input[type=url], input[type=password], textarea, select {
+  width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 14px; background: #fafbfd; transition: all .15s; color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+textarea { resize: vertical; min-height: 60px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
+.checklist label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; color: var(--text); font-weight: 400; font-size: 14px; padding: 8px; border-radius: 8px; }
+.checklist label:hover { background: #f5f7fb; }
+.checklist input[type=checkbox] { margin: 4px 0 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+.lab-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+.lab-title { flex: 1; font-size: 18px; font-weight: 800; padding: 8px; border: none; border-bottom: 2px solid var(--border); background: transparent; border-radius: 0; min-width: 200px; }
+.lab-title:focus { border-bottom-color: var(--accent); box-shadow: none; }
+.status-select { width: auto; font-weight: bold; padding: 6px 10px; border-radius: 20px; }
+.status-준비중 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.status-컴파일완료 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.status-실행중 { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+.status-검증완료 { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+.warn-box { background: #fff7ed; border-left: 4px solid var(--warn); padding: 12px; border-radius: 8px; font-size: 13px; color: #9a3412; margin-bottom: 16px; }
+.info-box { background: #eff6ff; border-left: 4px solid var(--blue); padding: 12px; border-radius: 8px; font-size: 13px; color: #1e40af; margin-bottom: 16px; }
+
+.saved-badge { position: fixed; bottom: 16px; right: 16px; background: var(--ok); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none; z-index: 100; }
+.saved-badge.show { opacity: 1; transform: translateY(0); }
+
+.annot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin:12px 0}.annot>div{padding:12px;border-bottom:1px solid #dbe3ec;min-width:0}.annot .src{background:#14243a;color:#eaf2ff;font:13px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.annot .explain{background:#f1f6fb;color:#182b40;font-size:14px;line-height:1.75}.annot b{color:#17628b}.annot .src b{color:#8ed8ff}@media(max-width:680px){.annot{grid-template-columns:1fr}.annot .src{border-bottom:0}.annot .explain{margin-bottom:5px}}
+.card h2{font-size:19px;color:var(--accent)} .card h3{margin-top:20px} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} pre{white-space:pre-wrap;overflow-wrap:anywhere} .entry{display:block;padding:12px 0;border-bottom:1px solid var(--border)} .entry:last-child{border:0} .entry small{display:block;color:var(--muted)} .annot .src{background:#26313f} .annot .explain{background:#f5f7fb} .annot b{color:var(--accent)} .annot .src b{color:#ffb7ad}.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.keyword{background:var(--accent-soft);color:var(--accent);font-size:12px;padding:4px 9px;border-radius:14px}.keyword:hover,.keyword.selected{background:var(--accent);color:white}.study-entry[hidden]{display:none}.study-entry{scroll-margin-top:60px}</style><style>.copy-study-row{display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}.copy-study-btn{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-weight:600;min-height:44px}.copy-study-btn:hover{background:var(--accent);color:white}</style></head><body><header><div class="header-title"><h1>📚 RootLab · 학습 기록</h1><div class="sub">Engineering · Study Log</div></div></header><nav class="tabs"><a class="tab" href="../index.html">📊 실습 기록장</a><a class="tab active" href="index.html">📚 학습 기록</a></nav><main><section class="card" id="daily-summary"><h2>🎧 학습 요약 <small style="font-size:12px;color:var(--muted)">2026.11.30 저녁</small></h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button type="button" id="summary-play">▶ 듣기</button><button type="button" id="summary-stop">■ 정지</button><label style="display:inline-flex;align-items:center;gap:5px">속도 <select id="summary-rate"><option value="0.85">0.85배</option><option value="1" selected>1배</option><option value="1.2">1.2배</option></select></label></div><p id="summary-text">오늘 저녁에는 하드웨어 쪽 경량화 기법 일곱 가지를 데스크톱에서 직접 실행했습니다. 연산자 융합은 합성곱과 배치 정규화를 하나로 접어 메모리 왕복을 줄이고, 출력은 그대로입니다. 혼합 정밀도에서는 민감한 층만 보고 비트를 나누면 오히려 모델이 커질 수 있고, 층의 크기까지 함께 봐야 한다는 것을 확인했습니다. 저랭크 분해는 큰 행렬을 작은 두 행렬의 곱으로 바꿔 파라미터를 사분의 일로 줄여도 정확도가 유지되었습니다. 이진 신경망은 곱셈 대신 엑스노어와 팝카운트로 같은 내적을 계산합니다. 조기 종료는 쉬운 입력을 일찍 끝내 평균 연산량을 삼십 퍼센트로 줄였습니다. 메모리 타일링은 결과는 같지만 타일이 작을수록 버퍼는 줄고 다시 읽는 양은 늘어납니다. 마지막으로 같은 곱셈 누산 회로를 요시스와 비바도로 합성해 보니, 요시스는 디에스피를, 비바도는 룩업테이블을 썼습니다. 모든 결과는 클로드가 데스크톱에서 실제로 실행한 값입니다.</p><p id="summary-status" aria-live="polite" style="font-size:12px;color:var(--muted)">기기의 한국어 음성으로 읽어 줍니다.</p></section>
+<div class="card"><h2>AI 경량화 · FPGA Season 1 보강 — 하드웨어 경량화 7기법</h2><p>2026.11.30 저녁 · 7개 실습 · 한 페이지 연속 열람 · 작성 Claude</p><p><b>모든 수치는 Claude가 데스크톱(WSL Ubuntu-22.04, i7-7700, CPU)과 Windows Vivado 2024.1에서 실제 실행한 결과</b>다. MNIST 소형 모델·짧은 학습으로 경향을 확인한 값이며 최고 성능은 아니다. 코드는 발췌본이다. 알고리즘 쪽 7기법(해상도, 클래스 특화, NAS, MCUNet, Patch, SNN, 검출+추적)은 ChatGPT 담당으로 별도 등록 예정. <a href="index.html">← Season 1 본편(13개)</a></p><label>키워드 검색<input id="search" type="text" placeholder="예: BNN, Vivado, 융합"></label><div class="tagrow"><button class="keyword selected" data-key="">전체</button><button class="keyword" data-key="연산자융합">#연산자융합</button><button class="keyword" data-key="BatchNorm">#BatchNorm</button><button class="keyword" data-key="MixedPrecision">#MixedPrecision</button><button class="keyword" data-key="양자화">#양자화</button><button class="keyword" data-key="LowRank">#LowRank</button><button class="keyword" data-key="SVD">#SVD</button><button class="keyword" data-key="BNN">#BNN</button><button class="keyword" data-key="XNOR">#XNOR</button><button class="keyword" data-key="EarlyExit">#EarlyExit</button><button class="keyword" data-key="DynamicInference">#DynamicInference</button><button class="keyword" data-key="Tiling">#Tiling</button><button class="keyword" data-key="메모리">#메모리</button><button class="keyword" data-key="Vivado">#Vivado</button><button class="keyword" data-key="Yosys">#Yosys</button><button class="keyword" data-key="FPGA">#FPGA</button><button class="keyword" data-key="DSP">#DSP</button></div><p id="count" aria-live="polite">7개 실습</p></div>
+
+<article class="card study-entry" id="hw-1" data-tags="연산자융합 BatchNorm FPGA 메모리"><h2>H1 | 연산자 융합 (Conv + BatchNorm 접기)</h2><div class="tagrow"><button type="button" class="keyword" data-key="연산자융합">#연산자융합</button><button type="button" class="keyword" data-key="BatchNorm">#BatchNorm</button><button type="button" class="keyword" data-key="메모리">#메모리</button></div>
+<h3>실습 목적</h3><p>추론 때 Conv 뒤의 BatchNorm을 Conv 가중치에 미리 합쳐, 층 하나를 없애고 중간 결과의 메모리 왕복을 줄인다.</p>
+<h3>핵심 알고리즘</h3><p>추론 시 BN은 고정된 선형식 y = γ(x−μ)/√(σ²+ε) + β 이다. Conv 출력 x = W·a + b 에 대입하면 y = (sW)·a + s(b−μ) + β (s = γ/√(σ²+ε)) — 다시 하나의 Conv가 된다. 선형 연산 두 개를 곱해 하나로 만드는 것이 핵심.</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>s = bn.weight / torch.sqrt(bn.running_var + bn.eps)</div><div class="explain"><b>[1] </b>bn.weight는 γ(감마, 학습된 배율). running_var는 학습 중 누적한 분산 σ², eps(ε, epsilon)는 0으로 나누기 방지용 아주 작은 값. sqrt는 제곱근. s는 출력 채널마다 하나씩 있는 최종 배율(채널 수만큼의 벡터).</div>
+<div class="src"><b>[2] </b>f.weight.data = w * s[:, None, None, None]</div><div class="explain"><b>[2] </b>w는 Conv 가중치(출력채널, 입력채널, 3, 3). s[:, None, None, None]은 s를 (출력채널,1,1,1) 모양으로 늘려 broadcasting(자동 확장 곱)으로 출력채널마다 같은 배율을 곱한다. .data는 기울기 추적 없이 값만 바꾼다.</div>
+<div class="src"><b>[3] </b>f.bias.data = (b - bn.running_mean) * s + bn.bias</div><div class="explain"><b>[3] </b>running_mean은 μ(평균), bn.bias는 β(이동량). Conv의 원래 편향 b에서 평균을 빼고 배율을 곱한 뒤 β를 더하면 BN이 편향에 흡수된다. 이제 f 하나가 Conv+BN과 같은 일을 한다.</div></div>
+<h3>실행 결과와 합격 기준 (데스크톱 실측)</h3><p>MNIST 2,000장: 융합 전후 최대 절대오차 <b>4.77e-6</b>, top-1 일치 <b>100%</b>. 배치 256장 추론 20.74 ms → <b>17.25 ms</b>(CPU). BN 파라미터 192개 제거, 샘플당 중간 텐서 읽기·쓰기 약 147 KB 감소(계산값). 합격: 오차 1e-4 미만 그리고 top-1 100% → PASS.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① model.eval() 상태(running 통계 사용)에서 비교했는지 — train 모드면 BN이 배치 통계를 써서 등식이 깨진다. ② 오차만 보지 말고 top-1 일치까지. ③ 속도 수치는 CPU 기준이며 하드웨어 이득은 "메모리 접근 감소"로 따로 설명하는지.</p>
+<h3>연결</h3><p>FINN의 Streamline 단계(Season 1 실습 11)가 바로 이 원리로 BN·스케일을 임계값(MultiThreshold)에 흡수한다. 제어공학의 직렬 전달함수를 하나로 합치는 것과 같은 발상.</p></article>
+
+<article class="card study-entry" id="hw-2" data-tags="MixedPrecision 양자화 FPGA"><h2>H2 | Mixed Precision (층별 비트폭 차등)</h2><div class="tagrow"><button type="button" class="keyword" data-key="MixedPrecision">#MixedPrecision</button><button type="button" class="keyword" data-key="양자화">#양자화</button></div>
+<h3>실습 목적</h3><p>층마다 비트 수를 다르게 줘서, 같은 정확도에서 메모리를 더 줄인다. "어느 층을 낮출지"를 정하는 기준을 실험으로 확인한다.</p>
+<h3>핵심 알고리즘</h3><p>① 민감도 측정: 한 층만 2비트로 내렸을 때 정확도가 얼마나 떨어지는지. ② 배분: 민감도뿐 아니라 그 층의 파라미터 수(=메모리 기여)를 함께 본다. HAWQ 같은 방법이 민감도×크기를 쓰는 이유.</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>wb = [8]*4; wb[i] = 2; a = run(wb)</div><div class="explain"><b>[1] </b>wb(weight bits)는 4개 층(conv1, conv2, fc1, fc2)의 가중치 비트 목록. [8]*4는 [8,8,8,8]. i번째 층만 2비트로 바꾸고 run()으로 Brevitas QAT 학습·평가해 정확도 a를 얻는다.</div>
+<div class="src"><b>[2] </b>sens.append(uniform8_acc - a)</div><div class="explain"><b>[2] </b>sens(sensitivity, 민감도) = 8비트 기준 정확도 − 그 층만 2비트일 때 정확도. 클수록 그 층은 비트를 줄이면 안 되는 층.</div>
+<div class="src"><b>[3] </b>kb = sum(p*b for p, b in zip(P, wb)) / 8 / 1024</div><div class="explain"><b>[3] </b>P는 층별 가중치 개수 [144, 4608, 100352, 640]. zip은 두 목록을 짝지어 순회. 개수×비트 = 비트 수, /8 = 바이트, /1024 = KB. 모델 가중치 메모리.</div></div>
+<h3>실행 결과와 합격 기준 (데스크톱 실측, 1 epoch·시드 1개)</h3><p>민감도(2비트 시 하락): conv1 0.25%p, conv2 0.20%p, <b>fc1 1.05%p</b>, fc2 0.0%p.<br>
+• 균일 8비트: 96.80%, 103.3 KB · 균일 4비트: 95.90%, 51.6 KB<br>
+• 민감도만 보고 배분(4/2/8/2): 95.65%, <b>99.4 KB</b> — 가장 민감한 fc1이 전체 가중치의 95%라 8비트로 남기자 거의 줄지 않음 ✗<br>
+• 크기 고려(8/8/<b>4</b>/8): <b>96.70%, 54.3 KB</b> · 크기 고려(8/8/<b>2</b>/8): 95.75%, <b>29.8 KB</b><br>
+합격: 크기 고려 배분이 균일 4비트보다 작고 정확도 95% 초과 → PASS. 교훈: 민감도만이 아니라 "민감도 × 크기"로 배분해야 한다.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① 시드 1개·1 epoch 결과는 0.5%p 안쪽 차이를 판단하기 어렵다 — 시드 3개 평균 요구. ② KB 계산에 활성화 메모리가 빠졌는지 확인. ③ 하드웨어가 그 비트폭 조합을 실제로 지원하는지(FINN은 층별 다른 비트 지원, 일반 NPU는 8비트 고정이 많음).</p>
+<h3>연결</h3><p>Season 1 실습 5(W8A8·W4A4 QAT)의 확장. 장기목표 실습 22번. 구조설계의 "응력이 큰 부재만 두껍게"(BESO 위상최적화)와 같은 자원 배분 문제.</p></article>
+
+<article class="card study-entry" id="hw-3" data-tags="LowRank SVD 행렬연산"><h2>H3 | Low-rank 분해 (SVD)</h2><div class="tagrow"><button type="button" class="keyword" data-key="LowRank">#LowRank</button><button type="button" class="keyword" data-key="SVD">#SVD</button></div>
+<h3>실습 목적</h3><p>큰 완전연결층 W(64×1568)를 작은 두 행렬의 곱으로 바꿔 파라미터와 곱셈을 줄인다.</p>
+<h3>핵심 알고리즘</h3><p>SVD(Singular Value Decomposition, 특이값 분해) W = U·S·Vᵀ. 큰 특이값 r개만 남기면 W ≈ U_r · (S_r V_rᵀ). 파라미터 m×n → r×(m+n). 버린 특이값의 제곱합 비율이 "잃은 정보량".</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>U, S, Vh = torch.linalg.svd(W, full_matrices=False)</div><div class="explain"><b>[1] </b>linalg(linear algebra). U(64×64), S(특이값 64개, 큰 순), Vh(=Vᵀ, 64×1568). full_matrices=False는 필요한 크기만 계산(경제형 SVD).</div>
+<div class="src"><b>[2] </b>A.weight = diag(S[:r]) @ Vh[:r]; B.weight = U[:, :r]</div><div class="explain"><b>[2] </b>[:r]은 앞의 r개. diag는 대각행렬, @는 행렬곱. 첫 층 A(1568→r)가 S_r·V_rᵀ, 둘째 층 B(r→64)가 U_r. 입력은 A를 거쳐 r차원으로 좁아졌다가 B로 다시 64차원이 된다.</div>
+<div class="src"><b>[3] </b>energy = (S[:r]**2).sum() / (S**2).sum()</div><div class="explain"><b>[3] </b>남긴 특이값 제곱합 비율(에너지). 1에 가까울수록 원래 W를 잘 근사. 랭크를 줄이면 이 값이 떨어지고 정확도도 떨어지기 시작한다.</div></div>
+<h3>실행 결과와 합격 기준 (데스크톱 실측)</h3><p>원본 정확도 97.65%, fc1 파라미터 100,416. 랭크별(분해 직후 → 1 epoch 미세조정 후):<br>
+r=32: 52% 크기, 97.60% → 97.35% · <b>r=16: 26% 크기, 97.60% → 97.95%</b> · r=8: 13%, 82.15% → 97.40% · r=4: 6.5%, 70.90% → 93.80%<br>
+(r=64는 이 층에서 오히려 커짐: 64×(64+1568) &gt; 64×1568 — 랭크가 작은 쪽 차원 이상이면 분해 이득 없음)<br>
+합격: r=64 분해 직후 정확도 손실 0.2%p 이내, r=16 미세조정 후 95% 초과 → PASS.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① 파라미터 계산식 r(m+n)을 직접 검산(DeepSeek 검산 과제 4번과 같은 식). ② 미세조정 전 정확도도 보고했는지 — 미세조정이 다 해결한 것처럼 보일 수 있다. ③ 손익분기 랭크 r &lt; mn/(m+n) 확인.</p>
+<h3>연결</h3><p>CAE의 모드 축약(POD, 큰 모드만 남기기), 신호처리의 PCA와 같은 수학. 장기목표 실습 23번.</p></article>
+
+<article class="card study-entry" id="hw-4" data-tags="BNN XNOR 양자화 FPGA"><h2>H4 | BNN (이진 신경망, XNOR-popcount)</h2><div class="tagrow"><button type="button" class="keyword" data-key="BNN">#BNN</button><button type="button" class="keyword" data-key="XNOR">#XNOR</button></div>
+<h3>실습 목적</h3><p>가중치·활성화를 ±1로 만들면 곱셈이 비트 연산으로 바뀐다는 것을 직접 확인하고, 1비트 신경망을 학습한다.</p>
+<h3>핵심 알고리즘</h3><p>±1을 비트(+1→1, −1→0)로 쓰면 두 값의 곱은 "같으면 +1, 다르면 −1" = XNOR. N개 내적 = (같은 개수) − (다른 개수) = 2·popcount(XNOR) − N. popcount는 1의 개수 세기.</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>pop = bin(~(ab ^ wb) &amp; ((1 &lt;&lt; N) - 1)).count('1')</div><div class="explain"><b>[1] </b>ab, wb는 64개 ±1을 64비트 정수로 묶은 것. ^는 XOR(다르면 1), ~는 비트 반전 → XNOR(같으면 1). &amp;((1&lt;&lt;N)−1)은 하위 N비트만 남기는 마스크(반전 때 생긴 상위 비트 제거). bin(...).count('1')이 popcount.</div>
+<div class="src"><b>[2] </b>ok += int(2 * pop - N == int(a @ w))</div><div class="explain"><b>[2] </b>a @ w는 ±1 벡터의 진짜 내적. 비트 연산 결과 2·pop − N과 같으면 1점. 2,000번 무작위로 비교한다.</div>
+<div class="src"><b>[3] </b>qnn.QuantLinear(784, 256, weight_quant=SignedBinaryWeightPerTensorConst)</div><div class="explain"><b>[3] </b>Brevitas의 이진 가중치 양자화기. 순전파는 부호 함수(sign)로 ±1, 역전파는 STE(Straight-Through Estimator, 기울기를 그대로 통과)로 학습한다. 활성화도 SignedBinaryActPerTensorConst로 ±1.</div></div>
+<h3>실행 결과와 합격 기준 (데스크톱 실측)</h3><p>XNOR-popcount 등가성 <b>2000/2000</b>. 1비트 MLP(784-256-256-10, 입력 8비트) 5 epoch: MNIST <b>93.85%</b>. 가중치 268,800개 → 1비트 33.6 KB (FP32 1,075 KB의 1/32). 합격: 등가성 100% 그리고 정확도 85% 초과 → PASS.<br>
+<b>실패 기록:</b> 처음엔 bit_width=1 일반 정수 양자화기를 써서 값이 {−1, 0}이 되어 정확도 8.75%(찍기 수준)로 FAIL. 이진 전용 양자화기로 고쳐 통과.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① "1비트"라고 하면 실제 값이 ±1인지(0이 섞이지 않는지) 확인 — 이번 실패의 원인. ② 첫 층 입력·마지막 층을 몇 비트로 뒀는지. ③ 정확도가 10% 근처면 학습 실패(찍기)로 본다.</p>
+<h3>연결</h3><p>Season 1 실습 11의 FINN TFC-w1a1이 이 원리로 XnorPopcountMatMul로 변환된다. FPGA에서 곱셈기(DSP) 대신 LUT 몇 개로 내적을 계산하는 이유.</p></article>
+
+<article class="card study-entry" id="hw-5" data-tags="EarlyExit DynamicInference"><h2>H5 | Early Exit · Dynamic Inference</h2><div class="tagrow"><button type="button" class="keyword" data-key="EarlyExit">#EarlyExit</button><button type="button" class="keyword" data-key="DynamicInference">#DynamicInference</button></div>
+<h3>실습 목적</h3><p>쉬운 입력은 중간 출구에서 끝내고 어려운 입력만 끝까지 계산해, 입력에 따라 연산 경로가 달라지는(Dynamic) 추론의 평균 연산량을 측정한다.</p>
+<h3>핵심 알고리즘</h3><p>첫 블록 뒤에 작은 분류기(출구 1)를 달고 두 출구를 함께 학습한다(손실 = 0.5·출구1 + 출구2). 추론 때 출구 1의 최고 확률이 임계값 이상이면 거기서 끝낸다. 평균 연산량 = 공통부 + 출구1 + (안 끝난 비율)×나머지.</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>conf = e1.softmax(1).max(1).values</div><div class="explain"><b>[1] </b>e1은 출구 1의 점수(logits). softmax(1)은 클래스 축으로 확률 변환, max(1).values는 사진마다 가장 큰 확률 = 확신도(confidence).</div>
+<div class="src"><b>[2] </b>out = conf &gt;= th</div><div class="explain"><b>[2] </b>th(threshold)는 임계값. 확신도가 그 이상인 사진은 True = 여기서 종료. 임계값을 낮추면 더 많이 일찍 끝나 빨라지지만 오답 위험이 커진다.</div>
+<div class="src"><b>[3] </b>pred = torch.where(out, e1.argmax(1), e2.argmax(1))</div><div class="explain"><b>[3] </b>where(조건, A, B)는 조건이 True면 A, 아니면 B를 고른다. 일찍 끝난 사진은 출구 1의 답, 나머지는 최종 출구 e2의 답.</div>
+<div class="src"><b>[4] </b>avg = (mac_stem + mac_exit + (1 - frac) * mac_rest) / full</div><div class="explain"><b>[4] </b>frac은 일찍 끝난 비율. 모두 공통부(stem)와 출구 1은 계산하고, 남은 비율만 나머지(rest)를 계산한다. full은 원래 모델 전체 MAC.</div></div>
+<h3>실행 결과와 합격 기준 (데스크톱 실측)</h3><p>출구 1 단독 96.25%, 최종 단독 97.80%. 임계값별: 0.99 → 60% 조기 종료, 정확도 97.80%, 평균 연산 48.6% · <b>0.95 → 81% 종료, 97.80%, 30.4%</b> · 0.9 → 86%, 97.85%, 25.2% · 0.6 → 97%, 97.40%, 15.8%. 임계값 1.01(아무도 안 끝남)은 출구 1 비용 때문에 102.8% — 조기 종료가 없으면 오히려 손해. 합격: 평균 연산 70% 미만에서 정확도 97% 초과 → PASS.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① 평균 연산량에 출구 분류기 비용이 포함됐는지. ② 평균이 아니라 최악 지연(모든 입력이 끝까지 갈 때)도 보고했는지 — 실시간 시스템은 최악이 중요. ③ 기대값 계산은 DeepSeek 검산 5번 방식(Σ 비율×비용)으로 독립 검산.</p>
+<h3>연결</h3><p>Dynamic Inference의 가장 단순한 형태. 하드웨어에서는 분기 때문에 파이프라인 설계가 복잡해진다(FPGA 데이터플로우는 고정 경로 선호). 장기목표 실습 25번.</p></article>
+
+<article class="card study-entry" id="hw-6" data-tags="Tiling 메모리 FPGA"><h2>H6 | Memory Tiling (메모리 분할)</h2><div class="tagrow"><button type="button" class="keyword" data-key="Tiling">#Tiling</button><button type="button" class="keyword" data-key="메모리">#메모리</button></div>
+<h3>실습 목적</h3><p>온칩 메모리(BRAM/SRAM)에 다 안 들어가는 층을 타일로 나눠 계산해도 결과가 같은지, 타일 크기에 따라 버퍼 크기와 재읽기 양이 어떻게 바뀌는지 본다.</p>
+<h3>핵심 알고리즘</h3><p>출력 T×T 타일 하나를 만들려면 입력은 (T+2)×(T+2)가 필요하다(3×3 커널의 가장자리 헤일로 halo 1칸씩). 타일이 작을수록 버퍼는 작지만 겹치는 헤일로를 여러 번 읽는다.</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>tile = xp[:, :, i:i+T+2, j:j+T+2]</div><div class="explain"><b>[1] </b>xp는 가장자리를 0으로 1칸씩 덧댄(padding) 입력. 출력 (i, j)부터 T×T를 만들기 위해 입력은 T+2 크기로 잘라 온다. 이 +2가 헤일로.</div>
+<div class="src"><b>[2] </b>out[:, :, i:i+T, j:j+T] = F.conv2d(tile, w)</div><div class="explain"><b>[2] </b>잘라 온 타일만 합성곱해서 출력의 해당 칸에 채운다. padding 없이 계산하므로 (T+2)−2 = T 크기가 나온다.</div>
+<div class="src"><b>[3] </b>buf = 4 * (C*(T+2)**2 + K*T*T + K*C*9)</div><div class="explain"><b>[3] </b>온칩에 동시에 있어야 할 것: 입력 타일 + 출력 타일 + 가중치, ×4바이트(float32). 이 값이 FPGA BRAM 용량보다 작아야 한다.</div></div>
+<h3>실행 결과와 합격 기준 (데스크톱 실측, conv3×3 C=32 K=64 56×56)</h3><p>모든 타일 크기에서 전체 합성곱과 최대오차 ≤ 5e-5 (float32 합산 순서 차이). T=56(통째) 버퍼 1,276.5 KB, 재읽기 1.07배 · T=28 380.5 KB, 1.15배 · T=14 153.0 KB, 1.31배 · <b>T=8 100.5 KB, 1.56배</b> · T=4 80.5 KB, 2.25배. Zybo Z7-20(xc7z020)의 BRAM은 약 4.9 Mb(BRAM36 140개 × 36 Kb ≈ 630 KB)라 통째로는 못 올리고 T≤28부터 들어간다. 합격: 모든 타일 오차 1e-3 미만 → PASS.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① 타일 경계에서 헤일로 누락이 없는지는 "전체 결과와 비교"로만 확인 가능 — 일부 칸만 비교하면 놓친다. ② 버퍼 계산에 가중치 크기를 넣었는지(종종 빠짐). ③ INT8이면 ×4 대신 ×1.</p>
+<h3>연결</h3><p>장기목표 실습 17(타일링+융합)·26(Patch-based Inference, MCUNetV2)의 기초. CFD 영역 분할(domain decomposition)의 고스트 셀과 헤일로가 같은 개념.</p></article>
+
+<article class="card study-entry" id="hw-7" data-tags="Vivado Yosys FPGA DSP"><h2>H7 | 같은 회로, 다른 합성 도구 (Yosys vs Vivado)</h2><div class="tagrow"><button type="button" class="keyword" data-key="Vivado">#Vivado</button><button type="button" class="keyword" data-key="Yosys">#Yosys</button><button type="button" class="keyword" data-key="DSP">#DSP</button></div>
+<h3>실습 목적</h3><p>Season 1 실습 13의 INT8 MAC·4-lane dot product 베릴로그를 Zybo Z7-20 칩(xc7z020clg400-1)에 실제 Vivado로 합성·배치배선하고, Yosys 결과와 비교한다.</p>
+<h3>핵심 알고리즘</h3><p>합성 도구는 곱셈을 DSP48E1(전용 곱셈기)로 할지 LUT(논리 블록)로 할지 스스로 정한다. 8×8비트 같은 작은 곱셈은 도구마다 판단이 다르다. 배치배선 후 타이밍 여유(WNS, Worst Negative Slack)가 양수면 목표 클럭을 만족한다.</p>
+<h3>핵심 코드만 보기</h3><div class="annot">
+<div class="src"><b>[1] </b>synth_design -top dot4_int8 -part xc7z020clg400-1 -mode out_of_context</div><div class="explain"><b>[1] </b>Vivado Tcl 명령. -top은 최상위 모듈, -part는 Zybo의 FPGA 칩 번호. out_of_context(OOC)는 입출력 핀 배치 없이 모듈만 합성(블록 단위 자원 측정용).</div>
+<div class="src"><b>[2] </b>create_clock -period 10.000 [get_ports clk]</div><div class="explain"><b>[2] </b>clk 포트에 주기 10 ns(=100 MHz) 클럭 제약을 건다. 이 기준으로 타이밍을 검사한다.</div>
+<div class="src"><b>[3] </b>opt_design; place_design; route_design</div><div class="explain"><b>[3] </b>최적화 → 배치(어느 위치의 부품을 쓸지) → 배선(선 연결). 실제 칩에 가까운 자원·타이밍은 이 뒤에 나온다.</div>
+<div class="src"><b>[4] </b>synth_xilinx -family xc7 -top dot4_int8</div><div class="explain"><b>[4] </b>비교 대상인 Yosys 명령. 같은 7-series 계열로 합성하지만 배치배선은 하지 않는다(자원 추정만).</div></div>
+<h3>실행 결과와 합격 기준 (실측)</h3><p>
+• <b>Yosys 0.71</b>(WSL): dot4 = DSP48E1 4, LUT2 32, CARRY4 8, FF 32 · mac = DSP48E1 1, LUT2 1<br>
+• <b>Vivado 2024.1</b>(Windows, 배치배선 후): dot4 = <b>LUT 325, DSP 0</b>, FF 32 · mac = <b>LUT 93, DSP 0</b>, FF 32<br>
+• Vivado 타이밍 100 MHz: WNS +7.18 ns(dot4), +7.16 ns(mac) → 충족. 전력 추정 동적 4 mW / 1 mW(OOC 추정치)<br>
+같은 곱셈을 Yosys는 DSP로, Vivado는 LUT로 매핑했다. Zybo 기준 사용률은 둘 다 1% 미만. 합격: 두 도구 모두 오류 없이 완료, Vivado 타이밍 충족 → PASS.</p>
+<h3>AI 엔지니어에게 맡겼을 때 검증</h3><p>① "자원 사용량"이 합성 직후인지 배치배선 후인지 확인. ② OOC 타이밍·전력은 입출력 경로가 빠진 추정치(Vivado도 경고를 냄). ③ DSP를 꼭 쓰게 하려면 (* use_dsp = "yes" *) 속성으로 강제해 비교할 수 있다 — 다음 실험 후보. ④ Yosys 결과를 Vivado 실측처럼 보고하지 않는지.</p>
+<h3>연결</h3><p>Season 1 실습 12(Verilog 테스트벤치)·13(Yosys 합성)의 후속. FINN 추정치(LUT 11,171) vs Vivado 실측 비교로 이어질 다음 단계. 장기목표 "Zybo FPGA에서 MAC 회로 설계와 HDL 합성 결과 비교"의 첫 실측.</p></article>
+
+<div class="card"><h2>원본 코드 및 상세 자료</h2><p>실습 스크립트·결과 JSON·Vivado 리포트: 데스크톱 E:\ai_fpga_setup (lw14/, vivado/out/), 드라이브 환경설정체크/AI_FPGA_경량화_환경/보충검증. 인턴 교차검증: DeepSeek 연산량 검산 6/6 일치(Claude 정답표 대조), Gemini 기법 자료표(출처·불확실 표기).</p></div>
+</main><script>const entries=[...document.querySelectorAll('.study-entry')],search=document.getElementById('search');let tag='';function filter(){const q=search.value.trim().toLowerCase();let n=0;entries.forEach(e=>{const ok=(!tag||e.dataset.tags.split(' ').includes(tag)||[...e.querySelectorAll('[data-key]')].some(b=>b.dataset.key===tag))&&(!q||e.textContent.toLowerCase().includes(q));e.hidden=!ok;if(ok)n++});document.getElementById('count').textContent=n+'개 실습';document.querySelectorAll('.keyword').forEach(b=>b.classList.toggle('selected',b.dataset.key===tag))}document.querySelectorAll('.keyword').forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.key?'':b.dataset.key;filter();window.scrollTo({top:0,behavior:'smooth'})}));search.addEventListener('input',filter);</script><script>(()=>{const play=document.getElementById('summary-play'),stop=document.getElementById('summary-stop'),status=document.getElementById('summary-status');if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){play.disabled=true;stop.disabled=true;status.textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}const synth=window.speechSynthesis;let active=null;play.addEventListener('click',()=>{synth.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('summary-text').textContent);active=u;u.lang='ko-KR';u.rate=Number(document.getElementById('summary-rate').value);const v=synth.getVoices().find(v=>v.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;u.onstart=()=>{if(active===u)status.textContent='재생 중'};u.onend=()=>{if(active===u)status.textContent='재생 완료'};u.onerror=()=>{if(active===u)status.textContent='음성 재생 실패: 기기의 한국어 음성 설정을 확인하세요.'};synth.speak(u)});stop.addEventListener('click',()=>{active=null;synth.cancel();status.textContent='정지됨'});window.addEventListener('pagehide',()=>synth.cancel())})();</script><script>(()=>{const c=document.getElementById("count");if(!c)return;const fix=()=>{const vis=[...document.querySelectorAll(".study-entry")].filter(e=>!e.hidden);const n=vis.filter(e=>!e.classList.contains("supplement")).length,m=vis.length-n;const t=n+"개 실습"+(m?" · 보충 "+m:"");if(c.textContent!==t)c.textContent=t};new MutationObserver(fix).observe(c,{childList:true,characterData:true,subtree:true});fix()})();</script><script>(()=>{document.querySelectorAll('article.study-entry').forEach(article=>{const row=document.createElement('div');row.className='copy-study-row';const btn=document.createElement('button');btn.type='button';btn.className='copy-study-btn';btn.textContent='📋 이 실습 전체 복사';row.append(btn);article.append(row);btn.addEventListener('click',async()=>{const clone=article.cloneNode(true);clone.querySelectorAll('button,.copy-study-row,script,style').forEach(e=>e.remove());const text=clone.textContent;const holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:800px;white-space:normal';holder.append(clone);document.body.append(holder);const content=clone.innerText.trim()||text.trim();holder.remove();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(content)}else{const ta=document.createElement('textarea');ta.value=content;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(ta);ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('copy')}btn.textContent='✓ 복사 완료'}catch(e){btn.textContent='복사 실패 · 다시 시도'}setTimeout(()=>{btn.textContent='📋 이 실습 전체 복사'},2200)})})})();</script></body></html>
