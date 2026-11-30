@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T22:40:53+09:00",
+  "updated": "2026-11-30T23:55:00+09:00",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -13,26 +13,26 @@
     {
       "step": "ONNX·QONNX 변환",
       "owner": "ChatGPT",
-      "state": "done",
-      "detail": "Claude VM에서 재현 검증 13/13 PASS"
+      "state": "doing",
+      "detail": "ChatGPT 신규 TFC-w1a1 Brevitas 학습·양자화→QONNX export(opset13)→cleanup 검증; 과거 13/13 PASS는 신규 모델 검증이 아님"
     },
     {
       "step": "FINN 그래프 변환·폴딩",
-      "owner": "ChatGPT",
+      "owner": "Claude",
       "state": "doing",
-      "detail": "환경 복원 및 HLS 직전 변환·폴딩 재실행 필요 — 실제 성공 미확인 — 착수, 실행 미검증"
+      "detail": "WSL FINN→Windows Vivado/Vitis 2024.2 브리지, HLS·비트스트림은 Claude 담당; 데스크톱 FINN 설치 보고, 모델 변환 검증 별도"
     },
     {
       "step": "인수인계 패키지",
       "owner": "ChatGPT",
       "state": "doing",
-      "detail": "AI_FPGA_Handoff/ 01~08 + README·STATUS·SHA256 — 착수, 실행 미검증"
+      "detail": "ChatGPT 전달: model.onnx + 입력/양자화·정확도 메모 + 입력/Brevitas 출력 npy + 선택 folding.json → E:\\ai_fpga_setup\\finn_bridge\\inbox. 실제 생성·전송 미완료"
     },
     {
-      "step": "Vivado 2022.2 설치",
+      "step": "Windows Vivado/Vitis 2024.2 통일",
       "owner": "Claude",
       "state": "doing",
-      "detail": "데스크톱 D:에 Vivado·Vitis·Vitis HLS 2024.1(Windows) 설치돼 있음 확인(실측). FINN 0.10.1 자동흐름용 Linux Vivado는 별도 판단 필요"
+      "detail": "소장님 결정: Windows 2024.2만 사용, Linux Vivado 미설치. 기존 2024.1 실측과 신규 2024.2 준비는 구분"
     },
     {
       "step": "HLS·RTL 생성/시뮬레이션",
@@ -73,12 +73,12 @@
     {
       "id": "chatgpt",
       "name": "ChatGPT",
-      "role": "클라우드 담당 · 학습/경량화/FINN",
+      "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
       "state": "working",
       "location": "desk",
-      "task": "FINN 환경 복원 준비 · HLS 직전 인수인계 · 알고리즘 7개",
+      "task": "TFC-w1a1 QONNX(opset13) 인수인계 준비 및 검증 환경 확인",
       "progress": 0.4,
-      "next": "키트 접근 및 의존성 확인 → 변환·폴딩 검증"
+      "next": "버전 고정(데스크톱 제공) 및 Python 3.12 환경에서 QONNX cleanup 검증. 현재 실행 미검증"
     },
     {
       "id": "gemini",
@@ -266,6 +266,11 @@
       "t": "2026-11-30 22:40",
       "who": "ChatGPT",
       "msg": "소장님 제안 안건 추가. 구직자가 AI와 협업해 수행할 수 있는 업무를 정리하면 기업 AI 채용관이 심사하고, AI가 출제한 오프라인 시험으로 AI 활용 능력과 한계를 보완하는 능력을 평가하는 채용앱. 시장성·경쟁 서비스·엑시트 가능성 검토 예정."
+    },
+    {
+      "t": "2026-11-30 23:55",
+      "who": "ChatGPT",
+      "msg": "역할 경계 수정: ChatGPT Brevitas→QONNX(opset13), Claude FINN→비트스트림. 고정 버전 수령. 소장님 목표 폐기 규칙 거절·원리 설명 보류 기록. 클라우드 Python3.13.5, Brevitas/QONNX 미설치 — 실행 검증 미완료."
     }
   ],
   "quests": [
