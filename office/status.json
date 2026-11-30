@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T19:55:00+09:00",
-  "updated_by": "Claude",
+  "updated": "2026-11-30T22:40:53+09:00",
+  "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -87,7 +87,7 @@
       "state": "idle",
       "location": "coffee",
       "task": "과제 A 제출(NAS·MCUNet·Patch·SNN 자료표) — Claude 1차 확인: 출처·불확실 표기 양호",
-      "progress": 1.0,
+      "progress": 1,
       "next": "다음 회의"
     },
     {
@@ -97,7 +97,7 @@
       "state": "idle",
       "location": "whiteboard",
       "task": "과제 B 제출(연산량 검산 6문항) — Claude 정답표와 6/6 일치",
-      "progress": 1.0,
+      "progress": 1,
       "next": "다음 회의"
     }
   ],
@@ -261,6 +261,11 @@
       "t": "2026-11-30 19:55",
       "who": "Claude",
       "msg": "학습 기록 새 묶음 페이지 study/season1-hw7.html 등록 (본편 13개 보존, 링크 카드만 추가)"
+    },
+    {
+      "t": "2026-11-30 22:40",
+      "who": "ChatGPT",
+      "msg": "소장님 제안 안건 추가. 구직자가 AI와 협업해 수행할 수 있는 업무를 정리하면 기업 AI 채용관이 심사하고, AI가 출제한 오프라인 시험으로 AI 활용 능력과 한계를 보완하는 능력을 평가하는 채용앱. 시장성·경쟁 서비스·엑시트 가능성 검토 예정."
     }
   ],
   "quests": [
@@ -293,6 +298,11 @@
       "id": "q6",
       "title": "학습 기록 등록",
       "state": "doing"
+    },
+    {
+      "id": "q7",
+      "title": "AI 채용앱 시장성·경쟁사·엑시트 검토",
+      "state": "todo"
     }
   ]
 }
