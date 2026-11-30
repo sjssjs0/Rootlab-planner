@@ -99,7 +99,7 @@ canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering:
     <div id="officeWrap"><canvas id="office"></canvas></div>
     <div class="hint">← 사무실을 좌우로 밀어서 보세요 →</div>
   </section>
-  <section class="card quest-board" id="owner-today"><div class="quest-sign"><span aria-hidden="true">◆</span><h2>오늘 QUEST</h2><span aria-hidden="true">◆</span></div><div class="quest-paper"><div class="quest-date">ROOTLAB GUILD · 2026.11.30</div><p class="quest-intro">소장님의 퇴근 후 연구소 임무</p><ol><li data-quest-id="q1"><span class="quest-number">01</span><span>회의: AI 세션 복구, FPGA 인수인계, 역할 분담·교차 검증, 공동 편집 및 설치 안전 합의</span></li><li data-quest-id="q2"><span class="quest-number">02</span><span>데스크톱 켜기, Claude 작업 프롬프트 전달</span></li><li data-quest-id="q3"><span class="quest-number">03</span><span>E 드라이브 WSL·경량화·FINN·RTL 환경 설치 및 테스트 범위 확인</span></li><li data-quest-id="q4"><span class="quest-number">04</span><span>Vivado/Vitis 2022.2 준비 및 AMD 로그인</span></li><li data-quest-id="q5"><span class="quest-number">05</span><span>경량화 14가지 실습, 결과 교차 검증</span></li><li data-quest-id="q6"><span class="quest-number">06</span><span>RootLab 학습 기록 등록 및 표시 확인</span></li></ol><a class="quest-link" href="https://docs.google.com/document/d/1GN3oJsoLz8v6ANiPuvbR4Ix6ICCs1jZO_hGmU5oA1Rc/edit">▸ 퀘스트 상세 문서</a><button type="button" id="quest-copy" class="quest-link">📋 QUEST 전체 복사</button><p class="quest-note">미착수: 원문 · 진행 중: 한 줄 · 검증 완료: 두 줄</p><p class="quest-note">Drive 문서 기준 · 자동 동기화 아님</p></div></section>
+  <section class="card quest-board" id="owner-today"><div class="quest-sign"><span aria-hidden="true">◆</span><h2>오늘 QUEST</h2><span aria-hidden="true">◆</span></div><div class="quest-paper"><div class="quest-date">ROOTLAB GUILD</div><p class="quest-intro">소장님의 퇴근 후 연구소 임무</p><ol></ol><a class="quest-link" href="https://docs.google.com/document/d/1GN3oJsoLz8v6ANiPuvbR4Ix6ICCs1jZO_hGmU5oA1Rc/edit">▸ 퀘스트 상세 문서</a><button type="button" id="quest-copy" class="quest-link">📋 QUEST 전체 복사</button><p class="quest-note">미착수: 원문 · 진행 중: 한 줄 · 검증 완료: 두 줄</p><p class="quest-note">Drive 문서 기준 · 자동 동기화 아님</p></div></section>
   <section class="card">
     <h2>작업 흐름 (인수인계 파이프라인) <span class="meta" id="updated"></span></h2>
     <div class="pipeline" id="pipeline"></div>
@@ -408,7 +408,18 @@ function frame(now) {
 // ---------- 상황판(HTML) ----------
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function renderBoard(d) {
-  document.querySelectorAll('#owner-today [data-quest-id]').forEach(li=>{const s=(d.quests||[]).find(q=>q.id===li.dataset.questId)?.state;li.dataset.state=['doing','done'].includes(s)?s:'todo';});
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul'}).format(new Date());
+  const board = document.getElementById('owner-today');
+  board.querySelector('.quest-date').textContent = 'ROOTLAB GUILD · ' + today.replaceAll('-', '.');
+  const list = board.querySelector('ol');
+  if (Array.isArray(d.quests)) {
+    const quests = d.quests.filter(q => q.state !== 'done' || d.questDate === today);
+    list.innerHTML = quests.map((q, i) =>
+      '<li data-quest-id="' + esc(q.id) + '" data-state="' + esc(q.state) + '"><span class="quest-number">' +
+      String(i + 1).padStart(2, '0') + '</span><span>' + esc(q.detail || q.title) + '</span></li>'
+    ).join('');
+    board.querySelector('.quest-intro').textContent = quests.length ? '소장님의 퇴근 후 연구소 임무' : '오늘 등록된 임무가 없습니다.';
+  }
   document.getElementById('projectLine').textContent = d.project || '';
   document.getElementById('updated').textContent = '갱신: ' + (d.updated || '-') + (d.updated_by ? ' · ' + d.updated_by : '');
   document.getElementById('pipeline').innerHTML = (d.pipeline || []).map((s, i) =>
@@ -436,5 +447,5 @@ async function load() {
 
 resize(); load(); setInterval(load, 60000); requestAnimationFrame(frame);
 </script>
-<script>(()=>{const b=document.getElementById('quest-copy');b.addEventListener('click',async()=>{const lines=[...document.querySelectorAll('#owner-today li')].map((li,i)=>{const s=li.dataset.state;return (i+1)+'. '+li.lastElementChild.textContent+' ['+(s==='done'?'검증 완료':s==='doing'?'진행 중':'미착수')+']'});const value=['오늘 QUEST · 2026.11.30',...lines].join('\n');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy')}b.textContent='✓ 복사 완료'}catch(e){b.textContent='복사 실패 · 다시 시도'}setTimeout(()=>b.textContent='📋 QUEST 전체 복사',2000)})})();</script></body>
+<script>(()=>{const b=document.getElementById('quest-copy');b.addEventListener('click',async()=>{const lines=[...document.querySelectorAll('#owner-today li')].map((li,i)=>{const s=li.dataset.state;return (i+1)+'. '+li.lastElementChild.textContent+' ['+(s==='done'?'검증 완료':s==='doing'?'진행 중':'미착수')+']'});const value=[document.querySelector('#owner-today .quest-date').textContent.replace('ROOTLAB GUILD', '오늘 QUEST'),...lines].join('\n');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy')}b.textContent='✓ 복사 완료'}catch(e){b.textContent='복사 실패 · 다시 시도'}setTimeout(()=>b.textContent='📋 QUEST 전체 복사',2000)})})();</script></body>
 </html>
