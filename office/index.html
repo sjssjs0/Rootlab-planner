@@ -51,6 +51,7 @@ canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering:
 .b-todo, .b-idle { background: #eef2f7; color: #475569; }
 .b-waiting { background: #e0ecff; color: #1d4ed8; }
 .b-offline, .b-off { background: #e5e7eb; color: #374151; }
+.b-limit { background: #ede9fe; color: #5b21b6; }
 .b-blocked { background: #fde2e2; color: #b91c1c; }
 .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .agent { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
@@ -111,7 +112,7 @@ const FALLBACK = {"updated":"(내장 기본값)","project":"AI 경량화 → FPG
  {"id":"gemini","name":"Gemini","role":"자료 조사","state":"idle","location":"coffee","task":"대기","progress":0},
  {"id":"deepseek","name":"DeepSeek","role":"계산 검토","state":"idle","location":"whiteboard","task":"대기","progress":0}],"log":[]};
 
-const STATE_KO = {off:"퇴근", working:"작업 중", doing:"진행 중", waiting:"대기", idle:"쉬는 중", offline:"오프라인", done:"완료", todo:"예정", blocked:"막힘"};
+const STATE_KO = {limit:"사용량 제한(취침)", off:"퇴근", working:"작업 중", doing:"진행 중", waiting:"대기", idle:"쉬는 중", offline:"오프라인", done:"완료", todo:"예정", blocked:"막힘"};
 
 // ---------- 픽셀 사무실 ----------
 const W = 320, H = 192;                 // 논리 해상도(픽셀아트 기준)
@@ -219,6 +220,10 @@ function drawBackground() {
   // 화분
   const plant = (x, y) => { r(x, y, 10, 8, '#b5643a'); r(x - 2, y - 10, 14, 10, '#3f8f4a'); r(x + 2, y - 14, 6, 6, '#56a85f'); };
   plant(8, 102); plant(222, 102); plant(4, 176);
+  // 야전침대 (사용량 제한 걸린 AI가 자는 곳)
+  r(24, 178, 2, 8, '#55606b'); r(70, 178, 2, 8, '#55606b'); r(30, 182, 1, 5, '#55606b'); r(64, 182, 1, 5, '#55606b');
+  r(22, 172, 52, 7, '#4f6b3a'); r(22, 172, 52, 1, '#6b8c4f'); r(22, 178, 52, 1, '#3c5229');
+  r(24, 168, 11, 6, '#f2efe6'); r(25, 169, 9, 1, '#ffffff');
   // 러그
   r(110, 160, 30, 20, '#b85450'); r(112, 162, 26, 16, '#c96a5f');
   bg = off;
@@ -312,6 +317,21 @@ function drawDynamic(now) {
     if (a.state === 'offline' || a.state === 'off') { R(x + 14, y, 16, 9, '#111'); continue; }
     if (on) for (let i = 0; i < 4; i++) R(x + 16, y + 1 + i * 2, 3 + ((i * 7 + Math.floor(t * 3)) % 11), 1, '#57e389');
   }
+  // 야전침대: limit 상태 AI들
+  const sleepers = agents.filter(a => a.state === 'limit');
+  if (sleepers.length) {
+    const L0 = sleepers[0].look;
+    R(34, 167, 32, 7, '#7d8fb3'); R(34, 167, 32, 1, '#93a5c8');          // 담요
+    R(26, 166, 7, 6, L0.skin); R(26, 165, 7, 2, L0.hair); R(28, 169, 2, 1, '#333'); R(31, 169, 1, 1, '#333');
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 6px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const zz = Math.floor(t * 1.5) % 3; ctx.fillText('z', 33, 162 - zz); if (zz > 0) ctx.fillText('Z', 38, 158 - zz);
+    ctx.font = 'bold 5px sans-serif';
+    sleepers.forEach((a, i) => {
+      const nm = a.name + ' 💤', tw = ctx.measureText(nm).width + 4, ty = 176 - (sleepers.length - 1 - i) * 8;
+      R(78, ty - 3.5, Math.ceil(tw), 7, a.look.tag); ctx.fillStyle = '#fff'; ctx.fillText(nm, 80, ty);
+    });
+    ctx.fillStyle = '#5b21b6'; ctx.font = '4px sans-serif'; ctx.fillText('사용량 제한', 24, 188);
+  }
   // Zybo LED
   const ledOn = Math.floor(t * 2) % 2;
   R(166, 52, 2, 1, ledOn ? '#ff4d4d' : '#5a1a1a'); R(169, 52, 2, 1, ledOn ? '#5a1a1a' : '#4dff88');
@@ -352,7 +372,7 @@ function frame(now) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0);
   ctx.setTransform(S, 0, 0, S, 0, 0);
   drawDynamic(now);
-  const all = (boss ? agents.concat([boss]) : agents).filter(a => a.state !== 'off');
+  const all = (boss ? agents.concat([boss]) : agents).filter(a => a.state !== 'off' && a.state !== 'limit');
   all.forEach(a => a.update(dt, now));
   all.slice().sort((a, b) => a.y - b.y).forEach(a => {
     ctx.save(); ctx.translate(a.x, a.y); ctx.scale(CS, CS); ctx.translate(-a.x, -a.y);
