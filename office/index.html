@@ -50,7 +50,7 @@ canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering:
 .b-doing, .b-working { background: #ffedd5; color: #9a3412; }
 .b-todo, .b-idle { background: #eef2f7; color: #475569; }
 .b-waiting { background: #e0ecff; color: #1d4ed8; }
-.b-offline { background: #e5e7eb; color: #374151; }
+.b-offline, .b-off { background: #e5e7eb; color: #374151; }
 .b-blocked { background: #fde2e2; color: #b91c1c; }
 .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .agent { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
@@ -111,7 +111,7 @@ const FALLBACK = {"updated":"(내장 기본값)","project":"AI 경량화 → FPG
  {"id":"gemini","name":"Gemini","role":"자료 조사","state":"idle","location":"coffee","task":"대기","progress":0},
  {"id":"deepseek","name":"DeepSeek","role":"계산 검토","state":"idle","location":"whiteboard","task":"대기","progress":0}],"log":[]};
 
-const STATE_KO = {working:"작업 중", doing:"진행 중", waiting:"대기", idle:"쉬는 중", offline:"오프라인", done:"완료", todo:"예정", blocked:"막힘"};
+const STATE_KO = {off:"퇴근", working:"작업 중", doing:"진행 중", waiting:"대기", idle:"쉬는 중", offline:"오프라인", done:"완료", todo:"예정", blocked:"막힘"};
 
 // ---------- 픽셀 사무실 ----------
 const W = 320, H = 192;                 // 논리 해상도(픽셀아트 기준)
@@ -309,7 +309,7 @@ function drawDynamic(now) {
   for (const [id, x, y] of screens) {
     const a = byId(id); if (!a) continue;
     const on = a.state === 'working' || (a.state === 'waiting' && Math.floor(t) % 2 === 0);
-    if (a.state === 'offline') { R(x + 14, y, 16, 9, '#111'); continue; }
+    if (a.state === 'offline' || a.state === 'off') { R(x + 14, y, 16, 9, '#111'); continue; }
     if (on) for (let i = 0; i < 4; i++) R(x + 16, y + 1 + i * 2, 3 + ((i * 7 + Math.floor(t * 3)) % 11), 1, '#57e389');
   }
   // Zybo LED
@@ -352,13 +352,20 @@ function frame(now) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0);
   ctx.setTransform(S, 0, 0, S, 0, 0);
   drawDynamic(now);
-  const all = boss ? agents.concat([boss]) : agents;
+  const all = (boss ? agents.concat([boss]) : agents).filter(a => a.state !== 'off');
   all.forEach(a => a.update(dt, now));
   all.slice().sort((a, b) => a.y - b.y).forEach(a => {
     ctx.save(); ctx.translate(a.x, a.y); ctx.scale(CS, CS); ctx.translate(-a.x, -a.y);
     a.draw(now); ctx.restore();
   });
   drawBubble(all, now);
+  const h = (new Date().getUTCHours() + 9) % 24;
+  const allOff = agents.length && agents.every(a => a.state === 'off');
+  if (allOff || h >= 23 || h < 7) {
+    ctx.fillStyle = 'rgba(20,24,60,.45)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(allOff ? '모두 퇴근했어요 · 내일 봬요' : '밤이에요 · 불 꺼진 연구소', W / 2, H / 2);
+  }
   requestAnimationFrame(frame);
 }
 

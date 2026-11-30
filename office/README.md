@@ -14,8 +14,14 @@
 5. 커밋 메시지: `office: <이름> <한 줄 요약>`
 
 ## 값
-- state: `working` 작업 중 · `waiting` 대기 · `idle` 쉬는 중 · `offline` 오프라인 · `blocked` 막힘 (pipeline은 `done` · `doing` · `todo` · `blocked`)
+- state: `working` 작업 중 · `waiting` 대기 · `idle` 쉬는 중 · `offline` 오프라인(자리에서 졸음) · `off` 퇴근(사무실에서 사라짐) · `blocked` 막힘
+- 모두 `off`이거나 한국시간 23~7시면 사무실 불이 어두워진다. (pipeline은 `done` · `doing` · `todo` · `blocked`)
 - location: `desk` 자기 책상 · `fpga` FPGA 실험대 · `handoff` 인수인계함 · `whiteboard` 화이트보드 · `meeting` 회의 테이블 · `coffee` 커피 · `server` 서버(드라이브/GitHub)
+
+## 연결 현황 (2026-11-30)
+- Claude: GitHub 쓰기 연결됨 → 직접 갱신
+- ChatGPT: 이 저장소에 학습 기록을 등록한 적 있음 → 이 README 규칙대로 직접 갱신 가능(확인 필요)
+- Gemini·DeepSeek: 저장소 연결 없음 → 소장님이나 다른 AI가 대신 기록
 
 ## 원칙
 - 실제로 한 일만 `done`. 예정·추정은 `todo`/`doing`이고 detail에 "미확인"을 적는다.
