@@ -26,11 +26,17 @@ header h1 { margin: 0; font-size: 20px; }
 header .sub { font-size: 12px; opacity: .9; }
 header a { color: #fff; font-size: 13px; text-decoration: none; background: rgba(255,255,255,.18); padding: 6px 12px; border-radius: 8px; }
 header a:hover { background: rgba(255,255,255,.3); }
-main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 14px 16px; }
 .card h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .meta { font-size: 12px; color: var(--muted); font-weight: 400; }
 #officeWrap { background: #2b2233; border-radius: 10px; overflow: hidden; line-height: 0; }
+@media (max-width: 700px) {
+  #officeWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #officeWrap canvas { width: 680px; max-width: none; }
+  .hint { display: block !important; }
+}
+.hint { display: none; font-size: 12px; color: var(--muted); margin-top: 6px; }
 canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 .pipeline { display: flex; flex-wrap: wrap; gap: 6px; }
 .step { flex: 1 1 140px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; background: #f8fafc; position: relative; }
@@ -77,6 +83,7 @@ canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering:
   <section class="card">
     <h2>연구소 사무실 <span class="meta" id="dataSrc"></span></h2>
     <div id="officeWrap"><canvas id="office"></canvas></div>
+    <div class="hint">← 사무실을 좌우로 밀어서 보세요 →</div>
   </section>
   <section class="card">
     <h2>작업 흐름 (인수인계 파이프라인) <span class="meta" id="updated"></span></h2>
@@ -109,10 +116,14 @@ const STATE_KO = {working:"작업 중", doing:"진행 중", waiting:"대기", id
 // ---------- 픽셀 사무실 ----------
 const W = 320, H = 192;                 // 논리 해상도(픽셀아트 기준)
 const cv = document.getElementById('office'), ctx = cv.getContext('2d');
-let S = 3;
+let S = 3, CS = 1;   // CS: 캐릭터·이름표 배율(모바일에서 크게)
 function resize() {
-  const w = document.getElementById('officeWrap').clientWidth || 960;
+  const wrap = document.getElementById('officeWrap');
+  const mobile = window.innerWidth <= 700;
+  CS = mobile ? 1.6 : 1;
+  const w = mobile ? 680 : (wrap.clientWidth || 960);
   S = Math.max(2, Math.ceil(w * (window.devicePixelRatio || 1) / W));
+  if (mobile) requestAnimationFrame(() => { wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) * 0.35; });
   cv.width = W * S; cv.height = H * S;
   ctx.imageSmoothingEnabled = false;
   bg = null;
@@ -325,9 +336,12 @@ function drawBubble(all, now) {
   if (now % 4000 > 3400) return;                       // 말풍선 사이 짧은 쉼
   const txt = a.task.length > 26 ? a.task.slice(0, 25) + '…' : a.task;
   ctx.font = '5px sans-serif'; const bw = Math.ceil(ctx.measureText(txt).width) + 6;
-  const bx = Math.round(Math.min(Math.max(a.x - bw / 2, 2), W - bw - 2)), by = Math.round(a.y) - 40;
-  R(bx - 1, by - 1, bw + 2, 11, '#cfd6de'); R(bx, by, bw, 9, '#ffffff'); R(Math.round(a.x) - 1, by + 9, 3, 2, '#ffffff');
+  const ax = Math.min(Math.max(a.x, bw * CS / 2 + 2), W - bw * CS / 2 - 2), ay = a.y - 40 * CS;
+  ctx.save(); ctx.translate(ax, ay); ctx.scale(CS, CS); ctx.translate(-ax, -ay);
+  const bx = Math.round(ax - bw / 2), by = Math.round(ay);
+  R(bx - 1, by - 1, bw + 2, 11, '#cfd6de'); R(bx, by, bw, 9, '#ffffff'); R(Math.round(ax) - 1, by + 9, 3, 2, '#ffffff');
   ctx.fillStyle = '#1c2431'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + 3, by + 4.8);
+  ctx.restore();
 }
 
 let last = performance.now();
@@ -340,7 +354,10 @@ function frame(now) {
   drawDynamic(now);
   const all = boss ? agents.concat([boss]) : agents;
   all.forEach(a => a.update(dt, now));
-  all.slice().sort((a, b) => a.y - b.y).forEach(a => a.draw(now));
+  all.slice().sort((a, b) => a.y - b.y).forEach(a => {
+    ctx.save(); ctx.translate(a.x, a.y); ctx.scale(CS, CS); ctx.translate(-a.x, -a.y);
+    a.draw(now); ctx.restore();
+  });
   drawBubble(all, now);
   requestAnimationFrame(frame);
 }
