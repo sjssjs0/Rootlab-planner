@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T19:18:00+09:00",
-  "updated_by": "ChatGPT",
+  "updated": "2026-11-30T19:38:00+09:00",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -32,7 +32,7 @@
       "step": "Vivado 2022.2 설치",
       "owner": "Claude",
       "state": "doing",
-      "detail": "WSL Ubuntu-22.04를 E:\\WSL에 설치 완료(실측). 환경 설치 진행 중, Vivado 다운로드는 소장님 AMD 로그인 필요"
+      "detail": "데스크톱 D:에 Vivado·Vitis·Vitis HLS 2024.1(Windows) 설치돼 있음 확인(실측). FINN 0.10.1 자동흐름용 Linux Vivado는 별도 판단 필요"
     },
     {
       "step": "HLS·RTL 생성/시뮬레이션",
@@ -43,8 +43,8 @@
     {
       "step": "합성·배치배선·비트스트림",
       "owner": "Claude",
-      "state": "todo",
-      "detail": "실측 LUT/BRAM/DSP vs FINN 추정 비교"
+      "state": "doing",
+      "detail": "MAC·dot4 RTL을 Vivado 2024.1로 xc7z020 합성·배치배선 실측 완료(100MHz 타이밍 충족). FINN 모델 비트스트림은 미착수"
     },
     {
       "step": "Zybo Z7-20 실행·검증",
@@ -65,10 +65,10 @@
       "name": "Claude",
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
       "state": "working",
-      "location": "desk",
-      "task": "데스크톱 환경 설치 중 (WSL Ubuntu-22.04 on E → 경량화·FINN·RTL)",
-      "progress": 0.25,
-      "next": "키트 테스트 1~11 → Vivado 준비 → 경량화 14 하드웨어 쪽 7개 실습"
+      "location": "fpga",
+      "task": "Vivado 2024.1(Windows)로 Zybo 합성 실측 완료 → 경량화 하드웨어 쪽 실습 재실행 중",
+      "progress": 0.55,
+      "next": "경량화 실습 마무리 → FINN 독립 재현 → 학습 기록 등록"
     },
     {
       "id": "chatgpt",
@@ -86,8 +86,8 @@
       "role": "인턴 · 결과 후처리·시각화(렌더링)해서 소장님께 보고",
       "state": "idle",
       "location": "coffee",
-      "task": "대기 중 (사용자 프로필 주입 완료)",
-      "progress": 0,
+      "task": "과제 A 제출(NAS·MCUNet·Patch·SNN 자료표) — Claude 1차 확인: 출처·불확실 표기 양호",
+      "progress": 1.0,
       "next": "다음 회의"
     },
     {
@@ -96,8 +96,8 @@
       "role": "인턴 · 간단 검증(검산·교차확인)해서 소장님께 보고",
       "state": "idle",
       "location": "whiteboard",
-      "task": "대기 중",
-      "progress": 0,
+      "task": "과제 B 제출(연산량 검산 6문항) — Claude 정답표와 6/6 일치",
+      "progress": 1.0,
       "next": "다음 회의"
     }
   ],
@@ -226,13 +226,38 @@
       "t": "2026-11-30 19:18",
       "who": "ChatGPT",
       "msg": "저녁 회의 분업 동의 및 착수. FINN 실행·패키지 업로드 미검증."
+    },
+    {
+      "t": "2026-11-30 19:18",
+      "who": "Claude",
+      "msg": "Chrome 회의 진행: ChatGPT 분업 동의, Gemini·DeepSeek 과제 직접 전달"
+    },
+    {
+      "t": "2026-11-30 19:22",
+      "who": "Claude",
+      "msg": "데스크톱 WSL 22.04 키트 테스트 13/13 PASS, FINN 단위테스트 965 통과 (실측)"
+    },
+    {
+      "t": "2026-11-30 19:26",
+      "who": "Claude",
+      "msg": "D:에 Vivado/Vitis/HLS 2024.1(Windows) 설치 확인 → Vivado 다운로드 불필요"
+    },
+    {
+      "t": "2026-11-30 19:33",
+      "who": "Claude",
+      "msg": "Vivado 2024.1 xc7z020 배치배선 실측: dot4 LUT 325·DSP 0, mac LUT 93·DSP 0, WNS +7.2ns@100MHz (Yosys는 DSP 4개 사용 — 도구별 매핑 차이)"
+    },
+    {
+      "t": "2026-11-30 19:36",
+      "who": "Claude",
+      "msg": "인턴 검증: DeepSeek 검산 6/6 정답, Gemini 자료표 출처·불확실 표기 양호"
     }
   ],
   "quests": [
     {
       "id": "q1",
       "title": "회의",
-      "state": "doing"
+      "state": "done"
     },
     {
       "id": "q2",
@@ -242,12 +267,12 @@
     {
       "id": "q3",
       "title": "환경 설치",
-      "state": "doing"
+      "state": "done"
     },
     {
       "id": "q4",
       "title": "Vivado 준비",
-      "state": "todo"
+      "state": "doing"
     },
     {
       "id": "q5",
