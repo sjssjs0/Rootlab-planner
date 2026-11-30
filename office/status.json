@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T17:07:26+09:00",
-  "updated_by": "ChatGPT",
+  "updated": "2026-11-30T17:10:00+09:00",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -83,7 +83,7 @@
     {
       "id": "gemini",
       "name": "Gemini",
-      "role": "회의 참여 · 자료 조사",
+      "role": "인턴 · 자료 조사 (회의 때 기록)",
       "state": "idle",
       "location": "coffee",
       "task": "대기 중 (사용자 프로필 주입 완료)",
@@ -93,7 +93,7 @@
     {
       "id": "deepseek",
       "name": "DeepSeek",
-      "role": "회의 참여 · 계산 검토",
+      "role": "인턴 · 계산 검토 (회의 때 기록)",
       "state": "idle",
       "location": "whiteboard",
       "task": "대기 중",
@@ -146,6 +146,11 @@
       "t": "2026-11-30 17:07",
       "who": "ChatGPT",
       "msg": "상황판 갱신 연결 검증 완료; FINN 재실행 및 인수인계 대기"
+    },
+    {
+      "t": "2026-11-30 17:09",
+      "who": "소장님",
+      "msg": "운영 방식 결정: 실시간 갱신은 Claude·ChatGPT, Gemini·DeepSeek는 회의 때 기록 + 1시간 분량 과제"
     }
   ]
 }
