@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>학습 기록 · RootLab</title><style>
+:root {
+  --bg: #eef1f6; --card: #fff; --text: #1c2431; --muted: #6b7280;
+  --border: #e2e6ee; --accent: #c0392b; --accent2: #e74c3c;
+  --accent-soft: #fdecea; --ok: #16a34a; --warn: #d97706; --blue: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.header-title h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.header-title .sub { font-size: 12px; opacity: .9; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: none;
+  cursor: pointer; transition: all .15s; background: rgba(255,255,255,.18); color: #fff;
+}
+button:hover { background: rgba(255,255,255,.3); }
+button.primary { background: #fff; color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.4); }
+
+.dashboard { background: rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.progress-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #fff; width: 0%; transition: width .3s; border-radius: 4px; }
+
+nav.tabs {
+  display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto;
+  background: var(--bg); position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 14px; border-radius: 10px 10px 0 0; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 13px;
+  font-weight: 500; border: none; transition: all .15s;
+}
+.tab:hover { color: var(--text); background: rgba(255,255,255,.5); }
+.tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 -1px 3px rgba(0,0,0,.04); }
+.tab.add-btn { color: var(--blue); font-weight: bold; }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3 .num { background: var(--accent-soft); color: var(--accent); width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date], input[type=url], input[type=password], textarea, select {
+  width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 14px; background: #fafbfd; transition: all .15s; color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+textarea { resize: vertical; min-height: 60px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
+.checklist label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; color: var(--text); font-weight: 400; font-size: 14px; padding: 8px; border-radius: 8px; }
+.checklist label:hover { background: #f5f7fb; }
+.checklist input[type=checkbox] { margin: 4px 0 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+.lab-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+.lab-title { flex: 1; font-size: 18px; font-weight: 800; padding: 8px; border: none; border-bottom: 2px solid var(--border); background: transparent; border-radius: 0; min-width: 200px; }
+.lab-title:focus { border-bottom-color: var(--accent); box-shadow: none; }
+.status-select { width: auto; font-weight: bold; padding: 6px 10px; border-radius: 20px; }
+.status-준비중 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.status-컴파일완료 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.status-실행중 { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+.status-검증완료 { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+.warn-box { background: #fff7ed; border-left: 4px solid var(--warn); padding: 12px; border-radius: 8px; font-size: 13px; color: #9a3412; margin-bottom: 16px; }
+.info-box { background: #eff6ff; border-left: 4px solid var(--blue); padding: 12px; border-radius: 8px; font-size: 13px; color: #1e40af; margin-bottom: 16px; }
+
+.saved-badge { position: fixed; bottom: 16px; right: 16px; background: var(--ok); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none; z-index: 100; }
+.saved-badge.show { opacity: 1; transform: translateY(0); }
+
+.annot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin:12px 0}.annot>div{padding:12px;border-bottom:1px solid #dbe3ec;min-width:0}.annot .src{background:#14243a;color:#eaf2ff;font:13px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.annot .explain{background:#f1f6fb;color:#182b40;font-size:14px;line-height:1.75}.annot b{color:#17628b}.annot .src b{color:#8ed8ff}@media(max-width:680px){.annot{grid-template-columns:1fr}.annot .src{border-bottom:0}.annot .explain{margin-bottom:5px}}
+.card h2{font-size:19px;color:var(--accent)} .card h3{margin-top:20px} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} pre{white-space:pre-wrap;overflow-wrap:anywhere} .entry{display:block;padding:12px 0;border-bottom:1px solid var(--border)} .entry:last-child{border:0} .entry small{display:block;color:var(--muted)} .annot .src{background:#26313f} .annot .explain{background:#f5f7fb} .annot b{color:var(--accent)} .annot .src b{color:#ffb7ad}</style></head><body><header><div class="header-title"><h1>📚 RootLab · 학습 기록</h1><div class="sub">Engineering · Study Log</div></div></header><nav class="tabs"><a class="tab" href="../index.html">📊 실습 기록장</a><a class="tab active" href="index.html">📚 학습 기록</a></nav><main><div class="card"><h2>AI 경량화 · FPGA Season 1</h2><p style="color:var(--muted)">2026.11.30 · AI / FPGA · 13개 실습</p><p>Claude 오프라인 키트의 원본 코드와 JSON 결과를 대조한 학습 자료. 13/13 PASS는 Claude 기록이며 독립 재실행이나 FPGA 보드 실측은 아니다. 핵심 코드는 발췌본으로 단독 실행용이 아니다.</p><a class="entry" href="lab-01.html">01 | CNN 학습과 추론 →</a><a class="entry" href="lab-02.html">02 | YOLO 객체 검출 →</a><a class="entry" href="lab-03.html">03 | 컬러 이미지 분류 →</a><a class="entry" href="lab-04.html">04 | 구조적 가지치기 →</a><a class="entry" href="lab-05.html">05 | 양자화 인식 학습 →</a><a class="entry" href="lab-06.html">06 | 지식 증류 →</a><a class="entry" href="lab-07.html">07 | Winograd 합성곱 →</a><a class="entry" href="lab-08.html">08 | Depthwise + Pointwise →</a><a class="entry" href="lab-09.html">09 | ONNX와 QONNX 변환 →</a><a class="entry" href="lab-10.html">10 | 런타임 수치 검증 →</a><a class="entry" href="lab-11.html">11 | FINN 하드웨어 그래프 →</a><a class="entry" href="lab-12.html">12 | INT8 MAC과 RTL 검증 →</a><a class="entry" href="lab-13.html">13 | Yosys 논리 합성 →</a></div><div class="card"><h2>TinyML & MCU 최적화 · 다음 시즌</h2><p style="color:var(--muted)">예정 · 아직 실습하지 않음</p><div class="entry">14. 입력 해상도별 정확도·속도 비교</div><div class="entry">15. 특정 물체 전용 YOLO 경량화</div><div class="entry">16. NAS 및 MCUNet</div><div class="entry">17. 메모리 타일링과 연산자 융합</div><div class="entry">18. CMSIS-NN ARM 최적화</div><div class="entry">19. STM32 CPU INT8 추론</div><div class="entry">20. STM32 NPU YOLO 추론</div><div class="entry">21. YOLO + Optical Flow + 칼만 필터</div><div class="entry">22. Mixed Precision</div><div class="entry">23. Low-rank 행렬 분해</div><div class="entry">24. BNN 및 비트 연산</div><div class="entry">25. Early Exit 및 Dynamic Inference</div><div class="entry">26. Patch-based Inference</div><div class="entry">27. SNN 저전력 추론</div><div class="entry">28. FPGA·MCU·NPU·GPU 비교</div></div></main></body></html>
