@@ -14,8 +14,8 @@
 5. 커밋 메시지: `office: <이름> <한 줄 요약>`
 
 ## 값
-- state: `working` 작업 중 · `waiting` 대기 · `idle` 쉬는 중 · `offline` 오프라인(자리에서 졸음) · `off` 퇴근(사무실에서 사라짐) · `limit` 사용량 제한(야전침대에서 취침, 이름이 침대 옆에 표시) · `blocked` 막힘
-- 모두 `off`이거나 한국시간 23~7시면 사무실 불이 어두워진다. (pipeline은 `done` · `doing` · `todo` · `blocked`)
+- state: `working` 작업 중 · `waiting` 대기 · `idle` 쉬는 중 · `offline` 오프라인(자리에서 졸음) · `off` 퇴근(사무실에서 사라짐) · `limit` 사용량 제한(야전침대에서 취침, 이름이 침대 옆에 표시) · `handoff` 인수인계 대기(**빨간 글자**, `waiting_for`에 누구를 기다리는지 적기) · `blocked` 막힘
+- 모두 `off`이거나 한국시간 23~7시면 사무실 불이 어두워진다. (pipeline은 `done` · `doing` · `todo` · `blocked` · `handoff`=인수인계 대기, 빨간 글자)
 - location: `desk` 자기 책상 · `fpga` FPGA 실험대 · `handoff` 인수인계함 · `whiteboard` 화이트보드 · `meeting` 회의 테이블 · `coffee` 커피 · `server` 서버(드라이브/GitHub)
 
 ## 연결 현황 (2026-11-30)

@@ -52,6 +52,9 @@ canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering:
 .b-waiting { background: #e0ecff; color: #1d4ed8; }
 .b-offline, .b-off { background: #e5e7eb; color: #374151; }
 .b-limit { background: #ede9fe; color: #5b21b6; }
+.b-handoff { background: #fde2e2; color: #c0392b; }
+.red { color: #c0392b !important; font-weight: 700; }
+.step.handoff { background: #fff1f0; border-color: #ffb7ad; }
 .b-blocked { background: #fde2e2; color: #b91c1c; }
 .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .agent { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
@@ -112,7 +115,7 @@ const FALLBACK = {"updated":"(내장 기본값)","project":"AI 경량화 → FPG
  {"id":"gemini","name":"Gemini","role":"자료 조사","state":"idle","location":"coffee","task":"대기","progress":0},
  {"id":"deepseek","name":"DeepSeek","role":"계산 검토","state":"idle","location":"whiteboard","task":"대기","progress":0}],"log":[]};
 
-const STATE_KO = {limit:"사용량 제한(취침)", off:"퇴근", working:"작업 중", doing:"진행 중", waiting:"대기", idle:"쉬는 중", offline:"오프라인", done:"완료", todo:"예정", blocked:"막힘"};
+const STATE_KO = {handoff:"인수인계 대기", limit:"사용량 제한(취침)", off:"퇴근", working:"작업 중", doing:"진행 중", waiting:"대기", idle:"쉬는 중", offline:"오프라인", done:"완료", todo:"예정", blocked:"막힘"};
 
 // ---------- 픽셀 사무실 ----------
 const W = 320, H = 192;                 // 논리 해상도(픽셀아트 기준)
@@ -291,6 +294,7 @@ class Agent {
     // 상태 아이콘
     if (sleeping) { ctx.fillStyle = '#fff'; ctx.font = 'bold 6px sans-serif'; ctx.fillText('z', x + 13, y - 1 - (Math.floor(t * 2) % 3)); }
     if (this.state === 'working' && !this.walking) { R(x + 12, y + 2, 2, 2, Math.floor(t * 3) % 2 ? '#ffd84d' : '#ff9f43'); }
+    if (this.state === 'handoff') { R(x + 12, y - 1, 3, 1, '#c0392b'); R(x + 13, y, 1, 2, '#c0392b'); R(x + 12, y + 2, 3, 1, '#c0392b'); }
     if (this.state === 'blocked') { ctx.fillStyle = '#ff5252'; ctx.font = 'bold 7px sans-serif'; ctx.fillText('!', x + 13, y + 1); }
   }
 }
@@ -341,7 +345,7 @@ function drawDynamic(now) {
   const p = data.pipeline || [];
   const n = Math.max(p.length, 1), w = 22 / n;
   p.forEach((s, i) => {
-    const col = s.state === 'done' ? '#22c55e' : s.state === 'doing' ? (Math.floor(t * 2) % 2 ? '#f59e0b' : '#b45309') : s.state === 'blocked' ? '#ef4444' : '#334155';
+    const col = s.state === 'done' ? '#22c55e' : s.state === 'doing' ? (Math.floor(t * 2) % 2 ? '#f59e0b' : '#b45309') : (s.state === 'blocked' || s.state === 'handoff') ? '#ef4444' : '#334155';
     R(200 + i * w, 18, Math.max(1, w - 0.5), 4, col);
   });
   ctx.fillStyle = '#9fd3f0'; ctx.font = '4px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -360,7 +364,7 @@ function drawBubble(all, now) {
   ctx.save(); ctx.translate(ax, ay); ctx.scale(CS, CS); ctx.translate(-ax, -ay);
   const bx = Math.round(ax - bw / 2), by = Math.round(ay);
   R(bx - 1, by - 1, bw + 2, 11, '#cfd6de'); R(bx, by, bw, 9, '#ffffff'); R(Math.round(ax) - 1, by + 9, 3, 2, '#ffffff');
-  ctx.fillStyle = '#1c2431'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + 3, by + 4.8);
+  ctx.fillStyle = a.state === 'handoff' ? '#c0392b' : '#1c2431'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + 3, by + 4.8);
   ctx.restore();
 }
 
@@ -395,11 +399,11 @@ function renderBoard(d) {
   document.getElementById('projectLine').textContent = d.project || '';
   document.getElementById('updated').textContent = '갱신: ' + (d.updated || '-') + (d.updated_by ? ' · ' + d.updated_by : '');
   document.getElementById('pipeline').innerHTML = (d.pipeline || []).map((s, i) =>
-    `<div class="step ${esc(s.state)}"><b>${i + 1}. ${esc(s.step)}</b><span class="badge b-${esc(s.state)}">${esc(STATE_KO[s.state] || s.state)}</span> <span class="own">${esc(s.owner)}</span><div class="own">${esc(s.detail || '')}</div></div>`).join('') || '<span class="meta">파이프라인 정보 없음</span>';
+    `<div class="step ${esc(s.state)}"><b>${i + 1}. ${esc(s.step)}</b><span class="badge b-${esc(s.state)}">${esc(STATE_KO[s.state] || s.state)}</span> <span class="own">${esc(s.owner)}</span><div class="own${s.state === 'handoff' ? ' red' : ''}">${esc(s.detail || '')}</div></div>`).join('') || '<span class="meta">파이프라인 정보 없음</span>';
   document.getElementById('agents').innerHTML = (d.agents || []).map(a => {
     const L = LOOK[a.id] || LOOK.boss, pr = Math.round((a.progress || 0) * 100);
     return `<div class="agent"><div class="top"><span class="dot" style="background:${L.tag}"></span><span class="name">${esc(a.name)}</span><span class="badge b-${esc(a.state)}">${esc(STATE_KO[a.state] || a.state)}</span></div>
-      <div class="role">${esc(a.role || '')}</div><div class="task">${esc(a.task || '')}</div>
+      <div class="role">${esc(a.role || '')}</div><div class="task${a.state === 'handoff' ? ' red' : ''}">${a.state === 'handoff' ? '⏳ ' : ''}${esc(a.task || '')}${a.waiting_for ? ' — ' + esc(a.waiting_for) + '의 인수인계 대기' : ''}</div>
       <div class="bar"><i style="width:${pr}%"></i></div><div class="next">다음: ${esc(a.next || '-')} · ${pr}%</div></div>`;
   }).join('');
   document.getElementById('log').innerHTML = (d.log || []).slice().reverse().slice(0, 12).map(l =>
