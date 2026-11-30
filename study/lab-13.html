@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>13 | Yosys 논리 합성 · RootLab</title><style>
+:root {
+  --bg: #eef1f6; --card: #fff; --text: #1c2431; --muted: #6b7280;
+  --border: #e2e6ee; --accent: #c0392b; --accent2: #e74c3c;
+  --accent-soft: #fdecea; --ok: #16a34a; --warn: #d97706; --blue: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.header-title h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.header-title .sub { font-size: 12px; opacity: .9; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: none;
+  cursor: pointer; transition: all .15s; background: rgba(255,255,255,.18); color: #fff;
+}
+button:hover { background: rgba(255,255,255,.3); }
+button.primary { background: #fff; color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.4); }
+
+.dashboard { background: rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.progress-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #fff; width: 0%; transition: width .3s; border-radius: 4px; }
+
+nav.tabs {
+  display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto;
+  background: var(--bg); position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 14px; border-radius: 10px 10px 0 0; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 13px;
+  font-weight: 500; border: none; transition: all .15s;
+}
+.tab:hover { color: var(--text); background: rgba(255,255,255,.5); }
+.tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 -1px 3px rgba(0,0,0,.04); }
+.tab.add-btn { color: var(--blue); font-weight: bold; }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3 .num { background: var(--accent-soft); color: var(--accent); width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date], input[type=url], input[type=password], textarea, select {
+  width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 14px; background: #fafbfd; transition: all .15s; color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+textarea { resize: vertical; min-height: 60px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
+.checklist label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; color: var(--text); font-weight: 400; font-size: 14px; padding: 8px; border-radius: 8px; }
+.checklist label:hover { background: #f5f7fb; }
+.checklist input[type=checkbox] { margin: 4px 0 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+.lab-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+.lab-title { flex: 1; font-size: 18px; font-weight: 800; padding: 8px; border: none; border-bottom: 2px solid var(--border); background: transparent; border-radius: 0; min-width: 200px; }
+.lab-title:focus { border-bottom-color: var(--accent); box-shadow: none; }
+.status-select { width: auto; font-weight: bold; padding: 6px 10px; border-radius: 20px; }
+.status-준비중 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.status-컴파일완료 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.status-실행중 { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+.status-검증완료 { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+.warn-box { background: #fff7ed; border-left: 4px solid var(--warn); padding: 12px; border-radius: 8px; font-size: 13px; color: #9a3412; margin-bottom: 16px; }
+.info-box { background: #eff6ff; border-left: 4px solid var(--blue); padding: 12px; border-radius: 8px; font-size: 13px; color: #1e40af; margin-bottom: 16px; }
+
+.saved-badge { position: fixed; bottom: 16px; right: 16px; background: var(--ok); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none; z-index: 100; }
+.saved-badge.show { opacity: 1; transform: translateY(0); }
+
+.annot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin:12px 0}.annot>div{padding:12px;border-bottom:1px solid #dbe3ec;min-width:0}.annot .src{background:#14243a;color:#eaf2ff;font:13px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.annot .explain{background:#f1f6fb;color:#182b40;font-size:14px;line-height:1.75}.annot b{color:#17628b}.annot .src b{color:#8ed8ff}@media(max-width:680px){.annot{grid-template-columns:1fr}.annot .src{border-bottom:0}.annot .explain{margin-bottom:5px}}
+.card h2{font-size:19px;color:var(--accent)} .card h3{margin-top:20px} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} pre{white-space:pre-wrap;overflow-wrap:anywhere} .entry{display:block;padding:12px 0;border-bottom:1px solid var(--border)} .entry:last-child{border:0} .entry small{display:block;color:var(--muted)} .annot .src{background:#26313f} .annot .explain{background:#f5f7fb} .annot b{color:var(--accent)} .annot .src b{color:#ffb7ad}</style></head><body><header><div class="header-title"><h1>📚 RootLab · 학습 기록</h1><div class="sub">Engineering · Study Log</div></div></header><nav class="tabs"><a class="tab" href="../index.html">📊 실습 기록장</a><a class="tab active" href="index.html">📚 학습 기록</a></nav><main><div class="card"><a href="index.html">← 전체 학습 기록</a><p style="color:var(--muted);font-size:13px">2026.11.30 · AI / FPGA</p><p>Claude 오프라인 키트의 원본 코드와 JSON 결과를 대조한 학습 자료. 13/13 PASS는 Claude 기록이며 독립 재실행이나 FPGA 보드 실측은 아니다. 핵심 코드는 발췌본으로 단독 실행용이 아니다.</p><h2>13 | Yosys 논리 합성</h2><h3>핵심 알고리즘</h3><p>RTL을 7시리즈 FPGA의 DSP, LUT, 캐리체인 및 플립플롭으로 기술 매핑한다.</p><h3>기존 검증과 합격 기준</h3><p>dot4 DSP48E1 4개, CARRY4 8개, LUT2 32개, FDRE 32개. MAC DSP 1개. PASS는 Yosys 종료 성공 기준.</p><h3>AI 엔지니어 인수 검증</h3><p>자원 수를 명시적 assert로 확인하고 합성 후 등가성, Vivado 타이밍과 실제 배치배선 검증. 비트스트림 생성과는 다르다.</p><h3>핵심 코드만 보기</h3><div class="annot"><div class="src"><b>[1] </b>synth_xilinx -family xc7 -top dot4_int8</div><div class="explain"><b>[1] </b>synth_xilinx는 Yosys의 Xilinx 대상 합성 명령. -family xc7은 7시리즈 기술 매핑, -top dot4_int8은 최상위 모듈 선택. RTL을 DSP·LUT·레지스터 등으로 매핑하지만 배치배선은 하지 않는다.</div><div class="src"><b>[2] </b>stat</div><div class="explain"><b>[2] </b>stat은 합성된 설계의 셀 종류와 개수를 출력한다. DSP48E1은 곱셈·누산 자원, CARRY4는 캐리 체인, LUT2는 2입력 논리표, FDRE는 플립플롭. 통계 출력만으로 타이밍이나 기능 등가성이 보장되지는 않는다.</div></div><p>7시리즈 FPGA 자원으로 매핑하고 자원 통계를 확인한다. (출처: rtl/synth_zybo.ys; 발췌, 단독 실행용 아님)</p><hr><h2>공통 인수 조건</h2><p>코드와 실행 명령, 환경 버전, 데이터 해시, 시드, 원본 로그와 JSON, 독립 기준값 및 실패 사례를 제출하도록 요청한다. PASS 문구만 보지 말고 조건식을 확인한다. FPGA 실제 성능은 비트스트림과 보드 검증 전에는 미확정이다.</p><p><a href="https://drive.google.com/drive/folders/1X8exy_MeCYYAk8Mlpjj2teoWBQe6HBBR">원본 코드 및 검증 기록 (Drive 접근 권한 필요)</a></p><p><a href="lab-12.html">← 이전 실습</a> </p></div></main></body></html>
