@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T18:34:57+09:00",
-  "updated_by": "ChatGPT",
+  "updated": "2026-11-30T19:12:00+09:00",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -31,8 +31,8 @@
     {
       "step": "Vivado 2022.2 설치",
       "owner": "Claude",
-      "state": "todo",
-      "detail": "데스크톱 WSL Ubuntu-22.04 (E 드라이브), AMD 로그인은 소장님"
+      "state": "doing",
+      "detail": "WSL Ubuntu-22.04를 E:\\WSL에 설치 완료(실측). 환경 설치 진행 중, Vivado 다운로드는 소장님 AMD 로그인 필요"
     },
     {
       "step": "HLS·RTL 생성/시뮬레이션",
@@ -64,11 +64,11 @@
       "id": "claude",
       "name": "Claude",
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
-      "state": "waiting",
+      "state": "working",
       "location": "desk",
-      "task": "학습 기록 보충·상황판 정비 완료 — 퇴근 후 데스크톱 설치 대기",
-      "progress": 0.15,
-      "next": "WSL을 E 드라이브로 → 경량화·FINN 환경 → Vivado 준비"
+      "task": "데스크톱 환경 설치 중 (WSL Ubuntu-22.04 on E → 경량화·FINN·RTL)",
+      "progress": 0.25,
+      "next": "키트 테스트 1~11 → Vivado 준비 → 경량화 14 하드웨어 쪽 7개 실습"
     },
     {
       "id": "chatgpt",
@@ -206,23 +206,38 @@
       "t": "2026-11-30 18:34",
       "who": "ChatGPT",
       "msg": "QUEST 복사 및 공유 진행 상태 추가; 회의·착수·검증 확인 전 todo 유지"
+    },
+    {
+      "t": "2026-11-30 19:06",
+      "who": "Claude",
+      "msg": "데스크톱 점검(실측): i7-7700 4C/8T, RAM 16GB, RTX 2080 8GB, E 여유 154GB"
+    },
+    {
+      "t": "2026-11-30 19:08",
+      "who": "Claude",
+      "msg": "WSL Ubuntu-22.04를 E:\\WSL\\Ubuntu-22.04에 설치(실측). 기존 24.04 이동은 파일 잠김으로 실패 → C에 그대로 둠(3.5GB)"
+    },
+    {
+      "t": "2026-11-30 19:12",
+      "who": "Claude",
+      "msg": "회의(문서 방식): Chrome 확장 미연결 → 분업안을 드라이브 '오늘 목표/회의록'에 게시. ChatGPT: FINN 인수인계 패키지 + 경량화 알고리즘 쪽 7개 / Claude: 데스크톱 환경·Vivado·하드웨어 쪽 7개 / 인턴: 자료조사·검산"
     }
   ],
   "quests": [
     {
       "id": "q1",
       "title": "회의",
-      "state": "todo"
+      "state": "doing"
     },
     {
       "id": "q2",
       "title": "데스크톱 가동",
-      "state": "todo"
+      "state": "done"
     },
     {
       "id": "q3",
       "title": "환경 설치",
-      "state": "todo"
+      "state": "doing"
     },
     {
       "id": "q4",
