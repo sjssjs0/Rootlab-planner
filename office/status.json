@@ -1,0 +1,50 @@
+{
+  "updated": "2026-11-30T16:20:00+09:00",
+  "updated_by": "Claude",
+  "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
+  "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
+  "pipeline": [
+    { "step": "모델 학습·경량화", "owner": "ChatGPT", "state": "done", "detail": "MNIST/CIFAR 소형 모델, 가지치기·QAT·KD (어젯밤 키트 기준)" },
+    { "step": "ONNX·QONNX 변환", "owner": "ChatGPT", "state": "done", "detail": "Claude VM에서 재현 검증 13/13 PASS" },
+    { "step": "FINN 그래프 변환·폴딩", "owner": "ChatGPT", "state": "doing", "detail": "인수인계 지점(HLS 직전)까지 진행 예정 — 실제 성공 여부 미확인" },
+    { "step": "인수인계 패키지", "owner": "ChatGPT", "state": "todo", "detail": "AI_FPGA_Handoff/ 01~08 + README·STATUS·SHA256" },
+    { "step": "Vivado 2022.2 설치", "owner": "Claude", "state": "todo", "detail": "데스크톱 WSL Ubuntu-22.04 (E 드라이브), AMD 로그인은 소장님" },
+    { "step": "HLS·RTL 생성/시뮬레이션", "owner": "Claude", "state": "todo", "detail": "Vitis HLS → Verilog, Verilator/Icarus" },
+    { "step": "합성·배치배선·비트스트림", "owner": "Claude", "state": "todo", "detail": "실측 LUT/BRAM/DSP vs FINN 추정 비교" },
+    { "step": "Zybo Z7-20 실행·검증", "owner": "Claude", "state": "todo", "detail": "기준 입력·출력과 일치 확인" },
+    { "step": "RootLab 학습 기록 등록", "owner": "Claude", "state": "todo", "detail": "핵심 알고리즘·상세 주석·검증" }
+  ],
+  "agents": [
+    {
+      "id": "claude", "name": "Claude", "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
+      "state": "waiting", "location": "desk",
+      "task": "소장님 퇴근 대기 — 데스크톱 켜지면 설치 시작", "progress": 0.15,
+      "next": "WSL을 E 드라이브로 → 경량화·FINN 환경 → Vivado 준비"
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT", "role": "클라우드 담당 · 학습/경량화/FINN",
+      "state": "working", "location": "handoff",
+      "task": "FINN 변환 후 인수인계 패키지 준비 (사용자 전달 기준)", "progress": 0.4,
+      "next": "AI_FPGA_Handoff 폴더를 드라이브에 업로드"
+    },
+    {
+      "id": "gemini", "name": "Gemini", "role": "회의 참여 · 자료 조사",
+      "state": "idle", "location": "coffee",
+      "task": "대기 중 (사용자 프로필 주입 완료)", "progress": 0,
+      "next": "다음 회의"
+    },
+    {
+      "id": "deepseek", "name": "DeepSeek", "role": "회의 참여 · 계산 검토",
+      "state": "idle", "location": "whiteboard",
+      "task": "대기 중", "progress": 0,
+      "next": "다음 회의"
+    }
+  ],
+  "log": [
+    { "t": "2026-11-30 02:29", "who": "Claude", "msg": "AI_FPGA 오프라인 키트 드라이브 업로드 (366파일, 13/13 PASS)" },
+    { "t": "2026-11-30 09:30", "who": "Claude", "msg": "데스크톱 설치 계획·설치 스크립트 작성 (E 드라이브 기준)" },
+    { "t": "2026-11-30 10:30", "who": "Claude", "msg": "경량화 기법 14가지 공통 과제, TinyML 시즌(14~29) 장기목표 등록" },
+    { "t": "2026-11-30 14:07", "who": "소장님", "msg": "Claude GitHub 연결 완료" },
+    { "t": "2026-11-30 16:02", "who": "소장님", "msg": "AI 간 인수인계 표준(AI_FPGA_Handoff) 합의" }
+  ]
+}
