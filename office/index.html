@@ -413,7 +413,7 @@ function renderBoard(d) {
   board.querySelector('.quest-date').textContent = 'ROOTLAB GUILD · ' + today.replaceAll('-', '.');
   const list = board.querySelector('ol');
   if (Array.isArray(d.quests)) {
-    const quests = d.quests.filter(q => q.state !== 'done' || d.questDate === today);
+    const quests = d.quests.filter(q => q.state !== 'done' || (q.completedDate || d.questDate) === today);
     list.innerHTML = quests.map((q, i) =>
       '<li data-quest-id="' + esc(q.id) + '" data-state="' + esc(q.state) + '"><span class="quest-number">' +
       String(i + 1).padStart(2, '0') + '</span><span>' + esc(q.detail || q.title) + '</span></li>'
