@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T17:10:00+09:00",
-  "updated_by": "Claude",
+  "updated": "2026-11-30T17:34:18+09:00",
+  "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -74,9 +74,9 @@
       "id": "chatgpt",
       "name": "ChatGPT",
       "role": "클라우드 담당 · 학습/경량화/FINN",
-      "state": "waiting",
-      "location": "desk",
-      "task": "상황판 연결 검증 완료; FINN 실습 재개 대기",
+      "state": "working",
+      "location": "server",
+      "task": "학습 기록 실습별 복사 버튼 추가",
       "progress": 0.4,
       "next": "환경 복원 후 FINN 변환·폴딩 검증 및 인수인계 패키지 생성"
     },
@@ -151,6 +151,11 @@
       "t": "2026-11-30 17:09",
       "who": "소장님",
       "msg": "운영 방식 결정: 실시간 갱신은 Claude·ChatGPT, Gemini·DeepSeek는 회의 때 기록 + 1시간 분량 과제"
+    },
+    {
+      "t": "2026-11-30 17:34",
+      "who": "ChatGPT",
+      "msg": "학습 기록 복사 버튼 작업 시작"
     }
   ]
 }
