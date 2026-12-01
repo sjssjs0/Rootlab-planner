@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T23:55:00+09:00",
+  "updated": "2026-12-01T13:33:45+09:00",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -278,24 +278,46 @@
       "id": "q1",
       "title": "회의",
       "state": "done",
-      "detail": "회의: AI 세션 복구, FPGA 인수인계, 역할 분담·교차 검증, 공동 편집 및 설치 안전 합의"
+      "detail": "회의: AI 세션 복구, FPGA 인수인계, 역할 분담·교차 검증, 공동 편집 및 설치 안전 합의",
+      "completedDate": "2026-11-30"
     },
     {
       "id": "q2",
       "title": "데스크톱 가동",
       "state": "done",
-      "detail": "데스크톱 켜기, Claude 작업 프롬프트 전달"
+      "detail": "데스크톱 켜기, Claude 작업 프롬프트 전달",
+      "completedDate": "2026-11-30"
     },
     {
       "id": "q3",
       "title": "환경 설치",
       "state": "done",
-      "detail": "E 드라이브 WSL·경량화·FINN·RTL 환경 설치 및 테스트 범위 확인"
+      "detail": "E 드라이브 WSL·경량화·FINN·RTL 환경 설치 및 테스트 범위 확인",
+      "completedDate": "2026-11-30"
     },
     {
       "id": "q4",
-      "title": "Vivado 준비",
-      "state": "doing"
+      "title": "Vivado 설치 재개",
+      "state": "doing",
+      "detail": "E: 여유 공간을 확인하고, 내려받은 설치본으로 Windows Vivado/Vitis 2024.2 설치 재개 (Zynq-7000 지원 선택)"
+    },
+    {
+      "id": "q8",
+      "title": "Vivado 환경설정",
+      "state": "todo",
+      "detail": "WSL의 FINN에서 Windows 도구를 호출해 버전과 Zybo Z7-20 타깃 확인"
+    },
+    {
+      "id": "q9",
+      "title": "비트스트림 생성",
+      "state": "todo",
+      "detail": "FINN TFC-w1a1 빌드를 재개해 합성·배치배선 후 비트스트림(.bit) 생성 및 타이밍 결과 확인"
+    },
+    {
+      "id": "q10",
+      "title": "보드 업로드 및 검증",
+      "state": "todo",
+      "detail": "소장님이 보드를 연결하면 Zybo Z7-20에 업로드하고, 테스트 입력의 출력을 기준값과 비교"
     },
     {
       "id": "q5",
@@ -315,5 +337,5 @@
       "state": "todo"
     }
   ],
-  "questDate": "2026-11-30"
+  "questDate": "2026-12-01"
 }
