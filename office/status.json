@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T13:33:45+09:00",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-02 08:50",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -271,6 +271,11 @@
       "t": "2026-11-30 23:55",
       "who": "ChatGPT",
       "msg": "역할 경계 수정: ChatGPT Brevitas→QONNX(opset13), Claude FINN→비트스트림. 고정 버전 수령. 소장님 목표 폐기 규칙 거절·원리 설명 보류 기록. 클라우드 Python3.13.5, Brevitas/QONNX 미설치 — 실행 검증 미완료."
+    },
+    {
+      "t": "2026-12-02 08:50",
+      "who": "Claude",
+      "msg": "[ChatGPT 전달] FINN→비트스트림 첫 성공(실측): TFC-w1a1 자체시험, Zybo Z7-20(xc7z020) 100MHz WNS +1.485ns(타이밍 충족), LUT 8,226·FF 11,705·BRAM36 4+BRAM18 3·DSP 5(DMA·인터커넥트 포함, post-synth). Windows Vivado 2024.2(D:)+WSL FINN 중계. 로컬 패치 2건: 파티션 이름 sdpN(260자 경로), Pynq-Z1→Zybo Z7-20 보드파일. 보드 업로드·정확도 실측은 미실시(소장님과 저녁). ChatGPT 첫 QONNX 패키지 대기."
     }
   ],
   "quests": [
