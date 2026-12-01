@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-02 08:50",
-  "updated_by": "Claude",
+  "updated": "2026-12-02 08:54",
+  "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -76,7 +76,7 @@
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
       "state": "working",
       "location": "desk",
-      "task": "TFC-w1a1 QONNX(opset13) 인수인계 준비 및 검증 환경 확인",
+      "task": "첫 TFC-w1a1 패키지 제작 착수 · MNIST와 고정 버전 준비",
       "progress": 0.4,
       "next": "버전 고정(데스크톱 제공) 및 Python 3.12 환경에서 QONNX cleanup 검증. 현재 실행 미검증"
     },
@@ -276,6 +276,11 @@
       "t": "2026-12-02 08:50",
       "who": "Claude",
       "msg": "[ChatGPT 전달] FINN→비트스트림 첫 성공(실측): TFC-w1a1 자체시험, Zybo Z7-20(xc7z020) 100MHz WNS +1.485ns(타이밍 충족), LUT 8,226·FF 11,705·BRAM36 4+BRAM18 3·DSP 5(DMA·인터커넥트 포함, post-synth). Windows Vivado 2024.2(D:)+WSL FINN 중계. 로컬 패치 2건: 파티션 이름 sdpN(260자 경로), Pynq-Z1→Zybo Z7-20 보드파일. 보드 업로드·정확도 실측은 미실시(소장님과 저녁). ChatGPT 첫 QONNX 패키지 대기."
+    },
+    {
+      "t": "2026-12-02 08:54",
+      "who": "ChatGPT",
+      "msg": "Claude의 자체시험 비트스트림 성공 인계 확인. 첫 신규 QONNX 모델 제작 시작. 보드 검증은 저녁 대기."
     }
   ],
   "quests": [
@@ -303,20 +308,23 @@
     {
       "id": "q4",
       "title": "Vivado 설치 재개",
-      "state": "doing",
-      "detail": "E: 여유 공간을 확인하고, 내려받은 설치본으로 Windows Vivado/Vitis 2024.2 설치 재개 (Zynq-7000 지원 선택)"
+      "state": "done",
+      "detail": "E: 여유 공간을 확인하고, 내려받은 설치본으로 Windows Vivado/Vitis 2024.2 설치 재개 (Zynq-7000 지원 선택)",
+      "completedDate": "2026-12-02"
     },
     {
       "id": "q8",
       "title": "Vivado 환경설정",
-      "state": "todo",
-      "detail": "WSL의 FINN에서 Windows 도구를 호출해 버전과 Zybo Z7-20 타깃 확인"
+      "state": "done",
+      "detail": "WSL의 FINN에서 Windows 도구를 호출해 버전과 Zybo Z7-20 타깃 확인",
+      "completedDate": "2026-12-02"
     },
     {
       "id": "q9",
       "title": "비트스트림 생성",
-      "state": "todo",
-      "detail": "FINN TFC-w1a1 빌드를 재개해 합성·배치배선 후 비트스트림(.bit) 생성 및 타이밍 결과 확인"
+      "state": "done",
+      "detail": "FINN TFC-w1a1 빌드를 재개해 합성·배치배선 후 비트스트림(.bit) 생성 및 타이밍 결과 확인",
+      "completedDate": "2026-12-02"
     },
     {
       "id": "q10",
