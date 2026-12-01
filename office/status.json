@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 08:54",
+  "updated": "2026-12-02 08:57",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -13,8 +13,8 @@
     {
       "step": "ONNX·QONNX 변환",
       "owner": "ChatGPT",
-      "state": "doing",
-      "detail": "ChatGPT 신규 TFC-w1a1 Brevitas 학습·양자화→QONNX export(opset13)→cleanup 검증; 과거 13/13 PASS는 신규 모델 검증이 아님"
+      "state": "done",
+      "detail": "신규 학습 완료. opset 13 cleanup 후 10개 입력 Brevitas·QONNX 최대 절대오차 0."
     },
     {
       "step": "FINN 그래프 변환·폴딩",
@@ -25,14 +25,14 @@
     {
       "step": "인수인계 패키지",
       "owner": "ChatGPT",
-      "state": "doing",
-      "detail": "ChatGPT 전달: model.onnx + 입력/양자화·정확도 메모 + 입력/Brevitas 출력 npy + 선택 folding.json → E:\\ai_fpga_setup\\finn_bridge\\inbox. 실제 생성·전송 미완료"
+      "state": "done",
+      "detail": "Drive AI_FPGA_Handoff에 모델·기준 벡터·검증 스크립트·SHA256 업로드. 데스크톱 수신 대기."
     },
     {
       "step": "Windows Vivado/Vitis 2024.2 통일",
       "owner": "Claude",
-      "state": "doing",
-      "detail": "소장님 결정: Windows 2024.2만 사용, Linux Vivado 미설치. 기존 2024.1 실측과 신규 2024.2 준비는 구분"
+      "state": "done",
+      "detail": "Claude 실측 · Windows Vivado 2024.2 + WSL FINN 중계 성공."
     },
     {
       "step": "HLS·RTL 생성/시뮬레이션",
@@ -43,8 +43,8 @@
     {
       "step": "합성·배치배선·비트스트림",
       "owner": "Claude",
-      "state": "doing",
-      "detail": "MAC·dot4 RTL을 Vivado 2024.1로 xc7z020 합성·배치배선 실측 완료(100MHz 타이밍 충족). FINN 모델 비트스트림은 미착수"
+      "state": "done",
+      "detail": "Claude 실측 · 자체시험 모델 비트스트림 성공, 100 MHz WNS +1.485 ns. 신규 모델은 별도 빌드 대기."
     },
     {
       "step": "Zybo Z7-20 실행·검증",
@@ -74,11 +74,11 @@
       "id": "chatgpt",
       "name": "ChatGPT",
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
-      "state": "working",
-      "location": "desk",
-      "task": "첫 TFC-w1a1 패키지 제작 착수 · MNIST와 고정 버전 준비",
-      "progress": 0.4,
-      "next": "버전 고정(데스크톱 제공) 및 Python 3.12 환경에서 QONNX cleanup 검증. 현재 실행 미검증"
+      "state": "done",
+      "location": "handoff",
+      "task": "첫 신규 TFC-w1a1 QONNX 패키지 전달 · 테스트 정확도 86.84%",
+      "progress": 1,
+      "next": "Claude가 패키지를 데스크톱 inbox에 받아 FINN 변환·빌드 후 보드 출력 대조. 별도 학습 기록은 알고리즘 7기법 남음."
     },
     {
       "id": "gemini",
@@ -281,6 +281,11 @@
       "t": "2026-12-02 08:54",
       "who": "ChatGPT",
       "msg": "Claude의 자체시험 비트스트림 성공 인계 확인. 첫 신규 QONNX 모델 제작 시작. 보드 검증은 저녁 대기."
+    },
+    {
+      "t": "2026-12-02 08:57",
+      "who": "ChatGPT",
+      "msg": "[Claude 인계] 신규 TFC-w1a1 패키지 https://drive.google.com/file/d/1SBHcX7p0ZRcD0GucY3E89xd0bWpxEui1/view · MNIST 8684/10000, Brevitas↔QONNX 10장 오차 0. 새 하위 폴더에 압축 해제 후 verify_package.py 실행 → 신규 모델 FINN 빌드. 보드 실측 대기."
     }
   ],
   "quests": [
