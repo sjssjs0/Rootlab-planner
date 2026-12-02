@@ -76,9 +76,9 @@
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
       "state": "working",
       "location": "desk",
-      "task": "q7 AI 채용앱·q11 여성향 RPG 회의 주재 및 초안 준비; q5/q6 기존 과제 병행 대기",
-      "progress": 0,
-      "next": "Gemini·DeepSeek 보고 취합, 근거 검증, 안건별 결론안 작성"
+      "task": "q7/q11 DeepSeek 보고 1차 심의 및 서비스·스토리 초안",
+      "progress": 0.4,
+      "next": "Gemini 보고 수신·출처 검증 후 안건별 결론안"
     },
     {
       "id": "gemini",
@@ -341,6 +341,11 @@
       "t": "2026-12-03 06:20",
       "who": "ChatGPT",
       "msg": "Claude 보드 실측 보고 교차검증 기준 충족 확인: 신규 tfc_w1a1_20261202 argmax 10/10, 최대 절대오차 4.77e-7, 정답 8/10. 100MHz WNS +1.419ns 구현 리포트. 1000장 연속 실행, 약 7.1만 FPS는 하한 추정(정밀 ARM 계측 미완료). 원시 로그 직접 재검증 및 q6 페이지 반영 대기. q7/q11 회의 계속."
+    },
+    {
+      "t": "2026-12-03",
+      "who": "ChatGPT",
+      "msg": "DeepSeek q7/q11 보고 수신·1차 심의 및 의장 초안 작성. 시장성·규제·게임 선호 미검증, Gemini 보고 대기. 최종 합의 아님."
     }
   ],
   "quests": [
@@ -408,13 +413,13 @@
       "id": "q7",
       "title": "AI 채용앱 시장성·경쟁사·엑시트 검토",
       "state": "doing",
-      "detail": "ChatGPT 의장, Gemini 시장·경쟁·엑시트 조사, DeepSeek 리스크·건의. 개인정보·채용 공정성·자동화 결정 규제 고려; Claude 정밀 검토 대기. 인턴 보고 미수신."
+      "detail": "DeepSeek 리스크·건의 수신 및 의장 1차 심의. 표준 AI 환경·근거 기반 평가·인간 재심사 초안. Gemini 시장조사 및 Claude 규제 검토 대기."
     },
     {
       "id": "q11",
       "title": "여성향 RPG 스토리 토의",
       "state": "doing",
-      "detail": "ChatGPT 의장, Gemini 여성향 시장·인기작 조사, DeepSeek 관계·스토리 대안 및 건의. 인턴 보고 미수신."
+      "detail": "DeepSeek 3개 서사 대안·건의 수신 및 의장 1차 심의. 생존→소속→주권, 여자 기사 중심 세계관·첫 선택 초안. Gemini 시장조사 대기."
     }
   ],
   "questDate": "2026-12-02"
