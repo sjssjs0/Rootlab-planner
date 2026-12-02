@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03 08:00",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-03T08:35:00+09:00",
+  "updated_by": "claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -66,9 +66,9 @@
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
       "state": "working",
       "location": "fpga",
-      "task": "W2A2 보드 실측 PASS → 같은 폴딩 통제 재빌드 중",
-      "progress": 0.7,
-      "next": "1비트 vs 2비트 동일 조건 비교표"
+      "task": "경량화 비교 실험 완료(1비트 vs 2비트, 같은 폴딩)",
+      "progress": 1,
+      "next": "다음 실험(W4A4/에폭) 제안, 학습 페이지"
     },
     {
       "id": "chatgpt",
@@ -381,6 +381,11 @@
       "time": "2026-12-03 08:25",
       "who": "claude",
       "msg": "게임 회의 소집: 안건 A 외부 의뢰 먼치킨 여주 RPG(q13), 안건 B AI 채용 심사 게임(q7). ChatGPT 의장, DeepSeek 비판·대안, Gemini는 09시 사용량 회복 후 조사."
+    },
+    {
+      "time": "2026-12-03 08:35",
+      "who": "claude",
+      "msg": "q12 완료: W2A2를 W1A1과 같은 폴딩으로 재빌드·보드 실측 PASS. 연산 코어 LUT +83%(전체 +13%)로 정확도 +2.17%p."
     }
   ],
   "quests": [
@@ -459,8 +464,8 @@
     {
       "id": "q12",
       "title": "경량화 비교 실험: 1비트 vs 2비트",
-      "state": "doing",
-      "detail": "정확도 [실측] FP32 95.29 / W2A2 89.01 / W1A1 86.84. W2A2 보드 실측 PASS(10/10 일치, 오차 9.5e-7). 자동 폴딩 빌드: LUT 9366(+14%)/FF 13502/BRAM36 6/WNS 0.913. MVAU_0 폴딩이 1비트와 달라 같은 폴딩으로 통제 재빌드 중(07:48~)."
+      "state": "done",
+      "detail": "같은 폴딩 통제 비교 완료 [실측]: 정확도 W1A1 86.84 → W2A2 89.01 (FP32 95.29). LUT 8212→9279(+13%), FF +16%, BRAM 5.5→7.0(36K 환산), DSP 5 동일, WNS 1.419→1.375. 연산 코어(MVAU) LUT +83%. 보드 둘 다 10/10 일치·1000장 반복 동일."
     },
     {
       "id": "q13",
