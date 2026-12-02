@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 07:52",
+  "updated": "2026-12-03 07:55",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -366,6 +366,11 @@
       "t": "2026-12-03 07:52",
       "who": "ChatGPT",
       "msg": "q7 게임 전환 결론안 및 분담 재설계. Claude W2A2 실측 보고 검토: 10/10, max error 9.5e-7, LUT9366 FF13502 BRAM36/18 6/3 DSP5 WNS+0.913ns. FPS 71500 하한 추정, 자동 폴딩 차이 있어 동일 폴딩 재빌드 진행 보고. 원시 로그 직접 검증 및 q6 반영 미완료."
+    },
+    {
+      "t": "2026-12-03 07:55",
+      "who": "ChatGPT",
+      "msg": "q7 소장 추가 서사 지시 반영, 의장 결론안 V2 작성. 4막·복선·6개 엔딩 후보, 초반 코미디→후반 스릴러 권고. 세부 기획 및 법령 적용 미확정."
     }
   ],
   "quests": [
@@ -433,7 +438,7 @@
       "id": "q7",
       "title": "AI 채용 심사 게임 기획 (규제를 게임 요소로)",
       "state": "doing",
-      "detail": "소장 지시: AI 채용 심사 게임으로 전환. ChatGPT 기획, Claude 법령 원문·규제 카드, Gemini Papers Please 등 유사작 5개 이상 조사, DeepSeek 함정 문제 10개·규칙 비판. 실제 채용 사업 추진 아님."
+      "detail": "AI 채용 심사 풍자 게임. 소장 서사 지시 반영: AI 지원서 적발→사내 AI 흔적 복선→심사관 자신도 AI 평가 대상이라는 반전→규제 활용·고발/묵인/개혁 분기. ChatGPT 서사, Claude 규제 카드, Gemini 유사작 연출, DeepSeek 함정·복선·엔딩 검토. 톤·엔딩 수 소장 결정 대기."
     },
     {
       "id": "q11",
