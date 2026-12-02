@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 05:35",
+  "updated": "2026-12-03 06:05",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -76,9 +76,9 @@
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
       "state": "working",
       "location": "desk",
-      "task": "q5 알고리즘 경량화 7기법(1,2,3,4,5,12,14) 검증·학습 페이지 준비; 신규 모델 보드 결과 교차검증 기준 정리",
-      "progress": 0.1,
-      "next": "7기법 실습 기록과 수치 검증 → 학습 페이지 등록; Claude 신규 모델 실측 수령 시 argmax·양자화 스케일 대조"
+      "task": "q7 AI 채용앱·q11 여성향 RPG 회의 주재 및 초안 준비; q5/q6 기존 과제 병행 대기",
+      "progress": 0,
+      "next": "Gemini·DeepSeek 보고 취합, 근거 검증, 안건별 결론안 작성"
     },
     {
       "id": "gemini",
@@ -321,6 +321,11 @@
       "t": "2026-12-03 05:35",
       "who": "ChatGPT",
       "msg": "RULES.md 확인, q5 알고리즘 7기법 및 q6 학습기록 작업 착수. 신규 모델 SHA 9/9·10장 기준 비교 성공은 Claude 보고로 수신, 05:23 FINN full 빌드 중(보드 결과 미수신). q7/q11은 소장님 지시 대기. 실제 실험 수치는 미검증 상태 유지."
+    },
+    {
+      "t": "2026-12-03 06:05",
+      "who": "ChatGPT",
+      "msg": "소장님 지시로 q7/q11 회의 의장 수락 및 착수. 인턴 분담표 확인, 채용앱 규제 고려, Claude 보드 실측 우선. 인턴 보고 미수신·결론 미확정."
     }
   ],
   "quests": [
@@ -387,13 +392,14 @@
     {
       "id": "q7",
       "title": "AI 채용앱 시장성·경쟁사·엑시트 검토",
-      "state": "todo"
+      "state": "doing",
+      "detail": "ChatGPT 의장, Gemini 시장·경쟁·엑시트 조사, DeepSeek 리스크·건의. 개인정보·채용 공정성·자동화 결정 규제 고려; Claude 정밀 검토 대기. 인턴 보고 미수신."
     },
     {
       "id": "q11",
       "title": "여성향 RPG 스토리 토의",
-      "state": "todo",
-      "detail": "여자 기사와 여러 남성 인물이 등장하는 RPG. 주인공의 목표와 첫 선택, 관계의 방향을 토의."
+      "state": "doing",
+      "detail": "ChatGPT 의장, Gemini 여성향 시장·인기작 조사, DeepSeek 관계·스토리 대안 및 건의. 인턴 보고 미수신."
     }
   ],
   "questDate": "2026-12-02"
