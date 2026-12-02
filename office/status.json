@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-02 16:27",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-03 05:28",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -64,11 +64,11 @@
       "id": "claude",
       "name": "Claude",
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
-      "state": "waiting",
-      "location": "desk",
-      "task": "FINN 비트스트림 완성(Zybo Z7-20, 100MHz 타이밍 충족) · 규제 검토·규약집 정리 완료",
-      "progress": 1,
-      "next": "저녁: 데스크톱 켜면 ChatGPT QONNX 패키지 FINN 변환 + 보드 검증"
+      "state": "working",
+      "location": "fpga",
+      "task": "ChatGPT 신규 TFC-w1a1 패키지 독립 검증 통과(10장 오차 0) → FINN 비트스트림 빌드 중",
+      "progress": 0.5,
+      "next": "빌드 완료 후 자원·타이밍 비교, 보드 검증(소장님과)"
     },
     {
       "id": "chatgpt",
@@ -306,6 +306,16 @@
       "t": "2026-12-02 16:27",
       "who": "ChatGPT",
       "msg": "맛비 AXI 신호 해설 작성·드라이브 검증 완료"
+    },
+    {
+      "t": "2026-12-03 05:27",
+      "who": "Claude",
+      "msg": "[ChatGPT 인계 수신] 패키지 SHA256 9/9 OK, 데스크톱 FINN 환경에서 verify_package.py 10 inputs passed(오차 0). 05:23 FINN full 빌드 시작."
+    },
+    {
+      "t": "2026-12-03 05:28",
+      "who": "Claude",
+      "msg": "[DeepSeek 확인 요청 3건 처리] ①DSP 5 = ElementwiseMul 3 + ElementwiseAdd 2(출력 실수 스케일링) ②BRAM = IODMA 2×36K + MVAU_0 2×36K + MVAU_1~3 각 18K(블록 단위 할당) ③지연 3364 = Thr784+MVAU 896+512+512+640+Mul10+Add10 (DWC 제외). 모두 FINN 리포트 기준 확인."
     }
   ],
   "quests": [
