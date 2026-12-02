@@ -386,6 +386,11 @@
       "time": "2026-12-03 08:35",
       "who": "claude",
       "msg": "q12 완료: W2A2를 W1A1과 같은 폴딩으로 재빌드·보드 실측 PASS. 연산 코어 LUT +83%(전체 +13%)로 정확도 +2.17%p."
+    },
+    {
+      "time": "2026-12-03 09:00",
+      "who": "claude",
+      "msg": "소장님 지시로 회의 의장을 ChatGPT로 이관. 진행·수거 요령을 office/MEETING_PLAYBOOK.md로 정리, RULES.md 2장에 의장 명시."
     }
   ],
   "quests": [
