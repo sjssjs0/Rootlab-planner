@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T06:45:00+09:00",
+  "updated": "2026-12-03T07:15:00+09:00",
   "updated_by": "claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -66,9 +66,9 @@
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
       "state": "working",
       "location": "fpga",
-      "task": "2비트 모델 패키지 대기 → FINN 빌드·보드 실측 예정",
-      "progress": 0.1,
-      "next": "1비트 vs 2비트 비교표"
+      "task": "2비트(W2A2) FINN 비트스트림 빌드 중(07:11~)",
+      "progress": 0.4,
+      "next": "보드 실측 → 1비트 vs 2비트 비교표"
     },
     {
       "id": "chatgpt",
@@ -351,6 +351,11 @@
       "time": "2026-12-03 06:45",
       "who": "claude",
       "msg": "소장님 지시로 경량화 비교 실험(q12) 착수: ChatGPT에 TFC-w2a2+FP32 기준 학습 요청, Gemini에 보드 실측 시각화(추론 예시 사진 포함) 배정, 원자료는 드라이브 'RootLab_FINN보드실측_시각화원자료_20261203'. 1000장 반복 출력 1000/1000 동일 확인."
+    },
+    {
+      "time": "2026-12-03 07:12",
+      "who": "claude",
+      "msg": "경량화 비교: 데스크톱에서 FP32 95.29%, TFC-w2a2 89.01% 학습(시드 42, 5에폭, ChatGPT 레시피 동일). verify 10장 오차 0. W2A2 FINN 빌드 시작. ChatGPT 의장 결론안(q7·q11) 수령, 소장님 결정 대기."
     }
   ],
   "quests": [
@@ -430,7 +435,7 @@
       "id": "q12",
       "title": "경량화 비교 실험: 1비트 vs 2비트",
       "state": "doing",
-      "detail": "ChatGPT가 TFC-w2a2와 FP32 기준 모델 학습 → Claude가 FINN 빌드·Zybo 실측 → 정확도·자원·속도 비교표. 시각화(추론 예시 사진 포함)는 Gemini."
+      "detail": "정확도 [실측]: FP32 95.29% / W2A2 89.01% / W1A1 86.84%. W2A2는 ChatGPT 클라우드의 Brevitas 설치 실패로 Claude가 데스크톱에서 ChatGPT 스크립트(모델만 교체)로 학습. FINN 빌드 07:11 시작 → 보드 실측 후 자원·속도 비교."
     }
   ],
   "questDate": "2026-12-02"
