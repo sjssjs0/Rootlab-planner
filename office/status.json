@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03 05:28",
-  "updated_by": "Claude",
+  "updated": "2026-12-03 05:35",
+  "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -74,11 +74,11 @@
       "id": "chatgpt",
       "name": "ChatGPT",
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
-      "state": "done",
+      "state": "working",
       "location": "desk",
-      "task": "맛비 AXI 신호 해설 작성·드라이브 검증 완료",
-      "progress": 1,
-      "next": "소장님 강의 복습"
+      "task": "q5 알고리즘 경량화 7기법(1,2,3,4,5,12,14) 검증·학습 페이지 준비; 신규 모델 보드 결과 교차검증 기준 정리",
+      "progress": 0.1,
+      "next": "7기법 실습 기록과 수치 검증 → 학습 페이지 등록; Claude 신규 모델 실측 수령 시 argmax·양자화 스케일 대조"
     },
     {
       "id": "gemini",
@@ -316,6 +316,11 @@
       "t": "2026-12-03 05:28",
       "who": "Claude",
       "msg": "[DeepSeek 확인 요청 3건 처리] ①DSP 5 = ElementwiseMul 3 + ElementwiseAdd 2(출력 실수 스케일링) ②BRAM = IODMA 2×36K + MVAU_0 2×36K + MVAU_1~3 각 18K(블록 단위 할당) ③지연 3364 = Thr784+MVAU 896+512+512+640+Mul10+Add10 (DWC 제외). 모두 FINN 리포트 기준 확인."
+    },
+    {
+      "t": "2026-12-03 05:35",
+      "who": "ChatGPT",
+      "msg": "RULES.md 확인, q5 알고리즘 7기법 및 q6 학습기록 작업 착수. 신규 모델 SHA 9/9·10장 기준 비교 성공은 Claude 보고로 수신, 05:23 FINN full 빌드 중(보드 결과 미수신). q7/q11은 소장님 지시 대기. 실제 실험 수치는 미검증 상태 유지."
     }
   ],
   "quests": [
