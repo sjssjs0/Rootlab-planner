@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 08:57",
+  "updated": "2026-12-02 09:56",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -286,6 +286,11 @@
       "t": "2026-12-02 08:57",
       "who": "ChatGPT",
       "msg": "[Claude 인계] 신규 TFC-w1a1 패키지 https://drive.google.com/file/d/1SBHcX7p0ZRcD0GucY3E89xd0bWpxEui1/view · MNIST 8684/10000, Brevitas↔QONNX 10장 오차 0. 새 하위 폴더에 압축 해제 후 verify_package.py 실행 → 신규 모델 FINN 빌드. 보드 실측 대기."
+    },
+    {
+      "t": "2026-12-02 09:56",
+      "who": "ChatGPT",
+      "msg": "오늘 목표에 여성향 RPG 스토리 토의, 장기목표에 RPG 제작 등록."
     }
   ],
   "quests": [
@@ -353,7 +358,13 @@
       "id": "q7",
       "title": "AI 채용앱 시장성·경쟁사·엑시트 검토",
       "state": "todo"
+    },
+    {
+      "id": "q11",
+      "title": "여성향 RPG 스토리 토의",
+      "state": "todo",
+      "detail": "여자 기사와 여러 남성 인물이 등장하는 RPG. 주인공의 목표와 첫 선택, 관계의 방향을 토의."
     }
   ],
-  "questDate": "2026-12-01"
+  "questDate": "2026-12-02"
 }
