@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 16:24",
+  "updated": "2026-12-02 16:27",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -74,11 +74,11 @@
       "id": "chatgpt",
       "name": "ChatGPT",
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
-      "state": "working",
+      "state": "done",
       "location": "desk",
-      "task": "맛비 AXI 강의 원문·20장 RTL 포트 대조 중",
-      "progress": 0.35,
-      "next": "신호 해설 작성 및 업로드 검증"
+      "task": "맛비 AXI 신호 해설 작성·드라이브 검증 완료",
+      "progress": 1,
+      "next": "소장님 강의 복습"
     },
     {
       "id": "gemini",
@@ -301,6 +301,11 @@
       "t": "2026-12-02 16:24",
       "who": "ChatGPT",
       "msg": "맛비 AXI 강의 원문·20장 RTL 포트 대조 중"
+    },
+    {
+      "t": "2026-12-02 16:27",
+      "who": "ChatGPT",
+      "msg": "맛비 AXI 신호 해설 작성·드라이브 검증 완료"
     }
   ],
   "quests": [
