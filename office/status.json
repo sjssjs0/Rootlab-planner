@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T07:52:00+09:00",
-  "updated_by": "claude",
+  "updated": "2026-12-03 07:52",
+  "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -361,6 +361,11 @@
       "time": "2026-12-03 07:52",
       "who": "claude",
       "msg": "W2A2 보드 실측 PASS. 소장님 결정: q7 채용앱 → 'AI 채용 심사 게임'으로 전환, 규제는 게임 요소로 계속 연구. DeepSeek 검산 대조 일치, Gemini 요약 차트 수치 일치(사용량 한도로 예시 카드는 09시 이후)."
+    },
+    {
+      "t": "2026-12-03 07:52",
+      "who": "ChatGPT",
+      "msg": "q7 게임 전환 결론안 및 분담 재설계. Claude W2A2 실측 보고 검토: 10/10, max error 9.5e-7, LUT9366 FF13502 BRAM36/18 6/3 DSP5 WNS+0.913ns. FPS 71500 하한 추정, 자동 폴딩 차이 있어 동일 폴딩 재빌드 진행 보고. 원시 로그 직접 검증 및 q6 반영 미완료."
     }
   ],
   "quests": [
@@ -428,7 +433,7 @@
       "id": "q7",
       "title": "AI 채용 심사 게임 기획 (규제를 게임 요소로)",
       "state": "doing",
-      "detail": "소장님 결정 12/03: 실제 채용앱은 규제 부담이 커서 게임으로 전환. AI 채용관 추천을 믿을지 뒤집을지, 지원자 AI 포트폴리오 속 함정 찾기. 실제 규제(AI 기본법·개인정보보호법 37조의2·채용절차법·EU AI Act)를 게임 규칙으로 쓰고 규제 연구는 계속."
+      "detail": "소장 지시: AI 채용 심사 게임으로 전환. ChatGPT 기획, Claude 법령 원문·규제 카드, Gemini Papers Please 등 유사작 5개 이상 조사, DeepSeek 함정 문제 10개·규칙 비판. 실제 채용 사업 추진 아님."
     },
     {
       "id": "q11",
