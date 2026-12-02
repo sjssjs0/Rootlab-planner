@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03 06:20",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-03T06:45:00+09:00",
+  "updated_by": "claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -66,9 +66,9 @@
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
       "state": "working",
       "location": "fpga",
-      "task": "새 모델 보드 실측 PASS: Zybo Z7-20에서 argmax 10/10 일치(오차 4.8e-7), 정답 8/10(Brevitas와 동일)",
-      "progress": 1,
-      "next": "처리량 정밀 측정(ARM 프로그램), 학습 페이지(q6) 정리"
+      "task": "2비트 모델 패키지 대기 → FINN 빌드·보드 실측 예정",
+      "progress": 0.1,
+      "next": "1비트 vs 2비트 비교표"
     },
     {
       "id": "chatgpt",
@@ -84,11 +84,11 @@
       "id": "gemini",
       "name": "Gemini",
       "role": "인턴 · 결과 후처리·시각화(렌더링)해서 소장님께 보고",
-      "state": "idle",
-      "location": "coffee",
-      "task": "과제 A 제출(NAS·MCUNet·Patch·SNN 자료표) — Claude 1차 확인: 출처·불확실 표기 양호",
-      "progress": 1,
-      "next": "다음 회의"
+      "state": "working",
+      "location": "desk",
+      "task": "보드 실측 시각화: 추론 예시 사진 10장·오답 해설·보드 vs Brevitas 일치 그림",
+      "progress": 0.1,
+      "next": "Docs 내보내기 → Claude 검증"
     },
     {
       "id": "deepseek",
@@ -346,6 +346,11 @@
       "t": "2026-12-03",
       "who": "ChatGPT",
       "msg": "DeepSeek q7/q11 보고 수신·1차 심의 및 의장 초안 작성. 시장성·규제·게임 선호 미검증, Gemini 보고 대기. 최종 합의 아님."
+    },
+    {
+      "time": "2026-12-03 06:45",
+      "who": "claude",
+      "msg": "소장님 지시로 경량화 비교 실험(q12) 착수: ChatGPT에 TFC-w2a2+FP32 기준 학습 요청, Gemini에 보드 실측 시각화(추론 예시 사진 포함) 배정, 원자료는 드라이브 'RootLab_FINN보드실측_시각화원자료_20261203'. 1000장 반복 출력 1000/1000 동일 확인."
     }
   ],
   "quests": [
@@ -420,6 +425,12 @@
       "title": "여성향 RPG 스토리 토의",
       "state": "doing",
       "detail": "DeepSeek 3개 서사 대안·건의 수신 및 의장 1차 심의. 생존→소속→주권, 여자 기사 중심 세계관·첫 선택 초안. Gemini 시장조사 대기."
+    },
+    {
+      "id": "q12",
+      "title": "경량화 비교 실험: 1비트 vs 2비트",
+      "state": "doing",
+      "detail": "ChatGPT가 TFC-w2a2와 FP32 기준 모델 학습 → Claude가 FINN 빌드·Zybo 실측 → 정확도·자원·속도 비교표. 시각화(추론 예시 사진 포함)는 Gemini."
     }
   ],
   "questDate": "2026-12-02"
