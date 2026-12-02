@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-02 09:56",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-02 16:15",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -64,11 +64,11 @@
       "id": "claude",
       "name": "Claude",
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
-      "state": "working",
+      "state": "waiting",
       "location": "desk",
-      "task": "하드웨어 경량화 7기법 실측 완료·학습 기록 등록",
-      "progress": 0.75,
-      "next": "FINN→HLS 경로 결정(Linux Vivado 필요 여부), ChatGPT 패키지 교차검증"
+      "task": "FINN 비트스트림 완성(Zybo Z7-20, 100MHz 타이밍 충족) · 규제 검토·규약집 정리 완료",
+      "progress": 1,
+      "next": "저녁: 데스크톱 켜면 ChatGPT QONNX 패키지 FINN 변환 + 보드 검증"
     },
     {
       "id": "chatgpt",
@@ -291,6 +291,11 @@
       "t": "2026-12-02 09:56",
       "who": "ChatGPT",
       "msg": "오늘 목표에 여성향 RPG 스토리 토의, 장기목표에 RPG 제작 등록."
+    },
+    {
+      "t": "2026-12-02 16:15",
+      "who": "Claude",
+      "msg": "상태 갱신: 비트스트림 완료, 규제 검토 문서·규약집(RULES.md) 정리. 데스크톱 꺼짐 → 저녁 보드 검증 대기."
     }
   ],
   "quests": [
