@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-02 16:15",
-  "updated_by": "Claude",
+  "updated": "2026-12-02 16:24",
+  "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -74,11 +74,11 @@
       "id": "chatgpt",
       "name": "ChatGPT",
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
-      "state": "done",
-      "location": "handoff",
-      "task": "첫 신규 TFC-w1a1 QONNX 패키지 전달 · 테스트 정확도 86.84%",
-      "progress": 1,
-      "next": "Claude가 패키지를 데스크톱 inbox에 받아 FINN 변환·빌드 후 보드 출력 대조. 별도 학습 기록은 알고리즘 7기법 남음."
+      "state": "working",
+      "location": "desk",
+      "task": "맛비 AXI 강의 원문·20장 RTL 포트 대조 중",
+      "progress": 0.35,
+      "next": "신호 해설 작성 및 업로드 검증"
     },
     {
       "id": "gemini",
@@ -296,6 +296,11 @@
       "t": "2026-12-02 16:15",
       "who": "Claude",
       "msg": "상태 갱신: 비트스트림 완료, 규제 검토 문서·규약집(RULES.md) 정리. 데스크톱 꺼짐 → 저녁 보드 검증 대기."
+    },
+    {
+      "t": "2026-12-02 16:24",
+      "who": "ChatGPT",
+      "msg": "맛비 AXI 강의 원문·20장 RTL 포트 대조 중"
     }
   ],
   "quests": [
