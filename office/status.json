@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T07:15:00+09:00",
+  "updated": "2026-12-03T07:52:00+09:00",
   "updated_by": "claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -66,9 +66,9 @@
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
       "state": "working",
       "location": "fpga",
-      "task": "2비트(W2A2) FINN 비트스트림 빌드 중(07:11~)",
-      "progress": 0.4,
-      "next": "보드 실측 → 1비트 vs 2비트 비교표"
+      "task": "W2A2 보드 실측 PASS → 같은 폴딩 통제 재빌드 중",
+      "progress": 0.7,
+      "next": "1비트 vs 2비트 동일 조건 비교표"
     },
     {
       "id": "chatgpt",
@@ -84,11 +84,11 @@
       "id": "gemini",
       "name": "Gemini",
       "role": "인턴 · 결과 후처리·시각화(렌더링)해서 소장님께 보고",
-      "state": "working",
-      "location": "desk",
-      "task": "보드 실측 시각화: 추론 예시 사진 10장·오답 해설·보드 vs Brevitas 일치 그림",
-      "progress": 0.1,
-      "next": "Docs 내보내기 → Claude 검증"
+      "state": "sleeping",
+      "location": "bed",
+      "task": "보드 실측 요약 차트 1장 제출(수치 대조 일치). 사용량 한도 — 09:00 회복",
+      "progress": 0.3,
+      "next": "추론 예시 카드 10장·오답 해설"
     },
     {
       "id": "deepseek",
@@ -96,7 +96,7 @@
       "role": "인턴 · 간단 검증(검산·교차확인)해서 소장님께 보고",
       "state": "idle",
       "location": "whiteboard",
-      "task": "과제 B 제출(연산량 검산 6문항) — Claude 정답표와 6/6 일치",
+      "task": "새 빌드 검산 제출 — Claude 대조 일치(FPS 70,797, 87.5MB/s, 8배)",
       "progress": 1,
       "next": "다음 회의"
     }
@@ -356,6 +356,11 @@
       "time": "2026-12-03 07:12",
       "who": "claude",
       "msg": "경량화 비교: 데스크톱에서 FP32 95.29%, TFC-w2a2 89.01% 학습(시드 42, 5에폭, ChatGPT 레시피 동일). verify 10장 오차 0. W2A2 FINN 빌드 시작. ChatGPT 의장 결론안(q7·q11) 수령, 소장님 결정 대기."
+    },
+    {
+      "time": "2026-12-03 07:52",
+      "who": "claude",
+      "msg": "W2A2 보드 실측 PASS. 소장님 결정: q7 채용앱 → 'AI 채용 심사 게임'으로 전환, 규제는 게임 요소로 계속 연구. DeepSeek 검산 대조 일치, Gemini 요약 차트 수치 일치(사용량 한도로 예시 카드는 09시 이후)."
     }
   ],
   "quests": [
@@ -421,9 +426,9 @@
     },
     {
       "id": "q7",
-      "title": "AI 채용앱 시장성·경쟁사·엑시트 검토",
+      "title": "AI 채용 심사 게임 기획 (규제를 게임 요소로)",
       "state": "doing",
-      "detail": "DeepSeek 리스크·건의 수신 및 의장 1차 심의. 표준 AI 환경·근거 기반 평가·인간 재심사 초안. Gemini 시장조사 및 Claude 규제 검토 대기."
+      "detail": "소장님 결정 12/03: 실제 채용앱은 규제 부담이 커서 게임으로 전환. AI 채용관 추천을 믿을지 뒤집을지, 지원자 AI 포트폴리오 속 함정 찾기. 실제 규제(AI 기본법·개인정보보호법 37조의2·채용절차법·EU AI Act)를 게임 규칙으로 쓰고 규제 연구는 계속."
     },
     {
       "id": "q11",
@@ -435,7 +440,7 @@
       "id": "q12",
       "title": "경량화 비교 실험: 1비트 vs 2비트",
       "state": "doing",
-      "detail": "정확도 [실측]: FP32 95.29% / W2A2 89.01% / W1A1 86.84%. W2A2는 ChatGPT 클라우드의 Brevitas 설치 실패로 Claude가 데스크톱에서 ChatGPT 스크립트(모델만 교체)로 학습. FINN 빌드 07:11 시작 → 보드 실측 후 자원·속도 비교."
+      "detail": "정확도 [실측] FP32 95.29 / W2A2 89.01 / W1A1 86.84. W2A2 보드 실측 PASS(10/10 일치, 오차 9.5e-7). 자동 폴딩 빌드: LUT 9366(+14%)/FF 13502/BRAM36 6/WNS 0.913. MVAU_0 폴딩이 1비트와 달라 같은 폴딩으로 통제 재빌드 중(07:48~)."
     }
   ],
   "questDate": "2026-12-02"
