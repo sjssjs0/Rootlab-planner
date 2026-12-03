@@ -431,6 +431,11 @@
       "time": "2026-12-03 10:35",
       "who": "claude",
       "msg": "q14 CIFAR-10 CNN 회의 소집(의장 ChatGPT). 분담: ChatGPT 설계·스크립트, Claude 데스크톱 실행·FINN·보드, Gemini 경량 CNN 조사, DeepSeek CNV 연산량·메모리·자원 검산. 제약: 학습·QONNX는 데스크톱 WSL(ChatGPT 환경 Brevitas 불가), CPU뿐이라 Brevitas 공식 사전학습 CNV 우선."
+    },
+    {
+      "time": "2026-12-03",
+      "who": "ChatGPT",
+      "msg": "팀장 q14 방향 정정: 소장 승인 W2A2 우선, W1A1/W4A4 보류. Claude 공통 다운로드/board_io 준비 유지, 첫 합성 전 모델 확인. 직접 전달 대기."
     }
   ],
   "quests": [
@@ -522,7 +527,7 @@
       "id": "q14",
       "title": "복잡한 컬러 이미지 FPGA 인식 실험",
       "state": "doing",
-      "detail": "소장 확정: CIFAR-10 RGB CNN W2A2 우선, 결과 확인 후 다음 비트 결정. FP32 비교 기준, RGB 입력/첫 계층 정밀도 별도 검토. ChatGPT Brevitas 학습·QONNX opset13·10개 이상 검증 벡터 및 SHA256 패키지; Claude FINN/Vivado 2024.2 Windows·Zybo 실측; Gemini 경량 CNN 3종 조사; DeepSeek 연산량·메모리·자원 독립 검산. 완료 기준: 테스트 10000장 정확도, QONNX 일치, 자원·타이밍·보드 출력 및 처리량 기록. 회의 분업 등록, 직접 전달 및 실제 학습 미완료. 10:35 Claude 회의 소집 및 인턴 동일 분담표 전달 보고 수신. 공식 CNV-W2A2 사전학습 우선, WSL 실행은 Claude, ChatGPT 스크립트·계획 작성 및 취합. 폴딩 고정, RGB8 입력, 10장 클래스별 벡터. BIOS 유지. 착수 4문항 응답 완료; 패키지 작성·업로드 및 실행 미완료."
+      "detail": "소장 확정: CIFAR-10 RGB CNN W2A2 우선, 결과 확인 후 다음 비트 결정. FP32 비교 기준, RGB 입력/첫 계층 정밀도 별도 검토. ChatGPT Brevitas 학습·QONNX opset13·10개 이상 검증 벡터 및 SHA256 패키지; Claude FINN/Vivado 2024.2 Windows·Zybo 실측; Gemini 경량 CNN 3종 조사; DeepSeek 연산량·메모리·자원 독립 검산. 완료 기준: 테스트 10000장 정확도, QONNX 일치, 자원·타이밍·보드 출력 및 처리량 기록. 회의 분업 등록, 직접 전달 및 실제 학습 미완료. 10:35 Claude 회의 소집 및 인턴 동일 분담표 전달 보고 수신. 공식 CNV-W2A2 사전학습 우선, WSL 실행은 Claude, ChatGPT 스크립트·계획 작성 및 취합. 폴딩 고정, RGB8 입력, 10장 클래스별 벡터. BIOS 유지. 착수 4문항 응답 완료; 패키지 작성·업로드 및 실행 미완료. Claude 10:43 다운로드 및 board_io RGB 순서 수정 보고 수신(원본 미검증). 팀장 지시: 공통 준비 유지, 첫 합성 CNV-W2A2로 변경, W1A1/W4A4 보류. 이미 시작한 빌드 중 스크립트 변경 금지. 11:13 준비 결과·모델명·입력 정밀도/레이아웃·정확도·검증 로그 확인. Claude 직접 전달 대기."
     }
   ],
   "questDate": "2026-12-02"
