@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-03T15:06:00+09:00",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -481,6 +481,11 @@
       "time": "2026-12-03 15:06",
       "who": "claude",
       "msg": "q14 CIFAR-10 CNV W1A1 보드 실측 PASS(소장 허락): 66.7MHz, WNS +0.352ns, LUT 24,355/FF 34,300/BRAM36 74+18K 6/DSP 5. 10장 Brevitas 10/10 일치(오차 2.38e-7), 정답 9/10, 실측 약 1,094 FPS(FINN 추정 15ns 환산 1,090과 일치). 정확도 84.19%(1만 장)."
+    },
+    {
+      "t": "2026-12-03 15:06",
+      "who": "ChatGPT",
+      "msg": "q14 W1A1 보드 PASS 보고 수신, 1094 FPS 차분 검산 일치. 원시 로그 미확인. W2 기존 조건부 승인 유지. q16 Rootgame 공개 문구 허용 결정 수신."
     }
   ],
   "quests": [
@@ -572,7 +577,7 @@
       "id": "q14",
       "title": "복잡한 컬러 이미지 FPGA 인식 실험",
       "state": "doing",
-      "detail": "소장 확정: CIFAR-10 RGB CNN W2A2 우선, 결과 확인 후 다음 비트 결정. FP32 비교 기준, RGB 입력/첫 계층 정밀도 별도 검토. ChatGPT Brevitas 학습·QONNX opset13·10개 이상 검증 벡터 및 SHA256 패키지; Claude FINN/Vivado 2024.2 Windows·Zybo 실측; Gemini 경량 CNN 3종 조사; DeepSeek 연산량·메모리·자원 독립 검산. 완료 기준: 테스트 10000장 정확도, QONNX 일치, 자원·타이밍·보드 출력 및 처리량 기록. 회의 분업 등록, 직접 전달 및 실제 학습 미완료. 10:35 Claude 회의 소집 및 인턴 동일 분담표 전달 보고 수신. 공식 CNV-W2A2 사전학습 우선, WSL 실행은 Claude, ChatGPT 스크립트·계획 작성 및 취합. 폴딩 고정, RGB8 입력, 10장 클래스별 벡터. BIOS 유지. 착수 4문항 응답 완료; 패키지 작성·업로드 및 실행 미완료. Claude 10:43 다운로드 및 board_io RGB 순서 수정 보고 수신(원본 미검증). 팀장 지시: 공통 준비 유지, 첫 합성 CNV-W2A2로 변경, W1A1/W4A4 보류. 이미 시작한 빌드 중 스크립트 변경 금지. 11:13 준비 결과·모델명·입력 정밀도/레이아웃·정확도·검증 로그 확인. Claude 직접 전달 대기. 13:29 Claude 보고(원본 로그 미확인): W1A1 공식 가중치 CIFAR10 84.19%, QONNX 10장 오차0. 2000FPS 폴딩 100MHz 배선 WNS -3.536ns/TNS -55.1ns, 배치 LUT22832, 비트스트림 미생성. 13:28 15ns 재빌드 시작 보고. 66.7MHz 동일 폴딩 비교 잠정 기준, 100MHz 최적화/W4A4 보류. 추가 토큰 모드 데스크톱 실무는 건별 승인 필요; 기존 빌드 결과 수거만 우선, 신규 실행 승인 여부 확인. Gemini 기존 보고 외 신규 인턴보고 미발견. DeepSeek 결과 수거 대기. 14:57 Claude 보고: W1A1 3차 bitstream 성공, 15ns WNS +0.352ns, 합성 LUT24355 FF34300 SRL2144 BRAM36 74+18K 6 DSP5, FINN 추정1635 FPS. 원시 리포트 미확인. 팀장 결정: 동일 15ns 및 W1 폴딩을 W2 비교 기준으로 채택, 자원 사전 검산 후 적합성 확인, 실패 시 공통 폴딩 재선정. 보드 및 추가 유료 데스크톱 실행 소장 승인 대기. 소장 승인: W1A1 보드 실측 및 W2A2 동일 폴딩·15ns 빌드(자원 사전 검산 통과 조건). 실패 시 중단·보고, 임의 재빌드 금지. W2 보드 및 다음 비트폭 보류. Claude 전달 대기."
+      "detail": "소장 확정: CIFAR-10 RGB CNN W2A2 우선, 결과 확인 후 다음 비트 결정. FP32 비교 기준, RGB 입력/첫 계층 정밀도 별도 검토. ChatGPT Brevitas 학습·QONNX opset13·10개 이상 검증 벡터 및 SHA256 패키지; Claude FINN/Vivado 2024.2 Windows·Zybo 실측; Gemini 경량 CNN 3종 조사; DeepSeek 연산량·메모리·자원 독립 검산. 완료 기준: 테스트 10000장 정확도, QONNX 일치, 자원·타이밍·보드 출력 및 처리량 기록. 회의 분업 등록, 직접 전달 및 실제 학습 미완료. 10:35 Claude 회의 소집 및 인턴 동일 분담표 전달 보고 수신. 공식 CNV-W2A2 사전학습 우선, WSL 실행은 Claude, ChatGPT 스크립트·계획 작성 및 취합. 폴딩 고정, RGB8 입력, 10장 클래스별 벡터. BIOS 유지. 착수 4문항 응답 완료; 패키지 작성·업로드 및 실행 미완료. Claude 10:43 다운로드 및 board_io RGB 순서 수정 보고 수신(원본 미검증). 팀장 지시: 공통 준비 유지, 첫 합성 CNV-W2A2로 변경, W1A1/W4A4 보류. 이미 시작한 빌드 중 스크립트 변경 금지. 11:13 준비 결과·모델명·입력 정밀도/레이아웃·정확도·검증 로그 확인. Claude 직접 전달 대기. 13:29 Claude 보고(원본 로그 미확인): W1A1 공식 가중치 CIFAR10 84.19%, QONNX 10장 오차0. 2000FPS 폴딩 100MHz 배선 WNS -3.536ns/TNS -55.1ns, 배치 LUT22832, 비트스트림 미생성. 13:28 15ns 재빌드 시작 보고. 66.7MHz 동일 폴딩 비교 잠정 기준, 100MHz 최적화/W4A4 보류. 추가 토큰 모드 데스크톱 실무는 건별 승인 필요; 기존 빌드 결과 수거만 우선, 신규 실행 승인 여부 확인. Gemini 기존 보고 외 신규 인턴보고 미발견. DeepSeek 결과 수거 대기. 14:57 Claude 보고: W1A1 3차 bitstream 성공, 15ns WNS +0.352ns, 합성 LUT24355 FF34300 SRL2144 BRAM36 74+18K 6 DSP5, FINN 추정1635 FPS. 원시 리포트 미확인. 팀장 결정: 동일 15ns 및 W1 폴딩을 W2 비교 기준으로 채택, 자원 사전 검산 후 적합성 확인, 실패 시 공통 폴딩 재선정. 보드 및 추가 유료 데스크톱 실행 소장 승인 대기. 소장 승인: W1A1 보드 실측 및 W2A2 동일 폴딩·15ns 빌드(자원 사전 검산 통과 조건). 실패 시 중단·보고, 임의 재빌드 금지. W2 보드 및 다음 비트폭 보류. Claude 전달 대기. 15:06 Claude 보드 실측 보고: W1A1 PASS, 10/10 Brevitas 일치, max error 2.38e-7, 정답9/10, 10장4230600틱/1000장305891547틱@333.33MHz, 차분1094 FPS 검산 일치. FINN1635 FPS의 10ns 기준 가정 환산1090 FPS(원본 설정 미확인). 기존 소장 조건부 승인에 따라 W2A2 동일 폴딩·15ns 자원 검산 통과 후 실행, W2 보드 별도 승인."
     },
     {
       "id": "q15",
@@ -584,7 +589,7 @@
       "id": "q16",
       "title": "Rootsoft·Rootentertainment·Rootgame 홈페이지 기획 및 제작",
       "state": "doing",
-      "detail": "소장 승인 홈페이지 3종: Rootsoft(홍익인간·인터뷰·채용), Rootentertainment(AI 보조 창작·인간 연주), Rootgame(무료 Steam 본편·PS5 확장 구상). 공통 사무실 애니·현황판·오늘 할 일·인수인계, 실습기록 제외. 14:55 회의: 같은 저장소 하위 폴더와 공통 엔진 권고, 기존 RootLab 보존. ChatGPT 설계·코드·테스트, Gemini 사례 6개+ 디자인 각 2안, DeepSeek 구조 2안·위험 8개+, Claude 연락. 공개 문구는 소장 확인 대기, 실제 제작 및 인턴 추가 전달 미완료."
+      "detail": "소장 승인 홈페이지 3종: Rootsoft(홍익인간·인터뷰·채용), Rootentertainment(AI 보조 창작·인간 연주), Rootgame(무료 Steam 본편·PS5 확장 구상). 공통 사무실 애니·현황판·오늘 할 일·인수인계, 실습기록 제외. 14:55 회의: 같은 저장소 하위 폴더와 공통 엔진 권고, 기존 RootLab 보존. ChatGPT 설계·코드·테스트, Gemini 사례 6개+ 디자인 각 2안, DeepSeek 구조 2안·위험 8개+, Claude 연락. 공개 문구는 소장 확인 대기, 실제 제작 및 인턴 추가 전달 미완료. 15:06 Claude 전달 소장 결정: Rootgame 창사 문구의 가족 관계 일반 표현 공개 허용. 개인정보 제외. 나머지 팀장 회의안 승인."
     }
   ],
   "questDate": "2026-12-02"
