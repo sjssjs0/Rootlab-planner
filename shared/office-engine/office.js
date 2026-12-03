@@ -9,7 +9,7 @@ const cv = document.getElementById('office'), ctx = cv.getContext('2d');
 let S = 3, CS = 1;   // CS: 캐릭터·이름표 배율(모바일에서 크게)
 function resize() {
   const wrap = document.getElementById('officeWrap');
-  const mobile = window.innerWidth <= 700;
+  const mobile = !preview && window.innerWidth <= 700;
   CS = mobile ? 1.6 : 1;
   const w = mobile ? 680 : (wrap.clientWidth || 960);
   S = Math.max(2, Math.ceil(w * (window.devicePixelRatio || 1) / W));
@@ -23,6 +23,8 @@ window.addEventListener('resize', resize);
 function R(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
 
 // 캐릭터 외형 (오리지널 디자인)
+const company = document.body.dataset.company.toLowerCase();
+const preview = new URLSearchParams(location.search).has('preview');
 const LOOK = {
   claude:   { hair: '#7a4a2e', shirt: '#d9773f', pants: '#3b3b4f', skin: '#f2c9a0', acc: 'glasses', tag: '#d9773f' },
   chatgpt:  { hair: '#2d2d2d', shirt: '#2f9e83', pants: '#2f3a4a', skin: '#e8b48a', acc: 'headset', tag: '#2f9e83' },
@@ -31,6 +33,9 @@ const LOOK = {
   boss:     { hair: '#222',    shirt: '#c0392b', pants: '#2b2b33', skin: '#f0c49b', acc: 'mug',     tag: '#c0392b' }
 };
 
+const outfits={rootsoft:['#34465b','#435d51','#b6a18b','#58677a','#283744'],rootentertainment:['#a34862','#252536','#c49a50','#6553a0','#454052'],rootgame:['#e58b63','#58a98b','#a68bd4','#629bd1','#c65c78']};
+Object.values(LOOK).forEach((l,i)=>{if(outfits[company]){l.shirt=outfits[company][i];l.pants=company==='rootgame'?'#594c66':'#30323c';}});
+if(preview) document.body.classList.add('office-preview');
 // 사무실 위치(발 위치 기준)
 const SPOTS = {
   desk:       { claude: [36, 82], chatgpt: [92, 82], gemini: [36, 158], deepseek: [92, 158], boss: [262, 158] },
@@ -115,6 +120,28 @@ function drawBackground() {
   r(24, 168, 11, 6, '#f2efe6'); r(25, 169, 9, 1, '#ffffff');
   // 러그
   r(110, 160, 30, 20, '#b85450'); r(112, 162, 26, 16, '#c96a5f');
+  // Company-specific interior overlays, preserving walkable corridors.
+  const themes={rootsoft:['#e5eee7','#c7d5cc','#a8bcb0','#47665a'],rootentertainment:['#393044','#54445e','#47364f','#a77b52'],rootgame:['#f5dfd0','#e9bca1','#d6a88e','#8d665a']};
+  const p=themes[company];
+  if(p){
+    r(0,0,W,34,p[0]);r(0,34,W,8,p[3]);
+    for(let y=86;y<112;y+=6)r(0,y,W,6,y%12?p[1]:p[2]);
+    r(108,6,48,26,p[3]);r(110,8,44,22,'#fff7e8');
+    c.fillStyle=p[3];c.font='bold 6px sans-serif';c.fillText(company==='rootsoft'?'INTERVIEW':company==='rootgame'?'GAME STUDIO':'LIVE STUDIO',113,18);
+    r(156,40,54,32,p[1]);r(156,62,54,4,p[3]);
+    if(company==='rootsoft'){
+      r(163,47,18,12,'#fff');r(184,47,18,12,'#fff');for(let i=0;i<3;i++){r(165,49+i*3,12,1,'#668477');r(186,49+i*3,12,1,'#668477');}
+      r(148,124,66,22,'#52796b');r(152,128,58,14,'#dbe7df');
+    }else if(company==='rootentertainment'){
+      r(160,45,44,15,'#29232d');for(let i=0;i<14;i++){r(162+i*3,48,2,10,'#fff4df');if(i%3!==2)r(163+i*3,48,1,6,'#27222c');}
+      r(148,124,66,22,'#3b303e');for(let i=0;i<8;i++){r(154+i*7,128,2,12,'#b68a55');r(153+i*7,130+(i%3)*3,4,2,'#eee');}
+      for(const x of [10,58]){r(x,6,36,24,'#25212d');for(let i=0;i<5;i++)r(x+3+i*6,9,3,18,'#59465f');}
+    }else{
+      r(160,43,46,19,'#54445f');r(163,46,40,13,'#a9d7c1');r(166,53,34,4,'#75a16e');r(180,48,4,7,'#e58b63');
+      r(148,124,66,22,'#ad7862');r(152,128,58,14,'#f8e4c6');for(let i=0;i<5;i++)r(156+i*10,131,6,6,['#d77c76','#78a88a','#e9b85f'][i%3]);
+      r(110,160,30,20,'#a68bd4');r(114,164,22,12,'#e9d7f4');
+    }
+  }
   bg = off;
 }
 
@@ -162,6 +189,7 @@ class Agent {
     // 몸통/팔
     R(x + 2, y + 8, 8, 7, L.shirt); R(x + 1, y + 9 + bob, 2, 5, L.shirt); R(x + 9, y + 9 + (1 - bob), 2, 5, L.shirt);
     R(x + 1, y + 14 + bob, 2, 1, L.skin); R(x + 9, y + 14 + (1 - bob), 2, 1, L.skin);
+    if(company==='rootsoft'){R(x+5,y+8,2,6,'#f5f2e9');R(x+6,y+9,1,4,'#b46b52');} else if(company==='rootentertainment'){R(x+4,y+10,4,1,'#e5b86d');R(x+5,y+11,2,2,'#e5b86d');} else if(company==='rootgame'){R(x+3,y+8,6,2,'#f4e6d8');R(x+4,y+12,4,2,'#f4e6d8');}
     // 머리
     const hy = sleeping ? 2 : 0;
     R(x + 2, y + 1 + hy, 8, 7, L.skin); R(x + 2, y + hy, 8, 3, L.hair); R(x + 1, y + 1 + hy, 1, 4, L.hair); R(x + 10, y + 1 + hy, 1, 4, L.hair);
@@ -222,6 +250,7 @@ function drawDynamic(now) {
     });
     ctx.fillStyle = '#5b21b6'; ctx.font = '4px sans-serif'; ctx.fillText('사용량 제한', 24, 188);
   }
+  if(company==='rootsoft'||company==='rootgame'||company==='rootentertainment') return;
   // Zybo LED
   const ledOn = Math.floor(t * 2) % 2;
   R(166, 52, 2, 1, ledOn ? '#ff4d4d' : '#5a1a1a'); R(169, 52, 2, 1, ledOn ? '#5a1a1a' : '#4dff88');
