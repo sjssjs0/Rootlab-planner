@@ -308,13 +308,20 @@ function renderBoard(d) {
     `<li><span class="t">${esc(l.t || l.time)}</span><span class="w">${esc(l.who)}</span><span>${esc(l.msg)}</span></li>`).join('') || '<li class="meta">로그 없음</li>';
 }
 
+function validateStatus(d) {
+ const expected=location.pathname.split('/').filter(Boolean).slice(-2)[0];
+ if(!d || d.site_id!==expected || d.schema_version!==1) throw Error('site/schema mismatch');
+ for(const k of ['agents','quests','pipeline','log']) if(!Array.isArray(d[k]) || d[k].length>500 || d[k].some(x=>!x || typeof x!=='object' || Array.isArray(x))) throw Error('invalid '+k);
+ for(const a of d.agents) if(!['chatgpt','claude','gemini','deepseek','boss'].includes(a.id)) throw Error('invalid agent');
+ return d;
+}
 async function load() {
   let src = 'status.json';
   try {
     const r = await fetch('status.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error(r.status);
-    data = await r.json();
-  } catch (e) { data = FALLBACK; src = '내장 기본값'; }
+    data = validateStatus(await r.json());
+  } catch (e) { data = FALLBACK; src = '검증 실패 또는 수신 불가 · 내장 기본값'; }
   document.getElementById('dataSrc').textContent = '데이터: ' + src + ' · 1분마다 갱신';
   renderBoard(data); syncAgents(data);
 }
