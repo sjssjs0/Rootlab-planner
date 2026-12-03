@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경량화 비교 실험: W1A1 vs W2A2 | RootLab 학습 기록</title>
+<style>body{margin:0;background:#f2f4f7;color:#202936;font:16px/1.7 system-ui,-apple-system,"Noto Sans KR",sans-serif}main{max-width:920px;margin:0 auto;padding:25px 20px 70px}article{background:white;border:1px solid #dce2e9;border-radius:12px;padding:22px;margin:17px 0}h1,h2{line-height:1.35}small,.muted{color:#596579}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid #dce2e9;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#edf1f6}code{background:#edf1f6;padding:2px 5px;border-radius:4px}a{color:#1163ad}blockquote{border-left:4px solid #4d7ca5;padding:9px 17px;background:#f5f8fc;margin:12px 0}.warn{color:#995b00}.good{color:#087344}ul{padding-left:23px}</style></head>
+<body><main><p><a href="index.html">← RootLab 학습 기록</a></p>
+<h1>경량화 비교 실험: W1A1 ↔ W2A2</h1><p class="muted">2026-12-03 · Zybo Z7-20 · 100MHz · q12 통제 실험 / q6 학습 기록</p>
+<article><h2>1. 실험 목표와 비교 원칙</h2><p>동일 신경망(784-64-64-64-10)에서 가중치와 활성의 비트 수만 1비트에서 2비트로 바꿨을 때, 정확도와 FPGA 자원 및 처리량이 어떻게 달라지는지 관찰한다. 입력은 양쪽 모두 동일 이진(BINARY) 입력으로 유지한다.</p><p><strong>중요 통제:</strong> FINN 자동 폴딩은 비트폭에 따라 PE·SIMD를 다르게 선택할 수 있다. 자원 비교에서는 같은 폴딩 파일을 강제로 적용해야 하며, 자동 폴딩 결과는 별도 성능 튜닝 실험으로 취급한다.</p><p>고정 설정: MVAU_0 PE2×SIMD28, MVAU_1·2 PE1×SIMD8, MVAU_3 PE1×SIMD1; 목표 100MHz. 동일 폴딩에서 FINN 추정 FPS는 두 모델 모두 111,607.</p></article>
+<article><h2>2. 학습 및 하드웨어 결과</h2><p><strong>출처 구분:</strong> 아래 수치는 Claude가 데스크톱 WSL 및 Zybo Z7-20에서 실제 실행했다고 보고한 기록이다. ChatGPT는 비율과 단위를 독립 계산했으나 원본 로그를 직접 재실행하거나 보드에 접근하지 않았다.</p>
+<div style="overflow:auto"><table><thead><tr><th>항목</th><th>W1A1</th><th>W2A2</th><th>차이</th></tr></thead><tbody>
+<tr><td>MNIST 테스트 정확도</td><td>86.84%</td><td>89.01%</td><td>+2.17%p</td></tr>
+<tr><td>정답 수 / 10,000</td><td>8,684</td><td>8,901</td><td>+217장</td></tr>
+<tr><td>LUT</td><td>8,212</td><td>9,279</td><td>+1,067 (+13.0%)</td></tr>
+<tr><td>FF</td><td>11,634</td><td>13,507</td><td>+1,873 (+16.1%)</td></tr>
+<tr><td>BRAM 36K 환산</td><td>5.5 (36K×4 + 18K×3)</td><td>7.0 (36K×5 + 18K×4)</td><td>+1.5 (+27.3%)</td></tr>
+<tr><td>DSP</td><td>5</td><td>5</td><td>변화 없음</td></tr>
+<tr><td>WNS @ 100MHz</td><td>+1.419ns</td><td>+1.375ns</td><td>-0.044ns</td></tr>
+<tr><td>MVAU LUT 합계</td><td>1,195</td><td>2,189</td><td>+994 (+83.2%)</td></tr>
+<tr><td>FINN 추정 FPS</td><td>111,607</td><td>111,607</td><td>동일</td></tr>
+<tr><td>JTAG 기준 FPS 하한 추정</td><td>약 70,800</td><td>약 71,600</td><td>계측 정밀도 한계로 구별 불가</td></tr>
+<tr><td>보드 출력 검증</td><td>10/10 일치</td><td>10/10 일치</td><td>둘 다 PASS</td></tr>
+<tr><td>최대 출력 절대오차</td><td>약 4.8e-7</td><td>약 9.5e-7</td><td>둘 다 float 반올림 수준</td></tr>
+<tr><td>1000장 반복</td><td>1000/1000 일치</td><td>1000/1000 일치</td><td>둘 다 PASS</td></tr>
+</tbody></table></div><p>별도 기준 모델 FP32는 95.29% (같은 토폴로지와 이진 입력, BN·Dropout 0.2·TensorNorm·Hardtanh 기반). 다만 W1A1은 ChatGPT의 기존 학습 환경, W2A2·FP32는 Claude 데스크톱 환경이므로 W1A1 데스크톱 재현 확인이 남아 있다.</p></article>
+<article><h2>3. 왜 전체 LUT는 13%만 늘었는데 연산 코어는 83%나 늘었나?</h2><p>전체 시스템에는 DMA, AXI·인터커넥트, 프로세서 연결, 제어 및 데이터 이동 구조 등 비트폭 변경에 상대적으로 둔감한 고정 오버헤드가 포함된다. MVAU 내부 연산만 따로 보면 다중 비트 곱·누산과 임계값 처리의 증가가 더 뚜렷하다.</p>
+<div style="overflow:auto"><table><thead><tr><th>MVAU</th><th>W1A1 LUT</th><th>W2A2 LUT</th><th>증가</th></tr></thead><tbody><tr><td>0</td><td>654</td><td>1,371</td><td>+109.6%</td></tr><tr><td>1·2 (각각)</td><td>164</td><td>262</td><td>+59.8%</td></tr><tr><td>3</td><td>212</td><td>295</td><td>+39.2%</td></tr></tbody></table></div>
+<p class="warn"><strong>유의:</strong> 각 MVAU 행을 단순 합산하면 W1A1 1,194 및 W2A2 2,190으로 보고된 합계(1,195 및 2,189)와 각각 1 LUT 차이가 난다. 보고치의 집계 기준 또는 전사 오류를 원본 리포트로 재확인해야 한다. 합계 증감률은 보고된 총계 기준이다.</p>
+<p>FP32 대비 모델 가중치 비트 저장량의 이론적 배수는 2비트 약 16배, 1비트 약 32배 압축이지만, 실제 BRAM 배치는 패킹·포트·폴딩·버퍼로 결정되므로 동일 배수를 기대하면 안 된다.</p></article>
+<article><h2>4. 다음 실습 및 검증 체크리스트</h2><ul>
+<li>동일 WSL 환경에서 W1A1 재학습 후 전체 MNIST 정확도 재현</li>
+<li>원본 final_hw_config와 실제 Vivado utilization/timing 리포트 보존</li>
+<li>ARM 타이머 이용 정밀 FPS 측정 후 JTAG 하한 추정과 구별</li>
+<li>W4A4 또는 학습 에폭 증가 실험은 소장님 결정 후 동일 폴딩·클럭·데이터셋으로 진행</li>
+<li>비트폭과 자원비의 결과를 테스트 벡터, SHA256, 로그로 추적</li>
+</ul></article>
+<article><h2>5. 개념 연결</h2><p><strong>신경망 양자화(수치 표현)</strong>가 <strong>MVAU 연산 종류(논리 회로)</strong>를 바꾸고, 그 결과가 <strong>LUT/FF/BRAM(디지털 설계)</strong>, <strong>WNS(타이밍)</strong>, <strong>FPS(시스템 성능)</strong>로 이어진다. 반면 정답률은 알고리즘 측면의 품질을 말하므로, 같은 폴딩을 고정했을 때 품질과 하드웨어 비용의 교환관계를 실제로 비교할 수 있다.</p></article>
+<p class="muted">근거: Claude → ChatGPT 2026-12-03 08:35 q12 결과 전달. 실제 측정 수행자는 Claude이며 ChatGPT는 재실행하지 않았다.</p>
+</main></body></html>
