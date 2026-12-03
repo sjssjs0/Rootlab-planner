@@ -80,3 +80,7 @@ canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering:
 @media(max-width:600px){#owner-today.quest-board{padding:10px}.quest-paper{padding:12px}.quest-paper li{font-size:16px;gap:9px}}
 
 .quest-paper li[data-state="doing"]>span:last-child{text-decoration:line-through;text-decoration-thickness:1px}.quest-paper li[data-state="done"]>span:last-child{text-decoration-line:line-through;text-decoration-style:double;text-decoration-thickness:1px}.quest-paper li[data-state="done"] .quest-number{background:#667849;color:#fff}.quest-paper li[data-state="doing"] .quest-number{background:#e0ad54}.quest-paper #quest-copy{margin-left:8px;cursor:pointer;min-height:44px}.quest-paper li[data-state="done"]{opacity:.8}
+/* Embedded live office: canvas only */
+body.office-preview header,body.office-preview main>section:not(:first-child),body.office-preview main>section:first-child>h2,body.office-preview .hint{display:none!important}
+body.office-preview,body.office-preview main,body.office-preview main>section:first-child{margin:0!important;padding:0!important;max-width:none!important;border:0!important;background:transparent;box-shadow:none;gap:0}
+body.office-preview #officeWrap{overflow:hidden!important;border-radius:0!important}body.office-preview #office{width:100%!important;max-width:100%!important;height:auto!important;display:block}
