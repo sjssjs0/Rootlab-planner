@@ -486,6 +486,11 @@
       "t": "2026-12-03 15:06",
       "who": "ChatGPT",
       "msg": "q14 W1A1 보드 PASS 보고 수신, 1094 FPS 차분 검산 일치. 원시 로그 미확인. W2 기존 조건부 승인 유지. q16 Rootgame 공개 문구 허용 결정 수신."
+    },
+    {
+      "t": "2026-12-03",
+      "who": "ChatGPT",
+      "msg": "q16 초기 홈페이지 3종 및 공통 사무실 엔진 12파일 생성 완료. 배포 렌더링 검증 대기."
     }
   ],
   "quests": [
@@ -589,7 +594,7 @@
       "id": "q16",
       "title": "Rootsoft·Rootentertainment·Rootgame 홈페이지 기획 및 제작",
       "state": "doing",
-      "detail": "소장 승인 홈페이지 3종: Rootsoft(홍익인간·인터뷰·채용), Rootentertainment(AI 보조 창작·인간 연주), Rootgame(무료 Steam 본편·PS5 확장 구상). 공통 사무실 애니·현황판·오늘 할 일·인수인계, 실습기록 제외. 14:55 회의: 같은 저장소 하위 폴더와 공통 엔진 권고, 기존 RootLab 보존. ChatGPT 설계·코드·테스트, Gemini 사례 6개+ 디자인 각 2안, DeepSeek 구조 2안·위험 8개+, Claude 연락. 공개 문구는 소장 확인 대기, 실제 제작 및 인턴 추가 전달 미완료. 15:06 Claude 전달 소장 결정: Rootgame 창사 문구의 가족 관계 일반 표현 공개 허용. 개인정보 제외. 나머지 팀장 회의안 승인."
+      "detail": "소장 승인 홈페이지 3종: Rootsoft(홍익인간·인터뷰·채용), Rootentertainment(AI 보조 창작·인간 연주), Rootgame(무료 Steam 본편·PS5 확장 구상). 공통 사무실 애니·현황판·오늘 할 일·인수인계, 실습기록 제외. 14:55 회의: 같은 저장소 하위 폴더와 공통 엔진 권고, 기존 RootLab 보존. ChatGPT 설계·코드·테스트, Gemini 사례 6개+ 디자인 각 2안, DeepSeek 구조 2안·위험 8개+, Claude 연락. 공개 문구는 소장 확인 대기, 실제 제작 및 인턴 추가 전달 미완료. 15:06 Claude 전달 소장 결정: Rootgame 창사 문구의 가족 관계 일반 표현 공개 허용. 개인정보 제외. 나머지 팀장 회의안 승인. 소장 즉시 제작 승인. 회사 홈페이지 3종 및 독립 office/status.json, 공통 CSS/JS, companies 목록 GitHub 생성 완료. 기존 RootLab 파일 보존. 브라우저 배포·시각 검증 및 인턴 검토 대기."
     }
   ],
   "questDate": "2026-12-02"
