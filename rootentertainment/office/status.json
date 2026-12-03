@@ -82,5 +82,7 @@
       "who": "ChatGPT",
       "msg": "초기 공개 홈페이지 및 독립 상황판 생성. 업무 상태는 별도 관리."
     }
-  ]
+  ],
+  "site_id": "rootentertainment",
+  "schema_version": 1
 }
