@@ -76,9 +76,9 @@
       "role": "Brevitas 학습·양자화 / QONNX export·검증 / 알고리즘 7개",
       "state": "working",
       "location": "desk",
-      "task": "q11/q13 공유 세계관 및 게임 우선 결정 반영, q7 회의 병행",
+      "task": "q14 CIFAR-10 W2A2 실험 회의 분업 및 모델 설계 준비, 게임 회의 병행",
       "progress": 0.5,
-      "next": "공통 세계관·전투 시스템 및 캐릭터 설계 인턴 검토, DeepSeek 보고 수거"
+      "next": "인턴 조사·검산 수거, 모델 구조 선정 및 학습 환경 확인"
     },
     {
       "id": "gemini",
@@ -416,6 +416,11 @@
       "time": "2026-12-03 10:16",
       "who": "ChatGPT",
       "msg": "소장 지시 반영: 기존 FPGA 업로드 완료 상태 확인, 다음 복잡한 이미지 인식 q14 등록. CIFAR-10 CNN은 의장 제안, 실제 학습/합성 미착수. 회의 후속 보고 수거 대기."
+    },
+    {
+      "time": "2026-12-03",
+      "who": "ChatGPT",
+      "msg": "소장 W2A2 우선 실험 확정. q14 분업 및 검증 기준 등록. 다른 AI 직접 전달 및 실제 실행은 미완료."
     }
   ],
   "quests": [
@@ -506,8 +511,8 @@
     {
       "id": "q14",
       "title": "복잡한 컬러 이미지 FPGA 인식 실험",
-      "state": "todo",
-      "detail": "소장 10:16 지시: 기존 회의·비트스트림·보드 작업 확인 후 복잡한 사진으로 진행. 의장 제안 CIFAR-10 RGB CNN, FP32 기준 및 W1A1/W2A2/W4A4 비교, QONNX 검증→FINN 자원·타이밍→Zybo 실측. 모델·입력 양자화·보드 자원 적합성 사전 검토. ChatGPT 학습/export 설계, Claude 데스크톱 실행 및 보드 검증. 실제 실행·전달 미완료."
+      "state": "doing",
+      "detail": "소장 확정: CIFAR-10 RGB CNN W2A2 우선, 결과 확인 후 다음 비트 결정. FP32 비교 기준, RGB 입력/첫 계층 정밀도 별도 검토. ChatGPT Brevitas 학습·QONNX opset13·10개 이상 검증 벡터 및 SHA256 패키지; Claude FINN/Vivado 2024.2 Windows·Zybo 실측; Gemini 경량 CNN 3종 조사; DeepSeek 연산량·메모리·자원 독립 검산. 완료 기준: 테스트 10000장 정확도, QONNX 일치, 자원·타이밍·보드 출력 및 처리량 기록. 회의 분업 등록, 직접 전달 및 실제 학습 미완료."
     }
   ],
   "questDate": "2026-12-02"
