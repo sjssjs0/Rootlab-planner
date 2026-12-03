@@ -1,0 +1,86 @@
+{
+  "updated": "2026-12-03",
+  "updated_by": "ChatGPT",
+  "project": "Rootsoft · 초기 기획",
+  "agents": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "role": "설계·제작",
+      "state": "waiting",
+      "location": "desk",
+      "task": "후속 기획 대기",
+      "progress": 0
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "role": "회의 연락",
+      "state": "waiting",
+      "location": "handoff",
+      "task": "전달 대기",
+      "progress": 0
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "자료 조사",
+      "state": "waiting",
+      "location": "desk",
+      "task": "조사 결과 대기",
+      "progress": 0
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "role": "검토",
+      "state": "waiting",
+      "location": "whiteboard",
+      "task": "검토 결과 대기",
+      "progress": 0
+    }
+  ],
+  "quests": [
+    {
+      "id": "q1",
+      "title": "인터뷰·채용 서비스 기획",
+      "detail": "인터뷰·채용 서비스 기획",
+      "state": "todo"
+    },
+    {
+      "id": "q2",
+      "title": "공개 자료 및 요구사항 조사",
+      "detail": "공개 자료 및 요구사항 조사",
+      "state": "todo"
+    }
+  ],
+  "pipeline": [
+    {
+      "step": "기획",
+      "owner": "ChatGPT",
+      "state": "todo"
+    },
+    {
+      "step": "조사·검토",
+      "owner": "Gemini / DeepSeek",
+      "state": "todo"
+    },
+    {
+      "step": "제작",
+      "owner": "ChatGPT",
+      "state": "todo"
+    },
+    {
+      "step": "검증·인수인계",
+      "owner": "팀장",
+      "state": "todo"
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-12-03",
+      "who": "ChatGPT",
+      "msg": "초기 공개 홈페이지 및 독립 상황판 생성. 업무 상태는 별도 관리."
+    }
+  ]
+}
