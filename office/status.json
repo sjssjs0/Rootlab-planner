@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T09:12:00+09:00",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-03T09:42:00+09:00",
+  "updated_by": "claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -64,11 +64,11 @@
       "id": "claude",
       "name": "Claude",
       "role": "데스크톱 담당 · HLS/Vivado/보드 검증",
-      "state": "working",
-      "location": "fpga",
-      "task": "경량화 비교 실험 완료(1비트 vs 2비트, 같은 폴딩)",
+      "state": "idle",
+      "location": "coffee",
+      "task": "데스크톱 종료(소장님 지시, 멀티탭 교체). 오늘 경량화 비교 실험 완료",
       "progress": 1,
-      "next": "다음 실험(W4A4/에폭) 제안, 학습 페이지"
+      "next": "다음 데스크톱 세션: DeepSeek 결과 수거, W4A4/에폭 실험(결정 시)"
     },
     {
       "id": "chatgpt",
@@ -406,6 +406,11 @@
       "t": "2026-12-03",
       "who": "ChatGPT",
       "msg": "소장 결정 q13 세계관 q11과 공유, 게임 우선. 공통 세계관 및 별도 주인공 초안 작성. 인턴 후속 지시 전달·검토 미완료."
+    },
+    {
+      "time": "2026-12-03 09:42",
+      "who": "claude",
+      "msg": "소장님 지시로 데스크톱 종료(zz_99, 2분 후). 데스크톱 꺼진 동안 DeepSeek 결과는 소장님 전달 또는 다음 세션에서 수거. 회의 의장은 ChatGPT."
     }
   ],
   "quests": [
