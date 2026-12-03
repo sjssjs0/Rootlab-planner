@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-03T14:45:00+09:00",
   "updated_by": "ChatGPT",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -451,6 +451,11 @@
       "t": "2026-12-03",
       "who": "ChatGPT",
       "msg": "소장 승인 q15 RootLab Worker 개발 등록. Claude 추가 토큰 모드에서는 회의 연락만, 설치·실행은 정상 사용량 회복 후. 기존 과제 병행."
+    },
+    {
+      "t": "2026-12-03 14:45",
+      "who": "ChatGPT",
+      "msg": "q15 회의 착수, Claude 현장 정보 및 인턴 전달 보고 수신. 단일 실행·허용 명령·장애 복구 설계 결정. 코드 및 실환경 검증 전."
     }
   ],
   "quests": [
@@ -548,7 +553,7 @@
       "id": "q15",
       "title": "RootLab Worker: Task Bot + Build Bot",
       "state": "doing",
-      "detail": "소장 승인: AI 없는 데스크톱 실행 엔진 개발. ChatGPT 설계·코드·테스트·설치 매뉴얼·비공개 Drive 패키지 준비, 12/06 Claude 정상 사용량 회복 후 설치·기존 FINN/Vivado/WSL 스크립트 연동 및 실환경 검증. Gemini 도구 조사, DeepSeek 장애복구·중복·보안 검산. 허용 명령/매개변수만 실행, 비공개 대기열, 로그·결과 동기화, 재부팅 복구. 기존 과제 유지. 실제 코드 작성·설치·인턴 전달 아직 미완료."
+      "detail": "소장 승인: AI 없는 데스크톱 실행 엔진 개발. ChatGPT 설계·코드·테스트·설치 매뉴얼·비공개 Drive 패키지 준비, 12/06 Claude 정상 사용량 회복 후 설치·기존 FINN/Vivado/WSL 스크립트 연동 및 실환경 검증. Gemini 도구 조사, DeepSeek 장애복구·중복·보안 검산. 허용 명령/매개변수만 실행, 비공개 대기열, 로그·결과 동기화, 재부팅 복구. 기존 과제 유지. 실제 코드 작성·설치·인턴 전달 아직 미완료. 14:45 Claude 회의 소집 및 Gemini/DeepSeek 과제 전달 보고 수신. 초기 설계: Windows Python/SQLite 단일 빌드 실행, 허용 스크립트 어댑터, 비공개 Drive 대기열, 실패 시 조건 변경 금지, 재부팅 시 중단 상태 확인. 인턴 결과 및 기존 스크립트 원문 검증 대기."
     }
   ],
   "questDate": "2026-12-02"
