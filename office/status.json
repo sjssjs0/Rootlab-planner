@@ -68,7 +68,7 @@
       "location": "coffee",
       "task": "데스크톱 종료(소장님 지시, 멀티탭 교체). 오늘 경량화 비교 실험 완료",
       "progress": 1,
-      "next": "다음 데스크톱 세션: DeepSeek 결과 수거, W4A4/에폭 실험(결정 시)"
+      "next": "다음 데스크톱 세션: Qwen·Grok 회의 채널 설정 및 기존 DeepSeek 자료 인수인계"
     },
     {
       "id": "chatgpt",
@@ -91,14 +91,24 @@
       "next": "원문 URL·직접 인터뷰와 2차 자료 구분 보강 요청 대기"
     },
     {
-      "id": "deepseek",
-      "name": "DeepSeek",
-      "role": "인턴 · 간단 검증(검산·교차확인)해서 소장님께 보고",
-      "state": "idle",
+      "id": "qwen",
+      "name": "Qwen",
+      "role": "인턴 · 코딩·자동화·이론 검산·대안 설계",
+      "state": "waiting",
       "location": "whiteboard",
-      "task": "새 빌드 검산 제출 — Claude 대조 일치(FPS 70,797, 87.5MB/s, 8배)",
-      "progress": 1,
-      "next": "다음 회의"
+      "task": "신규 영입 · 연결 및 실무 검증 대기",
+      "progress": 0,
+      "next": "회의 채널 설정 및 첫 과제"
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "role": "인턴 · 공개 기술 조사·성공 사례·독립 비판",
+      "state": "waiting",
+      "location": "whiteboard",
+      "task": "신규 영입 · 연결 및 실무 검증 대기",
+      "progress": 0,
+      "next": "회의 채널 설정 및 첫 과제"
     }
   ],
   "log": [
@@ -606,6 +616,11 @@
       "t": "2026-12-04",
       "who": "ChatGPT",
       "msg": "12/06 일요일 소장 지시: Claude 정상 사용량 리셋 확인 후 q14 원인 분리·디버깅·실제 보드 기능 검증을 집중 진행. 기존 승인·사용량 교대 규약 준수, 신규 빌드 승인 범위 확인. 보드 golden 일치 및 FPS 검증 성공 후 실습노트(q6), 유튜브 연구 개발기, Worker(q15) 제작 순으로 진행. 성공 전 실패 로그·코드·타이밍·검증 증거 보존. 미성공 시 완료 처리 금지."
+    },
+    {
+      "t": "2026-12-04",
+      "who": "ChatGPT",
+      "msg": "소장 지시: DeepSeek 퇴직, Qwen·Grok 신규 인턴 영입. 기존 기록 보존. 미완료 DeepSeek 과제는 Qwen(코드·검산·대안) 및 Grok(공개 조사·비판)으로 재배정, Gemini 유지. Qwen은 클라우드 모델 우선. 실제 연결·전달·화면 검증 대기."
     }
   ],
   "quests": [
