@@ -29,16 +29,19 @@ const LOOK = {
   claude:   { hair: '#7a4a2e', shirt: '#d9773f', pants: '#3b3b4f', skin: '#f2c9a0', acc: 'glasses', tag: '#d9773f' },
   chatgpt:  { hair: '#2d2d2d', shirt: '#2f9e83', pants: '#2f3a4a', skin: '#e8b48a', acc: 'headset', tag: '#2f9e83' },
   gemini:   { hair: '#3a4fb8', shirt: '#6b7cf0', pants: '#33335a', skin: '#f4d0ad', acc: 'papers',  tag: '#5b6ee8' },
-  deepseek: { hair: '#1e2a44', shirt: '#4a6fa5', pants: '#272f3f', skin: '#eac09a', acc: 'cap',     tag: '#4a6fa5' },
+  qwen:     { hair: '#33244b', shirt: '#8254cc', pants: '#332b49', skin: '#efc5a2', acc: 'cap',     tag: '#7246b8' },
+  grok:     { hair: '#253441', shirt: '#405e72', pants: '#263341', skin: '#e5ae85', acc: 'glasses',  tag: '#37566a' },
   boss:     { hair: '#222',    shirt: '#c0392b', pants: '#2b2b33', skin: '#f0c49b', acc: 'mug',     tag: '#c0392b' }
 };
 
 const outfits={rootsoft:['#34465b','#435d51','#b6a18b','#58677a','#283744'],rootentertainment:['#a34862','#252536','#c49a50','#6553a0','#454052'],rootgame:['#e58b63','#58a98b','#a68bd4','#629bd1','#c65c78']};
 Object.values(LOOK).forEach((l,i)=>{if(outfits[company]){l.shirt=outfits[company][i];l.pants=company==='rootgame'?'#594c66':'#30323c';}});
 if(preview) document.body.classList.add('office-preview');
+const DESKS = { claude: [14, 52], chatgpt: [70, 52], gemini: [14, 128], qwen: [70, 128], grok: [194, 158] };
+
 // 사무실 위치(발 위치 기준)
 const SPOTS = {
-  desk:       { claude: [36, 82], chatgpt: [92, 82], gemini: [36, 158], deepseek: [92, 158], boss: [262, 158] },
+  desk:       { ...Object.fromEntries(Object.entries(DESKS).map(([id, [x, y]]) => [id, [x + 22, y + 30]])), boss: [262, 158] },
   fpga:       [[170, 82], [192, 82]],
   handoff:    [[238, 72], [250, 74]],
   whiteboard: [[124, 54], [140, 56]],
@@ -91,13 +94,13 @@ function drawBackground() {
   // 커피머신 + 테이블
   r(264, 46, 34, 18, '#8a6a4f'); r(264, 46, 34, 3, '#a27f61');
   r(270, 30, 14, 17, '#3d3d46'); r(272, 33, 10, 6, '#1f1f26'); r(275, 41, 4, 3, '#eee'); r(286, 40, 6, 6, '#f5f5f5'); r(287, 41, 4, 3, '#6b3f22');
-  // 책상(위 2, 아래 2) — 모니터, 키보드, 의자
+  // 직원 책상 — 모니터와 키보드
   const desk = (x, y, scr) => {
     r(x, y, 44, 14, '#8a5a35'); r(x, y, 44, 3, '#a8734a'); r(x + 2, y + 14, 3, 6, '#6b4428'); r(x + 39, y + 14, 3, 6, '#6b4428');
     r(x + 14, y - 12, 18, 12, '#2b2b33'); r(x + 15, y - 11, 16, 9, scr); r(x + 21, y, 4, 2, '#2b2b33');
     r(x + 13, y + 5, 18, 3, '#d6d6dc'); r(x + 35, y + 4, 4, 5, '#f5f5f5');
   };
-  desk(14, 52, '#173a2c'); desk(70, 52, '#173a2c'); desk(14, 128, '#173a2c'); desk(70, 128, '#173a2c');
+  for (const [x, y] of Object.values(DESKS)) desk(x, y, '#173a2c');
   // FPGA 실험대: Zybo 보드 + 오실로스코프 + 측정기
   r(156, 52, 54, 14, '#6d7a86'); r(156, 52, 54, 3, '#8796a3'); r(158, 66, 3, 6, '#4d5660'); r(205, 66, 3, 6, '#4d5660');
   r(162, 47, 16, 7, '#1f6b3a'); r(164, 48, 5, 4, '#222'); r(171, 48, 2, 2, '#d4af37'); r(174, 48, 2, 2, '#d4af37');
@@ -228,9 +231,9 @@ function syncAgents(d) {
 function drawDynamic(now) {
   const t = now / 1000;
   const byId = id => agents.find(a => a.id === id);
-  const screens = [['claude', 15, 41], ['chatgpt', 71, 41], ['gemini', 15, 117], ['deepseek', 71, 117]];
-  for (const [id, x, y] of screens) {
+  for (const [id, [deskX, deskY]] of Object.entries(DESKS)) {
     const a = byId(id); if (!a) continue;
+    const x = deskX + 1, y = deskY - 11;
     const on = a.state === 'working' || (a.state === 'waiting' && Math.floor(t) % 2 === 0);
     if (a.state === 'offline' || a.state === 'off') { R(x + 14, y, 16, 9, '#111'); continue; }
     if (on) for (let i = 0; i < 4; i++) R(x + 16, y + 1 + i * 2, 3 + ((i * 7 + Math.floor(t * 3)) % 11), 1, '#57e389');
@@ -341,7 +344,7 @@ function validateStatus(d) {
  const expected=location.pathname.split('/').filter(Boolean).slice(-2)[0];
  if(!d || d.site_id!==expected || d.schema_version!==1) throw Error('site/schema mismatch');
  for(const k of ['agents','quests','pipeline','log']) if(!Array.isArray(d[k]) || d[k].length>500 || d[k].some(x=>!x || typeof x!=='object' || Array.isArray(x))) throw Error('invalid '+k);
- for(const a of d.agents) if(!['chatgpt','claude','gemini','deepseek','boss'].includes(a.id)) throw Error('invalid agent');
+ for(const a of d.agents) if(!Object.hasOwn(LOOK, a.id)) throw Error('invalid agent');
  return d;
 }
 async function load() {

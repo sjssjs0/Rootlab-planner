@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "updated_by": "ChatGPT",
   "project": "Rootgame · 초기 기획",
   "agents": [
@@ -24,19 +24,28 @@
     {
       "id": "gemini",
       "name": "Gemini",
-      "role": "자료 조사",
+      "role": "원본 자료 기반 검산·독립 검증",
       "state": "waiting",
       "location": "desk",
-      "task": "조사 결과 대기",
+      "task": "검증 자료 대기",
       "progress": 0
     },
     {
-      "id": "deepseek",
-      "name": "DeepSeek",
-      "role": "검토",
+      "id": "qwen",
+      "name": "Qwen",
+      "role": "코딩·자동화·이론 검산·대안 설계",
       "state": "waiting",
-      "location": "whiteboard",
-      "task": "검토 결과 대기",
+      "location": "desk",
+      "task": "과제 배정 대기",
+      "progress": 0
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "role": "공개 기술 조사·성공 사례·독립 비판",
+      "state": "waiting",
+      "location": "desk",
+      "task": "과제 배정 대기",
       "progress": 0
     }
   ],
@@ -62,7 +71,7 @@
     },
     {
       "step": "조사·검토",
-      "owner": "Gemini / DeepSeek",
+      "owner": "Gemini / Qwen / Grok",
       "state": "todo"
     },
     {
@@ -81,6 +90,11 @@
       "t": "2026-12-03",
       "who": "ChatGPT",
       "msg": "초기 공개 홈페이지 및 독립 상황판 생성. 업무 상태는 별도 관리."
+    },
+    {
+      "t": "2026-12-04",
+      "who": "ChatGPT",
+      "msg": "현직 명단과 사무실 애니메이션에 Qwen·Grok을 반영하고 조사·검토 분담을 갱신."
     }
   ],
   "site_id": "rootgame",
