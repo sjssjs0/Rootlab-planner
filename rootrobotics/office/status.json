@@ -1,0 +1,93 @@
+{
+  "updated": "2026-12-06",
+  "updated_by": "ChatGPT",
+  "project": "RootRobotics · 자동 전자회로 계측기",
+  "agents": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "role": "설계·제작",
+      "state": "waiting",
+      "location": "desk",
+      "task": "설립 첫 회의 대기",
+      "progress": 0
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "role": "회의 연락",
+      "state": "waiting",
+      "location": "handoff",
+      "task": "설립 첫 회의 대기",
+      "progress": 0
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "원본 자료 기반 검산·독립 검증",
+      "state": "waiting",
+      "location": "desk",
+      "task": "설립 첫 회의 대기",
+      "progress": 0
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "role": "코딩·자동화·이론 검산·대안 설계",
+      "state": "waiting",
+      "location": "desk",
+      "task": "설립 첫 회의 대기",
+      "progress": 0
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "role": "공개 기술 조사·성공 사례·독립 비판",
+      "state": "waiting",
+      "location": "desk",
+      "task": "설립 첫 회의 대기",
+      "progress": 0
+    }
+  ],
+  "quests": [
+    {
+      "id": "r01",
+      "title": "R01 · 자동 전자회로 계측기",
+      "state": "todo",
+      "detail": "AutoProber, PROBoter, apertus PCB Prober 원본 및 라이선스 확인. P2S 활용, XYZ 기구, 계측기 PC 연동, 정밀도·비용·보유 자원 검토. 전류 제한 저전압 회로만 초기 대상으로 하며 무전원 접촉, 방전 확인, 독립 차단 및 안전 검증 계획 수립. 구매·제작은 별도 승인."
+    },
+    {
+      "id": "r02",
+      "title": "범용 작업 보조 로봇팔",
+      "state": "todo",
+      "detail": "부품 운반·분류 및 비통전 실험 보조 후보. 후속 검토."
+    }
+  ],
+  "pipeline": [
+    {
+      "step": "성공 사례 조사 및 안전 요구사항",
+      "owner": "ChatGPT",
+      "state": "todo"
+    },
+    {
+      "step": "기구 설계 및 비용 검토",
+      "owner": "Claude",
+      "state": "todo"
+    },
+    {
+      "step": "저전압 시제품 검증",
+      "owner": "ChatGPT",
+      "state": "todo"
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-12-06",
+      "who": "ChatGPT",
+      "msg": "소장 지시로 RootRobotics 설립. 첫 연구과제 등록. 실제 제작 미착수."
+    }
+  ],
+  "site_id": "rootrobotics",
+  "schema_version": 1,
+  "questDate": "2026-12-06"
+}
