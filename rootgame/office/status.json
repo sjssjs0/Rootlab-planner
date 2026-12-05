@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "updated_by": "ChatGPT",
   "project": "Rootgame · 초기 기획",
   "agents": [
@@ -51,6 +51,12 @@
   ],
   "quests": [
     {
+      "id": "today-20261206",
+      "title": "12/06 오늘 할 일 · 귀가 후 실행",
+      "state": "todo",
+      "detail": "Godot 4 데스크톱 환경 확인 및 테스트 계획\n여성향 RPG 공통 세계관 및 15시간 밝은 먼치킨 여주 JRPG 기획 정리\nRTX 2080 로컬 AI 에셋 및 상반신·머리·장신구 애니메이션 제작 가능성 검증\nAI 채용 심사 게임 별도 기획 유지\n공통: 품질 우선, 로컬·무료 도구 활용, 품질 타협 및 신규 승인 대상 작업은 소장 확인. 기존 과제 보존."
+    },
+    {
       "id": "q1",
       "title": "AI 채용 심사 게임 기획",
       "detail": "AI 채용 심사 게임 기획",
@@ -98,5 +104,6 @@
     }
   ],
   "site_id": "rootgame",
-  "schema_version": 1
+  "schema_version": 1,
+  "questDate": "2026-12-06"
 }
