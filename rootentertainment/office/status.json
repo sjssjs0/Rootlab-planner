@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "updated_by": "ChatGPT",
   "project": "Rootentertainment · 초기 기획",
   "agents": [
@@ -51,6 +51,12 @@
   ],
   "quests": [
     {
+      "id": "today-20261206",
+      "title": "12/06 오늘 할 일 · 귀가 후 실행",
+      "state": "todo",
+      "detail": "AI 보조 음악 창작과 인간 연주 협업 방식 및 초기 프로젝트 방향 정리\n로컬·무료 도구 후보와 품질 비교 기준 마련\n공통: 품질 우선, 로컬·무료 도구 활용, 품질 타협 및 신규 승인 대상 작업은 소장 확인. 기존 과제 보존."
+    },
+    {
       "id": "q1",
       "title": "음악 창작 및 인간 연주 협업 방식 기획",
       "detail": "음악 창작 및 인간 연주 협업 방식 기획",
@@ -98,5 +104,6 @@
     }
   ],
   "site_id": "rootentertainment",
-  "schema_version": 1
+  "schema_version": 1,
+  "questDate": "2026-12-06"
 }
