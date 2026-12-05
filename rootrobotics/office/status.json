@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "updated_by": "ChatGPT",
-  "project": "RootRobotics · 자동 전자회로 계측기",
+  "project": "RootRobotics · PCB 자동 검사기 V1",
   "agents": [
     {
       "id": "chatgpt",
@@ -52,9 +52,9 @@
   "quests": [
     {
       "id": "r01",
-      "title": "R01 · 자동 전자회로 계측기",
+      "title": "R01 · PCB 자동 검사기 V1",
       "state": "todo",
-      "detail": "AutoProber, PROBoter, apertus PCB Prober 원본 및 라이선스 확인. P2S 활용, XYZ 기구, 계측기 PC 연동, 정밀도·비용·보유 자원 검토. 전류 제한 저전압 회로만 초기 대상으로 하며 무전원 접촉, 방전 확인, 독립 차단 및 안전 검증 계획 수립. 구매·제작은 별도 승인."
+      "detail": "첫 제작 범위: 3018 CNC 기반 XYZ 이동, 카메라 외관 검사, 무전원 PCB 단선·쇼트 검사, 결과 자동 저장. 자동 부품 삽입·납땜·오실로스코프 연동·AI 회로 분석 보류. 실제 가격·정밀도·검사 기준 확인 후 구매 별도 승인."
     },
     {
       "id": "r02",
@@ -71,17 +71,17 @@
   ],
   "pipeline": [
     {
-      "step": "성공 사례 조사 및 안전 요구사항",
+      "step": "PCB 검사 요구사항 및 CNC 적합성 검토",
       "owner": "ChatGPT",
       "state": "todo"
     },
     {
-      "step": "기구 설계 및 비용 검토",
+      "step": "카메라·프로브 설계 및 BOM 검토",
       "owner": "Claude",
       "state": "todo"
     },
     {
-      "step": "저전압 시제품 검증",
+      "step": "무전원 PCB 검사 검증",
       "owner": "ChatGPT",
       "state": "todo"
     }
@@ -96,6 +96,11 @@
       "t": "2026-12-06",
       "who": "ChatGPT",
       "msg": "드론 제작 담당 및 안전 복귀 검증 과제 등록. 미착수."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "ChatGPT",
+      "msg": "소장 지시로 첫 제작 범위를 PCB 자동 검사기로 축소. 후속 연구과제는 보존."
     }
   ],
   "site_id": "rootrobotics",
