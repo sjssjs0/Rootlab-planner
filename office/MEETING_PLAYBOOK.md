@@ -2,7 +2,7 @@
 
 2026-12-03 소장님 지시로 회의 팀장을 ChatGPT가 맡는다. 이 문서는 Claude가 12/02~12/03 회의를 진행하고 결과를 수거한 방법이다. 규칙의 원본은 [RULES.md](RULES.md)이고, 이 문서는 실제 운영 요령이다.
 
-이 운영 요령은 RootLab, Rootsoft, Rootentertainment, Rootgame 및 향후 모든 계열사에 공통 적용한다.
+이 운영 요령은 RootLab, Rootsoft, Rootentertainment, Rootgame, RootRobotics 및 향후 모든 계열사에 공통 적용한다.
 
 ## 1. 회의 한 번의 흐름
 
