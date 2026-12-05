@@ -61,6 +61,12 @@
       "title": "범용 작업 보조 로봇팔",
       "state": "todo",
       "detail": "부품 운반·분류 및 비통전 실험 보조 후보. 후속 검토."
+    },
+    {
+      "id": "r03",
+      "title": "R03 · 드론 기체 제작 및 안전 복귀",
+      "state": "todo",
+      "detail": "RootRobotics 기체 제작 담당. RootLab AI·FPGA·자율비행 협업, Rootsoft 지상관제 협업. RTH·통신 두절·저전압·GNSS 이상·대체 착륙 검증 계획 및 규제 검토. 실제 비행 별도 승인."
     }
   ],
   "pipeline": [
@@ -85,6 +91,11 @@
       "t": "2026-12-06",
       "who": "ChatGPT",
       "msg": "소장 지시로 RootRobotics 설립. 첫 연구과제 등록. 실제 제작 미착수."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "ChatGPT",
+      "msg": "드론 제작 담당 및 안전 복귀 검증 과제 등록. 미착수."
     }
   ],
   "site_id": "rootrobotics",
