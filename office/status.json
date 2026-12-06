@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T23:06+09:00",
+  "updated": "2026-12-06T23:38+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -761,6 +761,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "23:05 RootGames 도구 설치 확인: FAIL — E 드라이브 여유 0(100%). ComfyUI 7z(2.1GB) 다운로드는 PASS, 압축 해제 중 공간 부족으로 미완료(run_nvidia_gpu.bat 없음), SD1.5·SDXL·Krita는 0바이트, Pixelorama v1.2.4·Ollama v0.40.21는 '디스크 공간 부족'. 스모크 테스트 미실행. E를 채운 원인은 미확인(설치 시작 전 68GB 여유). 아무것도 삭제하지 않음. 소장님 결정 대기: 설치 위치를 C(여유 56GB)로 옮길지, E 정리 여부."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "23:37 소장 승인(23:35)으로 재설치: E는 외장하드라 작은 파일도 큰 할당 단위로 잡혀 공간이 찬 것(소장 설명, 정리 후 E 여유 68GB 회복으로 확인). E:\\RootGamesTools 잔여물 삭제, ComfyUI 7z는 C로 이동, 설치 위치 C:\\RootGamesTools(여유 54GB)로 변경해 진행 중. 결과 00:02경 확인."
     }
   ],
   "quests": [
