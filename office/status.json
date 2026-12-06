@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06",
-  "updated_by": "ChatGPT",
+  "updated": "2026-12-06 14:45",
+  "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
   "pipeline": [
@@ -676,6 +676,11 @@
       "t": "2026-12-05",
       "who": "ChatGPT",
       "msg": "q14 원인 추적 완료: Vivado 2024.2 build 5239630 synth_design 직후 최초 불일치 확인. 원본 RTL PASS, 독립 MVAU_0 및 FINN 파티션 합성 후 각 25,043/28,800 불일치, 기존 배선 후 결과와 28,800개 전부 동일. 최초 07→0f, 음수 부분합 10→14비트 확장. 패키징 전후 RTL SHA-256 동일. Vivado 내부 최적화 규칙 미확정. https://drive.google.com/file/d/1n6W-DSKPeS4b0qx-XpxSLruOdCgaQx4v/view"
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "12:01 주간 리셋 후 소장 지시로 Claude 팀장 복귀(규약 50% 교대 기준, ChatGPT 팀장 보조). 14:40 회의 소집(기존 ChatGPT 대화 접근 불가로 새 대화). ChatGPT 수정 분배안 확정: P0 q14 CIFAR-10 10,000장 독립 검증(ChatGPT 스크립트→Claude 데스크톱·Zybo→DeepSeek 검산), P1 q14 실습노트·유튜브 영상(ChatGPT, Gemini 검토)·q15 Worker(ChatGPT 구현, Claude 설치는 P0 후, DeepSeek 위험검토), P2 q18 Optimizer·q17 사용량표·q16 홈페이지, P3 게임 q7·q11·q13. Gemini·DeepSeek 일감 전달 완료. 수거 17:30·20:30·23:00(Claude 예약)."
     }
   ],
   "quests": [
