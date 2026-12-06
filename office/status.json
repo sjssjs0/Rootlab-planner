@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T18:58+09:00",
+  "updated": "2026-12-06T19:35+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -716,6 +716,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "18:55 마감 수거. 과제표 — q14 10k 정확도 독립 검산: ChatGPT 실행·Qwen 스크립트·Claude/Gemini 시트 재집계 PASS. q14 실습노트 보완 2건: ChatGPT PASS. q14 후속 JTAG 구간 측정(새 빌드 없음): ChatGPT PASS[실측] — 4,096장 배치 32.941s(124.34 FPS) 중 JTAG 입력 쓰기 85.1%, 입력을 DDR에 미리 적재하면 4.915s(833.37 FPS, 적재 시간 제외), DMA 시작~완료 확인 4.28s로 동일. q15 직접/예약 실행: PASS. 게임 q7(Qwen)·q13(Gemini)·Godot/인디 JRPG 조사(Grok): PASS. RootGames Godot: 기본 프로젝트 생성, Godot 실행 파일 없음 → 헤드리스 UNKNOWN, Godot 4.7.2(공식 안정판) 새 설치 소장님 승인 대기. 사용량 18:25 — Claude 세션 6%·주간 12%(초기화 12/06 22:10, 12/13 12:00), Codex 5시간 41%·주간 46%(초기화 12/06 20:32, 12/11 18:20). Codex 주간 48% 게임 중단선까지 2%p, 50% 교대선까지 4%p. DeepSeek 미완료분 없음."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "19:25 회의: 소장님 진로 상의 조언 수거(ChatGPT·Gemini·Qwen, Grok은 무료 한도). 학습 순서 확정: FPGA 수업 → 보안 수업 → 고추건조기 실습 → STM 드론. 상세는 비공개 Drive 브리핑 11절."
     }
   ],
   "quests": [
