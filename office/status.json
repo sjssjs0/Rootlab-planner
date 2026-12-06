@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T19:35+09:00",
+  "updated": "2026-12-06T20:12+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -721,6 +721,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "19:25 회의: 소장님 진로 상의 조언 수거(ChatGPT·Gemini·Qwen, Grok은 무료 한도). 학습 순서 확정: FPGA 수업 → 보안 수업 → 고추건조기 실습 → STM 드론. 상세는 비공개 Drive 브리핑 11절."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "20:10 추가 수거: 미완료 2건 — Godot 4.7.2 설치·헤드리스 테스트 UNKNOWN(소장님 설치 승인 대기), Grok 진로 조언 UNKNOWN(무료 한도). 소장님이 데스크톱 사용 중이라 화면 조작 중단."
     }
   ],
   "quests": [
