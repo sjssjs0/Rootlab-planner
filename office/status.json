@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T00:35+09:00",
+  "updated": "2026-12-07T00:45+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -781,6 +781,11 @@
       "t": "2026-12-07",
       "who": "Claude",
       "msg": "00:35 Ollama v0.40.21 + qwen2.5vl:7b 설치 PASS, 그림 설명 실행 PASS(188s)이나 검수 성능 FAIL — 손가락 결함 있는 시험 그림을 '결함 없음'으로 판정. SNN venv C 재생성 PASS(IMPORT_OK torch 2.15.0+cpu, snnTorch 1.0.0; 편집 설치는 PYTHONUTF8=1로 해결), E 옛 venv 삭제 중, README 경로 갱신. E 여유 205GB, C 28GB, D 113GB. Vivado/Vitis 2024.1 제거: 1차 Access denied, 2차(관리자 실행 추정) exit 0이나 폴더 4개 남음 → UNKNOWN."
+    },
+    {
+      "t": "2026-12-07",
+      "who": "Claude",
+      "msg": "00:45 E:\\SNN\\venv(실데이터 0.3GB, 파일 약 1.5만+) 삭제 완료 → E 여유 205GB→245GB(약 40GB 회수, 외장하드 할당 단위 낭비 실측 확인). E 정리 누적: 68GB→245GB."
     }
   ],
   "quests": [
