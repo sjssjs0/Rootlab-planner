@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T00:45+09:00",
+  "updated": "2026-12-07T01:37+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -786,6 +786,11 @@
       "t": "2026-12-07",
       "who": "Claude",
       "msg": "00:45 E:\\SNN\\venv(실데이터 0.3GB, 파일 약 1.5만+) 삭제 완료 → E 여유 205GB→245GB(약 40GB 회수, 외장하드 할당 단위 낭비 실측 확인). E 정리 누적: 68GB→245GB."
+    },
+    {
+      "t": "2026-12-07",
+      "who": "Claude",
+      "msg": "01:36 저장소 이동 완료(기록 D:\\RootLab\\MIGRATION_20261207.md). E는 exFAT·할당 단위 1MB로 확인. E:\\SNN(12.8만 파일)·E:\\fb(9.4만 파일, tmp 포함 삭제 없이)·E:\\ai_fpga_setup → D:\\RootLab 이동 PASS. exFAT라 연결 경로 불가 → zz_*.bat 38개·setup_2204.sh 경로 재작성(.bak_20261207 백업). WSL FINN 환경(/opt/ai_fpga/envFINN24) 편집 설치 경로 8개 재작성 → FINN_IMPORT_OK. venv-yolo D 재생성 PASS(ultralytics·torch·numpy·cv2), venv-spiker D 재생성 PASS(torch 2.8.0+cpu, snnTorch 1.0.0). 구글 드라이브 캐시 → D:\\GoogleDriveFSCache(HKCU ContentCachePath, 재시작 후 G: 정상). 여유: C 31GB, D 137GB, E 526GB(정리 전 68GB). 미검증: q15 Worker·FINN 실제 빌드가 새 경로로 도는지(내일 첫 FPGA 작업 전 사전 점검 필요). 소장 지시로 컴퓨터 종료."
     }
   ],
   "quests": [
