@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T17:45+09:00",
+  "updated": "2026-12-06T18:28+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -706,6 +706,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "17:40 수거: q15 — 대화 직접 실행 PASS(16:13:41~16:13:48), 작업 스케줄러 예약 실행 PASS(\\RootLab-q15-FINN-Preflight-20261206, 16:28:05~16:28:12, desktop-nj9unon\\home, '로그온할 때만 실행'·Limited, C:\\Program Files\\WSL\\wsl.exe), 설정 변경 없음. q14 — Gemini 시트 재집계 정정 후 Claude 재집계와 일치(8,863/10,000, QONNX 10,000/10,000, 누락·중복 0, 클래스별 78.6~93.7%). Qwen 수정 스크립트 ChatGPT 앱 실행 대기 → 판정 UNKNOWN(18:55 확정). P1 실습노트: Gemini 체크리스트 10항목 중 보완 2건(디버깅 과정 섹션, FPS 표기 통일) ChatGPT에 전달. Codex 사용량 5시간 72%·주간 56% 남음."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "q14 최종 판정 PASS: Qwen 수정 스크립트를 ChatGPT 앱이 증거 ZIP 원본에서 무수정 실행(종료 코드 0) — 8,863/10,000, QONNX 10,000/10,000, 누락·중복 0, 클래스별 901/937/852/786/884/839/902/909/932/921, SHA-256 17/17, 로짓 최대 절대오차 4.768e-7. Claude·Gemini 시트 재집계와 일치. 실습노트 보완 2건 반영(ChatGPT). 18:25 게임 수거: Grok Godot·인디 JRPG 조사 PASS(4.8 RC 2 공식 블로그 확인, 4.7.2·이슈 번호는 미확인), Qwen q7 허점 8개+밸런스 시뮬 PASS(설계 산출물), Gemini q13 상용 JRPG 사례 5종 PASS(Steam·HLTB 출처 명시, 판매 추정치는 추정). ChatGPT Godot 환경 확인은 18:55."
     }
   ],
   "quests": [
