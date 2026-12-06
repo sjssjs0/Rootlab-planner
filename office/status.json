@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T20:12+09:00",
+  "updated": "2026-12-06T21:27+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -726,6 +726,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "20:10 추가 수거: 미완료 2건 — Godot 4.7.2 설치·헤드리스 테스트 UNKNOWN(소장님 설치 승인 대기), Grok 진로 조언 UNKNOWN(무료 한도). 소장님이 데스크톱 사용 중이라 화면 조작 중단."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "21:25 최종 수거(오늘 마감). 다음 날로 넘김: ① Godot 4.7.2 설치·헤드리스 테스트 UNKNOWN — 결정 대기(소장님 설치 승인), 담당 ChatGPT, Codex 주간 46%로 게임 중단선(48%) 근접 → 12/11 18:20 주간 초기화 뒤 진행 권장. ② Grok 진로 조언 UNKNOWN — Grok 무료 한도, 한도 해제 후 재요청(새 배정 아님). 오늘 완료: q14 10k 독립 검산 PASS, 실습노트 보완 PASS, JTAG 구간 측정 PASS, q15 직접/예약 실행 PASS, 게임 조사 3건 PASS."
     }
   ],
   "quests": [
