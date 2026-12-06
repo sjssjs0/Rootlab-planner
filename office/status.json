@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T22:38+09:00",
+  "updated": "2026-12-06T23:06+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -756,6 +756,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "22:36 소장 '전부 승인'(22:34)으로 RootGames 에셋 도구 설치 시작: E:\\RootGamesTools에 ComfyUI 포터블(NVIDIA)·SD1.5 fp16·SDXL base·Krita 5.3.3 포터블·Pixelorama·Ollama+qwen2.5vl:7b, 설치 후 스모크 테스트 자동 실행. 스크립트는 Claude 작성, 실행만 ChatGPT 앱(1차는 샌드박스 네트워크 차단으로 전부 FAILED, 2차 네트워크 허용으로 진행 중). E 드라이브 실제 여유 68GB(브리핑 154GB와 다름). 결과 23:00경 확인 예정."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "23:05 RootGames 도구 설치 확인: FAIL — E 드라이브 여유 0(100%). ComfyUI 7z(2.1GB) 다운로드는 PASS, 압축 해제 중 공간 부족으로 미완료(run_nvidia_gpu.bat 없음), SD1.5·SDXL·Krita는 0바이트, Pixelorama v1.2.4·Ollama v0.40.21는 '디스크 공간 부족'. 스모크 테스트 미실행. E를 채운 원인은 미확인(설치 시작 전 68GB 여유). 아무것도 삭제하지 않음. 소장님 결정 대기: 설치 위치를 C(여유 56GB)로 옮길지, E 정리 여부."
     }
   ],
   "quests": [
