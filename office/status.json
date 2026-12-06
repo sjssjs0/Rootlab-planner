@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T23:38+09:00",
+  "updated": "2026-12-07T00:12+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -766,6 +766,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "23:37 소장 승인(23:35)으로 재설치: E는 외장하드라 작은 파일도 큰 할당 단위로 잡혀 공간이 찬 것(소장 설명, 정리 후 E 여유 68GB 회복으로 확인). E:\\RootGamesTools 잔여물 삭제, ComfyUI 7z는 C로 이동, 설치 위치 C:\\RootGamesTools(여유 54GB)로 변경해 진행 중. 결과 00:02경 확인."
+    },
+    {
+      "t": "2026-12-07",
+      "who": "Claude",
+      "msg": "00:12 RootGames 도구 설치(C:\\RootGamesTools) 판정: ComfyUI 포터블 PASS, SD1.5 fp16(2.13GB) PASS, SDXL base(6.94GB) PASS, ComfyUI 스모크(512px 1장) PASS[실측], Krita 5.3.3 PASS(PowerShell 압축 해제 실패 → Claude가 unzip으로 해제), Pixelorama v1.2.4 PASS(Claude 스크립트 버그 수정 후 재실행). Ollama+qwen2.5vl:7b 설치·검수 시험 진행 중. C 여유 40GB. E 드라이브 조사: Downloads\\Vitis_2024.2 설치 원본 약 110GB, 휴지통 약 18GB, 작은 파일 많은 폴더 SNN\\venv·fb\\tmp·FreeCAD·Bambu·Steam — 정리는 소장 결정 대기."
     }
   ],
   "quests": [
