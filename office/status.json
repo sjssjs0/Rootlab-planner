@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T22:31+09:00",
+  "updated": "2026-12-06T22:38+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -751,6 +751,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "22:30 RootGames q13 프로토타입 3단계 자체 검증 PASS[실측, Godot 4.7.2 --headless, 실행만 ChatGPT 앱 1회]: 기존 T1~T5 + T6 도트 스프라이트 4종·타일 4종 생성(주인공 16x14, 121px), T7 슬라임 접촉→전투, T8 공격 적 12/20·주인공 27/30, T9 필살 일격 승리 EXP+5, T10 필드 복귀·슬라임 소멸. ROOTGAMES_STAGE3_PASS, exit=0. 로그 outputs/rootgames_q13_stage3_selftest.log, 2단계 코드 보존 field_stage2.gd.txt. 스프라이트는 코드 내 픽셀 데이터(외부 에셋·설치 없음). 창 화면 확인 UNKNOWN."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "22:36 소장 '전부 승인'(22:34)으로 RootGames 에셋 도구 설치 시작: E:\\RootGamesTools에 ComfyUI 포터블(NVIDIA)·SD1.5 fp16·SDXL base·Krita 5.3.3 포터블·Pixelorama·Ollama+qwen2.5vl:7b, 설치 후 스모크 테스트 자동 실행. 스크립트는 Claude 작성, 실행만 ChatGPT 앱(1차는 샌드박스 네트워크 차단으로 전부 FAILED, 2차 네트워크 허용으로 진행 중). E 드라이브 실제 여유 68GB(브리핑 154GB와 다름). 결과 23:00경 확인 예정."
     }
   ],
   "quests": [
