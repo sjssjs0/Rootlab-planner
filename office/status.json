@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T00:21+09:00",
+  "updated": "2026-12-07T00:35+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -776,6 +776,11 @@
       "t": "2026-12-07",
       "who": "Claude",
       "msg": "00:20 소장 승인(00:18) E 정리: ① E 휴지통 비움 ② E:\\Downloads\\Vitis_2024.2 설치 원본 삭제(Vivado 2024.2는 D:\\Vivado\\2024.2에 설치돼 q14 빌드에 사용 중) → E 여유 68GB→191GB. ③ E:\\SNN\\venv를 C:\\RootLab_envs\\SNN\\venv로 재생성 진행 중(135개 패키지 고정 버전, event-driven-snn 편집 설치), 검증 후 E 옛 venv 삭제 예정. Vivado/Vitis 2024.1(D:\\Vivado\\2024.1) 제거는 소장 문의 중."
+    },
+    {
+      "t": "2026-12-07",
+      "who": "Claude",
+      "msg": "00:35 Ollama v0.40.21 + qwen2.5vl:7b 설치 PASS, 그림 설명 실행 PASS(188s)이나 검수 성능 FAIL — 손가락 결함 있는 시험 그림을 '결함 없음'으로 판정. SNN venv C 재생성 PASS(IMPORT_OK torch 2.15.0+cpu, snnTorch 1.0.0; 편집 설치는 PYTHONUTF8=1로 해결), E 옛 venv 삭제 중, README 경로 갱신. E 여유 205GB, C 28GB, D 113GB. Vivado/Vitis 2024.1 제거: 1차 Access denied, 2차(관리자 실행 추정) exit 0이나 폴더 4개 남음 → UNKNOWN."
     }
   ],
   "quests": [
