@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T18:28+09:00",
+  "updated": "2026-12-06T18:58+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -711,6 +711,11 @@
       "t": "2026-12-06",
       "who": "Claude",
       "msg": "q14 최종 판정 PASS: Qwen 수정 스크립트를 ChatGPT 앱이 증거 ZIP 원본에서 무수정 실행(종료 코드 0) — 8,863/10,000, QONNX 10,000/10,000, 누락·중복 0, 클래스별 901/937/852/786/884/839/902/909/932/921, SHA-256 17/17, 로짓 최대 절대오차 4.768e-7. Claude·Gemini 시트 재집계와 일치. 실습노트 보완 2건 반영(ChatGPT). 18:25 게임 수거: Grok Godot·인디 JRPG 조사 PASS(4.8 RC 2 공식 블로그 확인, 4.7.2·이슈 번호는 미확인), Qwen q7 허점 8개+밸런스 시뮬 PASS(설계 산출물), Gemini q13 상용 JRPG 사례 5종 PASS(Steam·HLTB 출처 명시, 판매 추정치는 추정). ChatGPT Godot 환경 확인은 18:55."
+    },
+    {
+      "t": "2026-12-06",
+      "who": "Claude",
+      "msg": "18:55 마감 수거. 과제표 — q14 10k 정확도 독립 검산: ChatGPT 실행·Qwen 스크립트·Claude/Gemini 시트 재집계 PASS. q14 실습노트 보완 2건: ChatGPT PASS. q14 후속 JTAG 구간 측정(새 빌드 없음): ChatGPT PASS[실측] — 4,096장 배치 32.941s(124.34 FPS) 중 JTAG 입력 쓰기 85.1%, 입력을 DDR에 미리 적재하면 4.915s(833.37 FPS, 적재 시간 제외), DMA 시작~완료 확인 4.28s로 동일. q15 직접/예약 실행: PASS. 게임 q7(Qwen)·q13(Gemini)·Godot/인디 JRPG 조사(Grok): PASS. RootGames Godot: 기본 프로젝트 생성, Godot 실행 파일 없음 → 헤드리스 UNKNOWN, Godot 4.7.2(공식 안정판) 새 설치 소장님 승인 대기. 사용량 18:25 — Claude 세션 6%·주간 12%(초기화 12/06 22:10, 12/13 12:00), Codex 5시간 41%·주간 46%(초기화 12/06 20:32, 12/11 18:20). Codex 주간 48% 게임 중단선까지 2%p, 50% 교대선까지 4%p. DeepSeek 미완료분 없음."
     }
   ],
   "quests": [
