@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T06:00:00+09:00",
+  "updated": "2026-12-08T08:05:00+09:00",
   "updated_by": "Claude",
   "project": "Rootgame · 초기 기획",
   "agents": [
@@ -72,7 +72,13 @@
       "id": "q19",
       "title": "RootGames 로컬 원화 생성·검수 워커봇",
       "state": "todo",
-      "detail": "[2026-12-07 15:55 Claude 팀장 착수 전 보고 — RootGames 로컬 원화 생성·검수 워커봇]\n■ 환경 확인(실측 15:50): C 31GB·D 137GB·E 526GB(exFAT 1MB 단위) 여유. ComfyUI 0.47.0(torch 2.14.1+cu130) C:\\RootGamesTools, SD1.5 2.1GB+SDXL Base 6.9GB, Krita 5.3.3, Pixelorama 1.2.4, Ollama v0.40.21+qwen2.5vl:7b 5.6GB(손가락 결함 검출 FAIL). 커스텀 노드 없음. FPGA 환경 D:\\RootLab·WSL /opt/ai_fpga(12/07 이동 후 FINN_IMPORT_OK, 변경 금지).\n■ 사용량(15:52 ChatGPT 확인): Claude 세션 14%·주간 25%(초기화 12/13 12:00), Codex 5시간 2%·주간 55%(12/11 18:20) → Codex 교대선 50% 초과. 원화 시스템 본작업은 Claude+인턴, ChatGPT는 소장 배정 SSD 증설 검토+짧은 실행+최종 검수만.\n■ 라이선스 1차 확인(모델 카드 기준, 법률 자문 아님): Animagine XL 4.0 Opt = CreativeML Open RAIL++-M, 상업 이용 허용(사용 제한 조항 준수) → 출시용 후보 1순위. Illustrious XL = Fair AI Public License 1.0-SD(공유 조건, 제작사는 수익화 사용을 권장하지 않음) → 비교 시험만, 출시용은 소장 결정 대기. NoobAI XL = 카드에 모델·생성물 상업 이용 금지 문구(상위 라이선스와 충돌 논란) → 출시용 제외, 비교도 생략 제안. Anima(2B) = CircleStone Labs 비상업 라이선스(카드상 생성물 상업 이용은 허용, 모델 상업 사용은 별도 라이선스) → 출시용 보류, 소장 결정. 검수 AI(Qwen3-VL, InternVL3.5)·DWPose·MediaPipe·DINOv2·CLIP 라이선스는 Gemini가 공식 문서로 재확인.\n■ 배치 원칙: 실행 환경·작은 파일 D(ComfyUI 본체를 C→D:\\RootGames로 이전, 성공 확인 후 C 원본 정리), 모델 가중치·생성 결과 E(ComfyUI extra_model_paths로 E:\\RootGamesModels, Ollama OLLAMA_MODELS→E), C 신규 설치 0. 모델 순차 실행·사용 후 해제, 가상 메모리 변경 없음.\n■ 예상 추가 설치 용량(추정): 원화 모델 Animagine 6.9GB+Illustrious 6.9GB=약 14GB(E) / 검수 VLM 4종 Q4 약 15~18GB(E) / ControlNet(OpenPose·Depth SDXL)·IP-Adapter SDXL+CLIP Vision·DWPose 모델 약 8~10GB(E) / DINOv2·CLIP 약 2GB(E) / ComfyUI 커스텀 노드·검수 파이썬 환경·LoRA 학습 환경(sd-scripts) 약 6~9GB(D) → 합계 E 약 40GB, D 약 9GB, C는 이전 후 약 13GB 회수.\n■ 실행 순서·예상 시간(추정, 저녁 기준): P0 이전·배치(1h) → P0b 실행 경로 확보(1h, 아래 승인 필요) → P1 소규모 사전 시험 2모델×10장(1h) → P2 결함 데이터 준비(결함 100·정상 50, 인페인팅으로 손가락 과다·누락 등 생성 후 사람이 라벨 확정, 3~4h) + 검수 도구·VLM 비교(2~3h) → P1 본비교 100장(1~2h) → P3 일관성(IP-Adapter·ControlNet 먼저, LoRA 8GB 학습 시험 2~4h) → P4 워커봇(4~6h) → P5 표정 30장·상반신 3종(Godot, 4~8h). 총 약 20~30시간, 저녁 4~6회 분량.\n■ 업무 분배: Claude=설계·스크립트·ComfyUI API 워크플로·워커봇·결과 판정·상황판. ChatGPT=SSD 증설 검토(소장 배정), 실행 1회 요청 처리, 합격 후보 최종 검수(유료 AI 최종 검수 유지). Gemini=모델·도구 라이선스 공식 문서 재확인 표, 결함 분류표·평가 시트(Google Sheet). Qwen=평가 스크립트(검출률·오판율·시간·JSON/CSV), OpenCV 투명 배경·해상도·잘림·경계 검사, MediaPipe·DWPose 결과 정리 코드. Grok=X 최신: 8GB VRAM SDXL 애니 운용 팁, 애니 손 결함 검출·손 보정 노드 사례, Qwen3-VL·InternVL3.5 애니 검수 평. 소장님=라벨 최종 확정 일부, 승인 항목 결정.\n■ 소장 승인 필요: ① Illustrious XL·Anima 출시용 사용 여부(기본은 시험만) ② NoobAI 비교 생략 ③ P0b — Claude가 D:\\RootGames\\queue에 넣은 작업만 실행하는 전용 작업 스케줄러 실행기(허용 폴더 한정·로그·재시도 제한) 설치. 없으면 매 실행마다 ChatGPT(주간 55%) 필요. ④ 결함 시험용으로 '일부러 결함 있는 그림' 생성·보관(평가 데이터 전용 폴더, 외부 공개 금지).\n■ 상태 구분: 위 용량·시간은 추정, 설치·실행·검증은 아직 0건."
+      "detail": "[2026-12-07 15:55 Claude 팀장 착수 전 보고 — RootGames 로컬 원화 생성·검수 워커봇]\n■ 환경 확인(실측 15:50): C 31GB·D 137GB·E 526GB(exFAT 1MB 단위) 여유. ComfyUI 0.47.0(torch 2.14.1+cu130) C:\\RootGamesTools, SD1.5 2.1GB+SDXL Base 6.9GB, Krita 5.3.3, Pixelorama 1.2.4, Ollama v0.40.21+qwen2.5vl:7b 5.6GB(손가락 결함 검출 FAIL). 커스텀 노드 없음. FPGA 환경 D:\\RootLab·WSL /opt/ai_fpga(12/07 이동 후 FINN_IMPORT_OK, 변경 금지).\n■ 사용량(15:52 ChatGPT 확인): Claude 세션 14%·주간 25%(초기화 12/13 12:00), Codex 5시간 2%·주간 55%(12/11 18:20) → Codex 교대선 50% 초과. 원화 시스템 본작업은 Claude+인턴, ChatGPT는 소장 배정 SSD 증설 검토+짧은 실행+최종 검수만.\n■ 라이선스 1차 확인(모델 카드 기준, 법률 자문 아님): Animagine XL 4.0 Opt = CreativeML Open RAIL++-M, 상업 이용 허용(사용 제한 조항 준수) → 출시용 후보 1순위. Illustrious XL = Fair AI Public License 1.0-SD(공유 조건, 제작사는 수익화 사용을 권장하지 않음) → 비교 시험만, 출시용은 소장 결정 대기. NoobAI XL = 카드에 모델·생성물 상업 이용 금지 문구(상위 라이선스와 충돌 논란) → 출시용 제외, 비교도 생략 제안. Anima(2B) = CircleStone Labs 비상업 라이선스(카드상 생성물 상업 이용은 허용, 모델 상업 사용은 별도 라이선스) → 출시용 보류, 소장 결정. 검수 AI(Qwen3-VL, InternVL3.5)·DWPose·MediaPipe·DINOv2·CLIP 라이선스는 Gemini가 공식 문서로 재확인.\n■ 배치 원칙: 실행 환경·작은 파일 D(ComfyUI 본체를 C→D:\\RootGames로 이전, 성공 확인 후 C 원본 정리), 모델 가중치·생성 결과 E(ComfyUI extra_model_paths로 E:\\RootGamesModels, Ollama OLLAMA_MODELS→E), C 신규 설치 0. 모델 순차 실행·사용 후 해제, 가상 메모리 변경 없음.\n■ 예상 추가 설치 용량(추정): 원화 모델 Animagine 6.9GB+Illustrious 6.9GB=약 14GB(E) / 검수 VLM 4종 Q4 약 15~18GB(E) / ControlNet(OpenPose·Depth SDXL)·IP-Adapter SDXL+CLIP Vision·DWPose 모델 약 8~10GB(E) / DINOv2·CLIP 약 2GB(E) / ComfyUI 커스텀 노드·검수 파이썬 환경·LoRA 학습 환경(sd-scripts) 약 6~9GB(D) → 합계 E 약 40GB, D 약 9GB, C는 이전 후 약 13GB 회수.\n■ 실행 순서·예상 시간(추정, 저녁 기준): P0 이전·배치(1h) → P0b 실행 경로 확보(1h, 아래 승인 필요) → P1 소규모 사전 시험 2모델×10장(1h) → P2 결함 데이터 준비(결함 100·정상 50, 인페인팅으로 손가락 과다·누락 등 생성 후 사람이 라벨 확정, 3~4h) + 검수 도구·VLM 비교(2~3h) → P1 본비교 100장(1~2h) → P3 일관성(IP-Adapter·ControlNet 먼저, LoRA 8GB 학습 시험 2~4h) → P4 워커봇(4~6h) → P5 표정 30장·상반신 3종(Godot, 4~8h). 총 약 20~30시간, 저녁 4~6회 분량.\n■ 업무 분배: Claude=설계·스크립트·ComfyUI API 워크플로·워커봇·결과 판정·상황판. ChatGPT=SSD 증설 검토(소장 배정), 실행 1회 요청 처리, 합격 후보 최종 검수(유료 AI 최종 검수 유지). Gemini=모델·도구 라이선스 공식 문서 재확인 표, 결함 분류표·평가 시트(Google Sheet). Qwen=평가 스크립트(검출률·오판율·시간·JSON/CSV), OpenCV 투명 배경·해상도·잘림·경계 검사, MediaPipe·DWPose 결과 정리 코드. Grok=X 최신: 8GB VRAM SDXL 애니 운용 팁, 애니 손 결함 검출·손 보정 노드 사례, Qwen3-VL·InternVL3.5 애니 검수 평. 소장님=라벨 최종 확정 일부, 승인 항목 결정.\n■ 소장 승인 필요: ① Illustrious XL·Anima 출시용 사용 여부(기본은 시험만) ② NoobAI 비교 생략 ③ P0b — Claude가 D:\\RootGames\\queue에 넣은 작업만 실행하는 전용 작업 스케줄러 실행기(허용 폴더 한정·로그·재시도 제한) 설치. 없으면 매 실행마다 ChatGPT(주간 55%) 필요. ④ 결함 시험용으로 '일부러 결함 있는 그림' 생성·보관(평가 데이터 전용 폴더, 외부 공개 금지).\n■ 상태 구분: 위 용량·시간은 추정, 설치·실행·검증은 아직 0건.\n■ 2026-12-08 계획 수정(소장님 승인): 그래픽카드 신품(RTX 5060 Ti 16GB 유력) 도착 전까지 GPU 대량 생산 보류. 그동안 게임 뼈대·그림 규격표·원화 파이프라인 완성을 앞당긴다. 도착 후 캐릭터 1명 끝까지 완성→게임 삽입 검증→대량 생산. RULES 24장 RootGames 운영 방침 참조."
+    },
+    {
+      "id": "q20",
+      "title": "RootGames 데모 뼈대 + 그림 규격표 (게임 먼저 원칙)",
+      "state": "todo",
+      "detail": "[2026-12-08 소장님 지시] 운영 방침(RULES 24장)에 따라 GPU 도착 전 선행 작업. ① 그림 규격표 초안(Claude, Godot q13 시제품 기준) ② Godot 데모 뼈대: 포즈 교체식 전투 연출·대화창·저장·메뉴·맵 연결, 임시 그림은 규격 크기(Claude 구현, ChatGPT Windows 실행 확인) ③ 전투 수식·데이터 표 초안(ChatGPT, Codex 12/11 초기화 후 비중 확대) ④ 소장님 결정 대기: 데모 범위(파티원·NPC·몬스터·맵 수·플레이 시간), 캐릭터 카드, 시나리오 큰 줄기. ⑤ 다음 회의 첫 안건으로 RULES 24장 공지."
     }
   ],
   "pipeline": [
@@ -167,6 +173,11 @@
       "t": "2026-12-08",
       "who": "Claude",
       "msg": "[2026-12-08 06:00 소장 결정 — q19 포즈 고정 원칙] 고정할 곳과 안 할 곳을 나눈다. 고정 안 함: 오디션·일러스트·이벤트 그림(자유 생성으로 동세 유지, 소품 결함은 선발로 해결). 고정함: 전투 포즈·필드 스프라이트·움직이는 상반신(크기·발 위치·무기 방향·부품 분리 일관성). 고정 골격은 직접 그린 단순 골격 대신 오디션에서 잘 나온 그림에서 추출(DWPose)해 포즈 사전으로 쌓고, 몸 골격만·약하게 적용."
+    },
+    {
+      "t": "2026-12-08",
+      "who": "Claude",
+      "msg": "[2026-12-08 08:05] 소장님 지시로 RootGames 운영 방침 제정(RULES 24장: 게임 먼저·그림은 규격에 맞춰, 최종 원화 로컬 단일 경로, 그림 규격표 우선, 포즈 고정 원칙, 오디션 선발, 한 명 먼저 완성 후 대량 생산, GPU 대기 중 분업). q19 계획 수정, q20 데모 뼈대+그림 규격표 신설. 다음 회의 첫 안건으로 공지 예정."
     }
   ],
   "site_id": "rootgame",
