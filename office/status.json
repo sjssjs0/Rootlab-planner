@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T00:05:00+09:00",
+  "updated": "2026-12-08T00:50:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -836,6 +836,11 @@
       "t": "2026-12-08",
       "who": "Claude",
       "msg": "[2026-12-08 00:05 Claude] GPU 전력 제한 적용 확인(소장님 관리자 실행): RTX 2080 215W → 172W(80%). 적용 직후 실사용 전력 166~173W. 재부팅 시 원복. 온도 효과는 오디션 종료 후 hwmon 기록으로 전후 비교 예정."
+    },
+    {
+      "t": "2026-12-08",
+      "who": "Claude",
+      "msg": "[2026-12-08 00:50 Claude] 오디션 예시 183장 완료(재개 후 멈춤 없음, HOT_HOLD 없음). 그러나 약 20장(11%)이 회색 빈 그림·색 빠진 그림+색 점 얼룩으로 깨짐 — 장시간 부하 구간에서만 발생, 앞선 시험에선 없음. GPU 과열 또는 VRAM 불안정 추정(소프트웨어 가능성 남음). 같은 시드 재생성으로 원인 구분 제안(소장 승인 대기), 그 전까지 장시간 대량 생성 보류 권고. 전력 80% 효과: 온도 평균 83.6→81.9℃, 클럭 -3%. 램: ASRock B250M Pro4·i7-7700·DDR4, 4슬롯 중 2개(8GB×2 DDR4-2400), 최대 64GB → 증설안 보고. 보고서 D:\\RootGames\\reports\\audition_sample_squire_1st.md"
     }
   ],
   "quests": [
