@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T19:35:00+09:00",
+  "updated": "2026-12-07T20:10:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -806,6 +806,11 @@
       "t": "2026-12-07",
       "who": "Claude",
       "msg": "[2026-12-07 19:35 소장 결정 — q19 원화 시스템 승인 4건] ① Illustrious XL·Anima: 시험·비교만, 출시용은 Animagine XL 4.0만. ② NoobAI XL: 비교 시험에만 포함(출시용 제외, 생성물 외부 공개 금지). ③ 전용 작업 스케줄러 실행기(D:\\RootGames\\queue 한정·로그·재시도 제한) 설치 승인. ④ 결함 시험용 그림 생성·평가 전용 폴더 보관 승인(외부 공개 금지). → q19 P0 착수."
+    },
+    {
+      "t": "2026-12-07",
+      "who": "Claude",
+      "msg": "[2026-12-07 20:10 Claude] q19 P0 완료(실측). ComfyUI 본체 C→D:\\RootGames\\ComfyUI_windows_portable, 모델 E:\\RootGamesModels\\comfy(extra_model_paths, is_default), 결과 E:\\RootGamesOutputs, Ollama 실행파일 D:\\RootGames\\ollama·모델 E:\\OllamaModels(사용자 환경변수 OLLAMA_MODELS). 체크포인트 2개 C·E SHA-256 일치(SDXL 31E35C80…, SD1.5 E9476A13…), Ollama 10파일 바이트 일치. D에서 ComfyUI 기동·E 모델 인식·SD1.5 스모크 12초 PASS(파이프라인 확인용, 손 결함 있어 원화로는 불합격), Ollama qwen2.5vl:7b 인식 PASS. 전용 실행기 RootGamesRunner(작업 스케줄러, 현재 사용자, 1분 주기, D:\\RootGames\\queue → jobs 폴더 스크립트만, 1건씩, 재시도 없음, 로그 D:\\RootGames\\logs) 등록·자체 시험: 정상 rc0 done / 폴더 밖 경로 거부 / rc3 failed 분류 PASS. 첫 실행 때 변수명 충돌 버그($q↔$Q)로 1건 실패→수정 후 재시험 PASS. C 원본(25GB)은 아직 유지, 정리는 별도 단계. 여유: C 31GB·D 129GB·E 894GB. 다음: P1 Animagine XL 4.0 Opt 다운로드(실행기 작업 0006, HF LFS 해시 대조) → Illustrious·NoobAI(비교 전용) → 소규모 사전 시험."
     }
   ],
   "quests": [
