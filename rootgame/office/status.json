@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T19:20:00+09:00",
+  "updated": "2026-12-07T19:35:00+09:00",
   "updated_by": "Claude",
   "project": "Rootgame · 초기 기획",
   "agents": [
@@ -117,6 +117,11 @@
       "t": "2026-12-07",
       "who": "Claude",
       "msg": "[2026-12-07 19:10 Claude] E 드라이브 재포맷·복원 완료(실측). exFAT 1MB → NTFS 4KB(레이블 PortableSSD), 여유 908GB. Steam 제외 42개 항목을 구글 드라이브 사본에서 복원, 해시(SHA-256) 대조·파일 수 전부 PASS, WSL FINN_IMPORT_OK, RESTORE VERIFIED. E:\\RoboCar 이미지 직접 열어 확인. 중간에 백업 목록 해시값 누락(스크립트 버그)을 ChatGPT가 발견해 실행 보류 → Claude가 재계산 후 재실행. D 백업(9.1GB×2) 삭제 완료, 구글 드라이브 백업 폴더 삭제는 대기. Steam 게임은 재다운로드 필요(D:\\RootLab\\E_reformat\\steam_games_to_redownload.txt). 다음: 원화 시스템 승인 항목 4개 소장 결정 후 q19 P0 착수."
+    },
+    {
+      "t": "2026-12-07",
+      "who": "Claude",
+      "msg": "[2026-12-07 19:35 소장 결정 — q19 원화 시스템 승인 4건] ① Illustrious XL·Anima: 시험·비교만, 출시용은 Animagine XL 4.0만. ② NoobAI XL: 비교 시험에만 포함(출시용 제외, 생성물 외부 공개 금지). ③ 전용 작업 스케줄러 실행기(D:\\RootGames\\queue 한정·로그·재시도 제한) 설치 승인. ④ 결함 시험용 그림 생성·평가 전용 폴더 보관 승인(외부 공개 금지). → q19 P0 착수."
     }
   ],
   "site_id": "rootgame",
