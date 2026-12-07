@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T08:05:00+09:00",
+  "updated": "2026-12-08T08:40:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -856,6 +856,11 @@
       "t": "2026-12-08",
       "who": "Claude",
       "msg": "[2026-12-08 08:05] 소장님 지시로 RootGames 운영 방침 제정(RULES 24장: 게임 먼저·그림은 규격에 맞춰, 최종 원화 로컬 단일 경로, 그림 규격표 우선, 포즈 고정 원칙, 오디션 선발, 한 명 먼저 완성 후 대량 생산, GPU 대기 중 분업). q19 계획 수정, q20 데모 뼈대+그림 규격표 신설. 다음 회의 첫 안건으로 공지 예정."
+    },
+    {
+      "t": "2026-12-08",
+      "who": "Claude",
+      "msg": "[2026-12-08 08:40] 소장님 지시: 맥락에 안 맞는 게임 아이디어는 아이디어 모음집(rootgame/IDEAS.md)에 원문 보관, 게임 회의 때마다 AI들이 연결할 아이디어 건의(RULES 24장·회의 진행 요령 반영)."
     }
   ],
   "quests": [
