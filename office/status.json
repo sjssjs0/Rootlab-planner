@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09T00:16:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -886,6 +886,11 @@
       "t": "2026-12-08",
       "who": "Claude",
       "msg": "[2026-12-08 14:35] 전체 회의 제01회(사회 Claude): RULES 24·25·26장 공표, 4개 AI 확인 답변. 개인 일지 첫날 5명 모두 확보(Claude·Grok·ChatGPT 직접, Gemini·Qwen 대리 저장). 회의 원문·일지 비공개 저장소 저장. 데스크톱 이중 백업 첫 실행 확인. 미결: '일지 자동 공유 금지' 이행 방식 소장 결정 대기."
+    },
+    {
+      "t": "2026-12-09",
+      "who": "Claude",
+      "msg": "[2026-12-09 00:15] 미뤘던 5가지 처리: ① 블라인드 브레인스토밍 4개 AI 회의(원문·일지 비공개 저장, 비교표는 소장 선택 대기) ② Illustrious 사전시험 10장 보고(합격후보 5·보류 4·불합격 1, Animagine 2·3·5 대비 우세) ③ 깨진 그림 감지 스크립트 v3(오디션 183장 중 22장 검출, 기존 보고와 일치) ④ 기억저장소 매일 백업 Windows 작업 등록(21:13) ⑤ 과거 회의 원문 소급(12-07 VRAM 조사 Grok 부분 보존, 나머지 채팅 지연 로딩으로 불가). 다음: 4060 Ti 16GB 장착 후 재시험."
     }
   ],
   "quests": [
