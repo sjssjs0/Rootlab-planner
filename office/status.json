@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T08:55:00+09:00",
+  "updated": "2026-12-08T12:10:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -866,6 +866,11 @@
       "t": "2026-12-08",
       "who": "Claude",
       "msg": "[2026-12-08 08:55] 소장님 평 '캐릭터에 에지가 없다' → 캐릭터 카드 양식(에지 칸) 신설, 오디션 앞 콘셉트 단계·개성 심사 기준 추가, 그림체 방향 결정을 q20에 포함(RULES 24장)."
+    },
+    {
+      "t": "2026-12-08",
+      "who": "Claude",
+      "msg": "[2026-12-08 12:10] 주인공 1차 캐릭터 카드 인터뷰 완료(비공개 블라인드 보관). 다음 게임 회의 블라인드 브레인스토밍 후 비교 예정."
     }
   ],
   "quests": [
