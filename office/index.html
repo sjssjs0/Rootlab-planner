@@ -432,6 +432,7 @@ function renderBoard(d) {
     const L = LOOK[a.id] || LOOK.boss, pr = Math.round((a.progress || 0) * 100);
     return `<div class="agent"><div class="top"><span class="dot" style="background:${L.tag}"></span><span class="name">${esc(a.name)}</span><span class="badge b-${esc(a.state)}">${esc(STATE_KO[a.state] || a.state)}</span></div>
       <div class="role">${esc(a.role || '')}</div><div class="task${a.state === 'handoff' ? ' red' : ''}">${a.state === 'handoff' ? '⏳ ' : ''}${esc(a.task || '')}${a.waiting_for ? ' — ' + esc(a.waiting_for) + '의 인수인계 대기' : ''}</div>
+      ${a.covering ? '<div class="task red">⚠ ' + esc(a.covering.for) + ' 대신 이어서 하는 중 (' + esc(a.covering.reason || '사용량 한도') + (a.covering.since ? ' · ' + esc(a.covering.since) + '부터' : '') + (a.covering.until ? ' · ' + esc(a.covering.for) + ' 복귀 예정 ' + esc(a.covering.until) : '') + ')</div>' : ''}
       <div class="bar"><i style="width:${pr}%"></i></div><div class="next">다음: ${esc(a.next || '-')} · ${pr}%</div></div>`;
   }).join('');
   document.getElementById('log').innerHTML = (d.log || []).slice().reverse().slice(0, 12).map(l =>
