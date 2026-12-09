@@ -264,3 +264,8 @@ DeepSeek 퇴직, Qwen·Grok 신규 인턴 영입. 기존 보고·기여·회의 
 - **막힘 감지와 자동 이관:** 수거 때 "한도 초과" 메시지나 무응답이 보이면 Claude가 상황판에 표시하고 보조 담당에게 넘긴다. 이 이관은 소장님 승인 없이 하고, 결과만 한 줄 보고한다.
 - **Claude가 막히면:** ChatGPT가 팀장 대행으로 상황판과 HANDOFF.md를 보고 이어 간다.
 - **전원 막히면:** 상황판에 "전원 대기, 재개 예상 시각"을 적는다. 소장님 폰 알림은 현재 Claude만 가능하다([미확인]: ChatGPT의 알림 수단).
+
+## 28. 사업·기획 문서는 Google Drive에 저장 (2026-12-09 소장님 지시)
+- 사업안, 소개서, 실행계획 같은 문서는 Claude 내부 문서(artifact)에만 두지 말고 소장님 Google Drive에 Google 문서로 저장하고 링크를 드린다.
+- 위치: 사업별 폴더. "기초적인 임플란트다"는 Drive 「RootLab 사업 - 기초적인 임플란트다」(1WDlT3CtSJGiCDCUlmINZaP8e0bn_jcLC). 소개서 Google 문서 1ye47SSJwIJ9baxyOJyO_NLtfBRAwUk7VcJ0SPcJXaBo, 마커 조각 파일(SVG) 포함.
+- 내용을 고치면 Drive 문서도 같이 고친다(새 판은 덮어쓰지 말고 날짜를 붙여 추가하거나 같은 문서 안에서 고친다).
