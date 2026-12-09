@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T12:56:00+09:00",
+  "updated": "2026-12-09T16:35:00+09:00",
   "updated_by": "Claude",
   "project": "AI 경량화 → FPGA(Zybo Z7-20) 가속기",
   "note": "AI가 작업을 시작/끝낼 때 이 파일만 고치면 사무실과 상황판이 바뀝니다. state: working | waiting | idle | offline | done | blocked. location: desk | fpga | handoff | whiteboard | meeting | coffee | server",
@@ -896,6 +896,11 @@
       "t": "2026-12-09",
       "who": "Claude",
       "msg": "[12:55] 자동 검증 회의 02 결과로 담당을 주·보조로 겹치게 분배하고, 사용량 한도 대비 이어받기 표시(상황판 covering)·중간 저장(office/HANDOFF.md)·자동 이관 규칙을 RULES 27장에 반영(소장님 승인, 다음 회의 공표). 모든 상황판에 '○○ 대신 이어서 하는 중' 표시 기능 추가."
+    },
+    {
+      "t": "2026-12-09",
+      "who": "Claude",
+      "msg": "[16:35] 소장님 결정: 램 48GB로 증설(DDR4 데스크탑 16GB 2개 추가, 기존 8GB×2 유지 → 듀얼 채널). 목적: 로컬 Qwen4-35B-A3B(보안 공부 1월 디스어셈블 분석, 상시 채점기, 이후 환자 데이터 로컬 처리). 2080 추가 장착은 하지 않음. 그래픽카드(4060 Ti 16GB)와 함께 설치 예정, 설치 후 Claude가 메모리·속도 실측."
     }
   ],
   "quests": [
