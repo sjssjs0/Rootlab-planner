@@ -113,6 +113,11 @@
   ],
   "log": [
     {
+      "t": "2026-12-13 08:50",
+      "who": "Claude",
+      "msg": "보안 실습 격리·경고 장치 과제와 ChatGPT용 프롬프트를 오늘 할 일에 등록(소장님 지시)."
+    },
+    {
       "t": "2026-12-11 13:10",
       "who": "Claude",
       "msg": "윈도우 절전 AC 60분 설정 확인. 큐 작업·수동 점유 중에는 SetThreadExecutionState로 절전을 미룸."
@@ -914,6 +919,12 @@
     }
   ],
   "quests": [
+    {
+      "id": "today-20261213-chatgpt-sec",
+      "title": "ChatGPT: 보안 실습 격리·경고 장치 제작 (소장님이 프롬프트 전달)",
+      "state": "todo",
+      "detail": "프롬프트: office/PROMPT_ChatGPT_20261213_보안실습_격리장치.md\nHyper-V Private 스위치 격리, 칼리 egress 기본 차단 + 범위 밖 대상 차단, 인터넷 모드·exploit 직전에만 큰 경고, 프롬프트 상태 표시. 1월 실습 전 규제 검토 문서에 포함(Claude)."
+    },
     {
       "id": "today-20261211-chatgpt",
       "title": "12/11 ChatGPT 깨어나면: 모범사례 5건 반영 (소장님이 프롬프트 전달)",
