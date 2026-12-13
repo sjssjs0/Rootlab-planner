@@ -2,6 +2,16 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-14 01:50 · C: 드라이브 정리 (Claude, 소장님 승인 01:28, ChatGPT 사용 여부 확인 후)
+- 어디까지 — C: 여유 14GB → 48GB.
+  - 삭제: 다운로드의 FPGA 강의 압축 중복 1개, .tmp 7개, 설치 파일(Bambu 2, FreeCAD, ParaView, GoogleDrive), llama.cpp zip 2개, pip 캐시, NVIDIA DXCache(사용 중인 3개 제외)
+  - 이동(복사 → 파일 수·바이트 일치 확인 → 원본 삭제):
+    - C:\RootGamesTools → E:\RootLab_archive\RootGamesTools (65,508개 22.07GB)
+    - Krita·Pixelorama → D:\RootGames\tools
+    - llama.cpp b12977 → D:\RootLab\llama.cpp\b12977
+- 다음 할 일 — llama.cpp를 실행할 때는 D:\RootLab\llama.cpp\b12977\llama-server.exe 경로를 넘긴다. verify_p0_hash.ps1·p0_setup.ps1의 C:\RootGamesTools 참조를 E:\RootLab_archive\RootGamesTools로 바꿨다(원본 .bak_20261214).
+- 증거 — D:\RootGames\logs\claude_move_c_01.out.txt, claude_del_c_01.out.txt. 되돌리는 법 — E: 보관본에서 다시 복사하면 된다.
+
 - **2026-12-14 01:01 · 로컬 LLM 튜닝 재비교(이전 기본값 비교 후속)** — 같은 Qwen3.6·16,000 요청·12,451토큰 입력에서 첫 응답은 Ollama 28.95초, llama.cpp 자동 22.79초, CPU MoE 12=16.61초(15,508MiB), 20=27.68초. Ollama는 짧은 출력 구간 생성 48.4tok/s, llama.cpp 세 설정은 30.9~42.5tok/s. 4/4 VRAM 반환 및 직후 ComfyUI PASS. 운영 Ollama 유지, 긴 입력용 llama.cpp는 별도 후보. 증거 `work/qwen36-runtime-compare/compare-results-tuned-20261214.jsonl`.
 
 - **2026-12-14 · 소장 지시** — 패킷 입문 실습 준비 작업 중단. 새로 만든 파일 정리를 12/15 할 일에 등록했다. RootGames 설치·검증 자료는 E 드라이브를 기준으로 한다. 이후 `p0_setup.ps1` 또는 `verify_p0_hash.ps1`이 필요할 때 E의 원본 위치를 확인하고 E에서 복사·검증한다. 기존 C 원본 위치를 가정하지 않는다. 이번 작업에서 PC 파일을 더 변경하지 않았다.
