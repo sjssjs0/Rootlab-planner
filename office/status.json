@@ -113,6 +113,11 @@
   ],
   "log": [
     {
+      "t": "2026-12-14 07:48",
+      "who": "Claude",
+      "msg": "할 일 등록: 다음 PC 가동 시 llama.cpp 남은 실험, 통과하면 아이폰 게이트웨이 전환."
+    },
+    {
       "t": "2026-12-14 02:40",
       "who": "Claude",
       "msg": "아이폰 로컬 AI 게이트웨이 v2 배치·자동 시작 등록, 격리·실제 시험 PASS. Tailscale·관리자 계정은 소장님 단계 대기."
@@ -934,6 +939,12 @@
     }
   ],
   "quests": [
+    {
+      "id": "todo-20261214-llama-rest",
+      "title": "다음에 PC 켜면: llama.cpp 남은 실험 → 통과하면 아이폰 게이트웨이를 llama.cpp로 전환",
+      "state": "todo",
+      "detail": "소장님 승인 12-14 07:47. Claude 담당.\n1) 긴 답(300~500토큰) 생성 속도: Ollama vs llama.cpp 자동 배치, 같은 모델·16000·같은 질문\n2) --n-cpu-moe 14·16 시험: VRAM 1GB 이상 여유를 남기면서 가장 빠른 값\n3) 끝난 뒤 VRAM 반환과 이어서 ComfyUI PASS 확인\n4) 통과하면 gateway2의 실행기를 llama-server(D:\\RootLab\\llama.cpp\\b12977)로 바꾸고 아이폰 경로를 다시 시험\n근거: 재비교에서 켜서 첫 답까지 42초 대 86초, 긴 입력 첫 답 23초 대 29초. 짧은 답 생성 속도는 측정이 부족했다."
+    },
     {
       "id": "todo-20261214-mobile",
       "title": "아이폰 로컬 AI 연결: 소장님 단계 4개 → Claude Tailscale Serve·셀룰러 검증",
