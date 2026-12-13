@@ -2,6 +2,22 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-14 02:40 · 아이폰 로컬 AI 연결 1단계 (Claude, 소장 지시)
+- 어디까지 — 게이트웨이 v2 완성·시험 PASS. Tailscale·관리자 계정은 소장님 단계 대기.
+  - 기존 gateway.py는 보존했고, 예전 설정(qwen2.5vl:7b, num_ctx 2048, 질문마다 모델 재적재)을 확인했다.
+  - 새 `gateway2.py` 모델 3개:
+    - rootlab-local: qwen3.6:35b-a3b, 16000 / 공용 큐 manual_hold로 슬롯 점유 / 유휴 10·30분, 소장 지시 대기 시 즉시 반환 / 반환 전 /api/ps 비었는지와 VRAM 확인
+    - rootlab-status: 모델 없이 큐·로그 조회
+    - rootlab-jobs: 등록 작업만, 계획 → "확인 코드" → 1회 접수
+  - 로그인 시 자동 시작: 예약 작업 RootLabMobileChat이 start_local2.ps1을 실행한다(127.0.0.1:17861/17862, 외부 비노출).
+- 시험 — 격리 A1~A5 PASS, 실제 B1~B8 PASS.
+  - 실제 시험 작업 mobile_img_20261214_023116_8442 완료, sample.png 확인
+  - 모델 반환: ps_empty, GPU 489MiB(기준 505)
+  - 로그: D:\RootGames\logs\mobile_test_20261214_0228*.log(B), mobile_test_*_0236*.log(A 재시험), 게이트웨이 이벤트 rootlab-mobile-chat\gateway2-events.jsonl
+- 남은 일(소장님) — PC Tailscale 로그인, 관리 콘솔에서 MagicDNS·HTTPS 켜기, 아이폰 Tailscale, Open WebUI 관리자 계정 생성(현재 onboarding 상태, 로컬에서만 접근 가능).
+- 남은 일(Claude) — 그다음 `tailscale serve --bg 17861`(Funnel 금지) 설정, 아이폰 셀룰러 검증.
+- 되돌리는 법 — 예약 작업 RootLabMobileChat 끄기, start_local.ps1(구버전)으로 실행.
+
 ## 2026-12-14 01:50 · C: 드라이브 정리 (Claude, 소장님 승인 01:28, ChatGPT 사용 여부 확인 후)
 - 어디까지 — C: 여유 14GB → 48GB.
   - 삭제: 다운로드의 FPGA 강의 압축 중복 1개, .tmp 7개, 설치 파일(Bambu 2, FreeCAD, ParaView, GoogleDrive), llama.cpp zip 2개, pip 캐시, NVIDIA DXCache(사용 중인 3개 제외)
