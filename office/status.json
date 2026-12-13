@@ -930,6 +930,12 @@
   ],
   "quests": [
     {
+      "id": "todo-20261215-packet-lab-cleanup",
+      "title": "12/15 예정 · 방금 만든 패킷 입문 실습 파일 정리",
+      "state": "todo",
+      "detail": "소장님 지시. 12/15(KST) 이후 Claude가 데스크톱을 사용 중이지 않을 때 진행. 이번 입문 실습에서 새로 만든 PCAP·ISO·인쇄 PDF와 준비용 임시 파일만 특정해 삭제한다. 가상 DVD 연결 완료 여부는 미확인이다. ISO가 장착돼 있으면 해당 실습용 ISO만 분리한 뒤 정리한다. 기존 Kali VM, RootLab Security Guard와 기존 실습 자료는 보존한다. 실습 재개는 소장님이 요청할 때 1:1 사전회의부터 진행한다."
+    },
+    {
       "id": "todo-20261213-hibernate",
       "title": "Claude: 절전 → 최대 절전 전환 (ChatGPT 작업 끝난 뒤)",
       "state": "doing",
