@@ -98,3 +98,10 @@
 - 어디까지: 자동 검증 회의 02 수거·원문 저장(Drive 그룹 회의 일지 2026/12: 2026-12-09_02_회의원문.md, _추가1_Qwen2차.md). 담당 분배·이어받기 규칙 RULES 27장 반영(소장님 승인, 공표는 다음 회의).
 - 다음 할 일: 다음 회의에서 27장 공표 → ① ChatGPT 기준표(12-10 18:00) 수거 → ⑤ 실행기 안정화 안을 소장님께 승인 요청.
 - 파일 위치: office/RULES.md 27장, office/MEETING_PLAYBOOK.md, Drive "Root 그룹 기억 저장소".
+
+## 2026-12-14 09:40 Claude — 아이폰 게이트웨이 llama.cpp(MoE 14) 전환
+- 소장 결정(llama.cpp 확정·MoE 14 채택)에 따라 gateway2 로컬 모델을 Ollama → llama-server b12977로 교체. 설정: ctx 16000, parallel 1, reasoning off, -fa on, batch/ubatch 512, --n-cpu-moe 14. GGUF는 qwen3.6:35b-a3b의 Ollama blob(sha256-d372de8e…), 양자화 [미확인].
+- 직접 호출 차단: llama-server는 슬롯 점유 중에만 실행, 매번 무작위 루프백 포트 + 일회용 API 키. 키 없는 호출 401, 127.0.0.1만 수신 확인(B2b).
+- 시험 mobile_test_20261214_093514.log: A1~A5, B1~B8, B2b 전부 PASS. 냉시작 129.3s, 로그 요약 28.1s, 반납 후 VRAM 525MiB(기준 558). 시험 작업 mobile_img_20261214_093752_7634 완료.
+- 첫 회차(093025)에서 B5가 어제 반납 기록을 집어 PASS로 판정한 시험 결함 발견 → 이번 점유 ID만 인정하도록 수정 후 재시험.
+- 백업: gateway2.py/test_mobile.py/start_local2.ps1 .bak_20261214_ollama. 남은 일: 소장님 Tailscale 로그인 등 4단계 → serve → 셀룰러 종단 시험.
