@@ -1,0 +1,93 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>질문 학습노트 · 학습 기록 · RootLab</title><style>
+:root {
+  --bg: #eef1f6; --card: #fff; --text: #1c2431; --muted: #6b7280;
+  --border: #e2e6ee; --accent: #c0392b; --accent2: #e74c3c;
+  --accent-soft: #fdecea; --ok: #16a34a; --warn: #d97706; --blue: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.header-title h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.header-title .sub { font-size: 12px; opacity: .9; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: none;
+  cursor: pointer; transition: all .15s; background: rgba(255,255,255,.18); color: #fff;
+}
+button:hover { background: rgba(255,255,255,.3); }
+button.primary { background: #fff; color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.4); }
+
+.dashboard { background: rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.progress-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #fff; width: 0%; transition: width .3s; border-radius: 4px; }
+
+nav.tabs {
+  display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto;
+  background: var(--bg); position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 14px; border-radius: 10px 10px 0 0; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 13px;
+  font-weight: 500; border: none; transition: all .15s;
+}
+.tab:hover { color: var(--text); background: rgba(255,255,255,.5); }
+.tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 -1px 3px rgba(0,0,0,.04); }
+.tab.add-btn { color: var(--blue); font-weight: bold; }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3 .num { background: var(--accent-soft); color: var(--accent); width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date], input[type=url], input[type=password], textarea, select {
+  width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 14px; background: #fafbfd; transition: all .15s; color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+textarea { resize: vertical; min-height: 60px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
+.checklist label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; color: var(--text); font-weight: 400; font-size: 14px; padding: 8px; border-radius: 8px; }
+.checklist label:hover { background: #f5f7fb; }
+.checklist input[type=checkbox] { margin: 4px 0 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+.lab-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+.lab-title { flex: 1; font-size: 18px; font-weight: 800; padding: 8px; border: none; border-bottom: 2px solid var(--border); background: transparent; border-radius: 0; min-width: 200px; }
+.lab-title:focus { border-bottom-color: var(--accent); box-shadow: none; }
+.status-select { width: auto; font-weight: bold; padding: 6px 10px; border-radius: 20px; }
+.status-준비중 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.status-컴파일완료 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.status-실행중 { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+.status-검증완료 { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+.warn-box { background: #fff7ed; border-left: 4px solid var(--warn); padding: 12px; border-radius: 8px; font-size: 13px; color: #9a3412; margin-bottom: 16px; }
+.info-box { background: #eff6ff; border-left: 4px solid var(--blue); padding: 12px; border-radius: 8px; font-size: 13px; color: #1e40af; margin-bottom: 16px; }
+
+.saved-badge { position: fixed; bottom: 16px; right: 16px; background: var(--ok); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none; z-index: 100; }
+.saved-badge.show { opacity: 1; transform: translateY(0); }
+
+.annot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin:12px 0}.annot>div{padding:12px;border-bottom:1px solid #dbe3ec;min-width:0}.annot .src{background:#14243a;color:#eaf2ff;font:13px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.annot .explain{background:#f1f6fb;color:#182b40;font-size:14px;line-height:1.75}.annot b{color:#17628b}.annot .src b{color:#8ed8ff}@media(max-width:680px){.annot{grid-template-columns:1fr}.annot .src{border-bottom:0}.annot .explain{margin-bottom:5px}}
+.card h2{font-size:19px;color:var(--accent)} .card h3{margin-top:20px} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} pre{white-space:pre-wrap;overflow-wrap:anywhere} .entry{display:block;padding:12px 0;border-bottom:1px solid var(--border)} .entry:last-child{border:0} .entry small{display:block;color:var(--muted)} .annot .src{background:#26313f} .annot .explain{background:#f5f7fb} .annot b{color:var(--accent)} .annot .src b{color:#ffb7ad}.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.keyword{background:var(--accent-soft);color:var(--accent);font-size:12px;padding:4px 9px;border-radius:14px}.keyword:hover,.keyword.selected{background:var(--accent);color:white}.study-entry[hidden]{display:none}.study-entry{scroll-margin-top:60px}</style><style>.copy-study-row{display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}.copy-study-btn{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-weight:600;min-height:44px}.copy-study-btn:hover{background:var(--accent);color:white}</style></head><body><header><div class="header-title"><h1>📚 RootLab · 학습 기록</h1><div class="sub">Engineering · Study Log</div></div></header><nav class="tabs"><a class="tab" href="../index.html">📊 실습 기록장</a><a class="tab active" href="index.html">📚 학습 기록</a></nav><main><div class="card"><h2>❓ 질문 학습노트</h2><p>소장님이 AI에게 직접 물은 공학 질문을 답변과 함께 모은 페이지입니다. 원본은 Google Drive의 질문 학습노트이며, 새 질문은 아래에 이어 붙입니다.</p><p>검증 상태는 실측·이론·다른 AI 보고·미확인으로 구분합니다.</p><label>키워드 검색<input id="search" type="text" placeholder="예: SDR, Wireshark"></label><div class="tagrow"><button class="keyword selected" data-key="">전체</button><button class="keyword" data-key="보안">#보안</button><button class="keyword" data-key="네트워크">#네트워크</button><button class="keyword" data-key="Wireshark">#Wireshark</button><button class="keyword" data-key="통신">#통신</button><button class="keyword" data-key="SDR">#SDR</button><button class="keyword" data-key="무선">#무선</button></div><p id="count" aria-live="polite">2개 질문</p></div>
+<article class="card study-entry" id="q-20261215-1" data-tags="보안 네트워크 Wireshark"><h2>Q1 | Wireshark 강의의 보안 진단 도구</h2><div class="tagrow"><button type="button" class="keyword" data-key="보안">#보안</button><button type="button" class="keyword" data-key="네트워크">#네트워크</button><button type="button" class="keyword" data-key="Wireshark">#Wireshark</button></div><p>2026.12.15 · 챗지피티 질문 학습노트</p><h3>질문</h3><p>Wireshark와 패킷 분석 강의에 등장하는 보안 진단 도구의 역할은 무엇인가?</p><h3>핵심 답</h3><p>Wireshark는 네트워크 패킷을 수집·해석하는 관찰 도구이다.<br>Nikto는 웹 서버, WPScan은 WordPress, Nessus는 시스템 전반의 취약점을 진단한다.<br>Nmap은 호스트·포트·서비스를 조사하고 Burp Suite는 웹 요청·응답을 집중 검사한다.<br>Lua는 Wireshark의 프로토콜 해석 및 반복 분석 자동화에 활용된다.<br>HTTPS 암호화로 패킷 수집만으로는 요청 내용을 항상 읽을 수 없으며, 진단 실습은 허가된 격리망에서 수행한다.</p><h3>용어·약어 풀이</h3><p>HTTP(웹 통신 프로토콜), HTTPS(암호화된 HTTP), TCP(전송 제어 프로토콜), ICMP(인터넷 제어 메시지 프로토콜), Lua(스크립트 언어)</p><h3>검증 상태</h3><p>이론. 강의 화면에서 Nikto·WPScan·Nessus·Lua 명칭 확인. Nmap·Burp Suite는 추가 설명이며 실측하지 않음.</p></article>
+<article class="card study-entry" id="q-20261215-2" data-tags="통신 SDR 무선"><h2>Q2 | SDR과 GNU Radio</h2><div class="tagrow"><button type="button" class="keyword" data-key="통신">#통신</button><button type="button" class="keyword" data-key="SDR">#SDR</button><button type="button" class="keyword" data-key="무선">#무선</button></div><p>2026.12.15 · 챗지피티 질문 학습노트</p><h3>질문</h3><p>강의 제목의 SDR과 GNU(GNU Radio)란 무엇인가?</p><h3>핵심 답</h3><p>SDR(Software-Defined Radio)은 믹서·필터·변복조기 등 전통적인 무선 통신 하드웨어 회로를 소프트웨어 신호처리(DSP)로 대체하여 주파수와 통신 방식을 유연하게 바꾸는 무선 통신 시스템이다.<br>GNU는 자유 소프트웨어 운영체제·도구 생태계 프로젝트이다.<br>GNU Radio는 SDR 하드웨어와 연동해 블록 다이어그램(GNU Radio Companion)이나 Python/C++로 필터·FFT·변복조 등 무선 신호처리 흐름을 설계·시뮬레이션하는 오픈소스 소프트웨어 툴킷이다.<br>하드웨어 재설계 없이 소프트웨어만으로 FM 라디오, GPS, Wi-Fi, 드론 RF 신호 등을 수신·분석하거나 송신 실험을 할 수 있다.</p><h3>용어·약어 풀이</h3><p>SDR(Software-Defined Radio, 소프트웨어 정의 라디오), GNU(GNU's Not Unix, 자유 소프트웨어 프로젝트), GNU Radio(오픈소스 SDR 신호처리 프레임워크), DSP(Digital Signal Processing, 디지털 신호처리)</p><h3>검증 상태</h3><p>이론</p></article>
+</main><script>const entries=[...document.querySelectorAll('.study-entry')],search=document.getElementById('search');let tag='';function filter(){const q=search.value.trim().toLowerCase();let n=0;entries.forEach(e=>{const ok=(!tag||e.dataset.tags.split(' ').includes(tag)||[...e.querySelectorAll('[data-key]')].some(b=>b.dataset.key===tag))&&(!q||e.textContent.toLowerCase().includes(q));e.hidden=!ok;if(ok)n++});document.getElementById('count').textContent=n+'개 질문';document.querySelectorAll('.keyword').forEach(b=>b.classList.toggle('selected',b.dataset.key===tag))}document.querySelectorAll('.keyword').forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.key?'':b.dataset.key;filter();window.scrollTo({top:0,behavior:'smooth'})}));search.addEventListener('input',filter);</script><script>(()=>{document.querySelectorAll('article.study-entry').forEach(article=>{const row=document.createElement('div');row.className='copy-study-row';const btn=document.createElement('button');btn.type='button';btn.className='copy-study-btn';btn.textContent='📋 이 질문 전체 복사';row.append(btn);article.append(row);btn.addEventListener('click',async()=>{const clone=article.cloneNode(true);clone.querySelectorAll('button,.copy-study-row,script,style').forEach(e=>e.remove());const text=clone.textContent;const holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:800px;white-space:normal';holder.append(clone);document.body.append(holder);const content=clone.innerText.trim()||text.trim();holder.remove();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(content)}else{const ta=document.createElement('textarea');ta.value=content;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(ta);ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('copy')}btn.textContent='✓ 복사 완료'}catch(e){btn.textContent='복사 실패 · 다시 시도'}setTimeout(()=>{btn.textContent='📋 이 질문 전체 복사'},2200)})})})();</script></body></html>
