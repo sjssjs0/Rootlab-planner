@@ -2,6 +2,14 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-22 22:10 · ACE Music 앱(노래 고치기·분리·커버·효과음) (Claude, 소장님 20:59·21:02 지시)
+- 설치 — 공식 ACE-Music-V1-Flash v0.3.4. install.ps1은 GitHub digest로 SHA-256을 확인했고, 스크립트가 프로그램 체크섬도 스스로 확인한다. 위치는 E:\RootGamesTools\acemusic: bin(acemusic.exe), runtime(uv와 Python 3.13, vLLM), data\acemusic\models(약 13GB), uvcache. 환경 변수는 jobs\acemusic_env.ps1에서 정한다. PATH는 건드리지 않았고 관리자 권한도 쓰지 않았다. 서비스는 127.0.0.1에서만 받는다(23765~). hardware 판정: 16GB급, LM int8, 스트리밍.
+- 보조 엔진 — 공식 audio.cpp CPU 엔진(audio-cpu-windows-x64-<sha>.gz, 압축을 푼 exe의 SHA-256이 파일 이름과 일치)을 E:\RootGamesTools\acemusic\audiocpp에 두고 ACEMUSIC_AUDIOCPP_SERVER로 지정했다. HTDemucs q8(62MB)과 MOSS-SoundEffect v2 q8(4GB)은 프로젝트 고정 카탈로그의 SHA-256으로 확인했다. 레시피는 models\audio.cpp\{htdemucs,moss-sfx}.json(backend cpu).
+- 처리 — music_render_20261222.ps1(백업 .bak_20261222_comfyonly)이 D:\RootGames\search\acem_proc.py를 먼저 돌린다. 이 스크립트는 서비스를 켜서 새 곡(m*.ready), 수정(e*: retake·stems·cover), 효과음(s*: --audiocpp moss-sfx로 다시 시작)을 처리하고 서비스를 끈다. 앱 서비스가 안 뜨면 새 곡은 음악용 ComfyUI로 넘어간다. 효과음용 프로필은 Windows 260자 경로 제한 때문에 ACEMUSIC_RUNTIME_DIR=E:\amrt로 따로 둔다.
+- 시험(21:41~) — 첫 서비스 시작은 437초(컴파일)가 걸렸다. 45초 곡은 45초에 생성됐다. 악기 분리는 105초 걸렸고, 반주·드럼·베이스·기타·보컬 mp3가 Drive music\…_분리_… 폴더에 나왔다. 효과음은 첫 시도에서 경로 길이 오류가 나서 고쳤고, 22:00부터 CPU로 생성 중이다.
+- 채팅 — gateway2.py(백업 .bak_20261222_acemapp)에 `노래 고쳐줘: m… N초부터 다시`, `반주만/보컬만 뽑아줘`, `악기 분리해줘`, `커버해줘: m…, 스타일`, `효과음 만들어줘: 설명, N초, N개`를 넣었다. 노래 번호가 없으면 마지막 곡을 쓴다. `결과 보기`에 효과음 칸도 추가했다. 중간 한 구간만 다시 만들기는 앱에 없다(retake는 N초부터 끝까지).
+- 남은 것 — 효과음 속도(CPU). 너무 느리면 단계 수를 줄이거나, audio.cpp CUDA 빌드(CMake·CUDA 툴킷 필요)를 검토한다.
+
 ## 2026-12-22 20:42 · 결과 링크 규약(제37장)과 "결과 보기" (Claude, 소장님 지시)
 - 사고 — 노래 결과에서 Drive 링크가 안 나왔다. work_status.wait_link는 Pilot 폴더 바로 아래 파일만 찾아서, music 하위 폴더 파일은 못 찾았다. job_notices.drive_link(전체 경로를 따라가는 방식)로 바꿨다.
 - 추가 — gateway2.py(백업 .bak_20261222_notice, .bak_20261222_allresults): ① `결과 보기`/`결과`는 그림(artifacts의 result-delivery.json), 노래, 웹 조사 최근 3개씩을 링크와 함께 보여 준다. ② 새로 끝난 노래와 조사는 다음 답 맨 위에 링크로 알린다(gateway2-mr-seen.json). ③ 웹 조사 보고서를 Drive "RootLab LocalAI Pilot/research"에 복사한다.
