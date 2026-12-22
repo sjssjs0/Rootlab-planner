@@ -2,6 +2,13 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-22 18:45 · 검색원, 폰 채팅 웹 검색, 웹 조사 작업 (Claude, 소장님 승인 17:49·18:21)
+- 검색원 — bge-m3 Q8_0 GGUF(gpustack/bge-m3-GGUF, SHA-256 950f4a8e…1167 확인)를 E:\RootGamesModels\embed에 두었다. llama.cpp b12977 llama-server를 CPU 전용(`--device none`, CUDA_VISIBLE_DEVICES=-1)으로 돌리고, 127.0.0.1:17863에서만 받는다. 우선순위는 낮춤(BelowNormal), 메모리는 약 650MB. 로그온 예약 작업 RootLabSearchWon(jobs\searchwon_run.ps1)으로 뜬다.
+- 색인 — D:\RootGames\search\searchwon.py. `index`는 G: canon(*.md, ink)과 공개 RULES.md를 139조각으로 나눠 색인한다. `queries <UTF-8 파일>`로 시험할 수 있다(한글 질의는 Windows 인자 코드페이지 문제로 파일로 넘긴다). 시험 질의 5개 모두 맞는 문서가 1~2위로 나왔다.
+- 폰 채팅 웹 검색 — Open WebUI 설정: DuckDuckGo, 검색 결과 요약문만 사용(페이지 본문은 읽지 않음), 결과 5개, 보내기 전 확인 문구. webui.db는 webui.db.bak_20261222_websearch로 백업했다. 폰에서 지구본 버튼으로 켜서 쓴다.
+- 웹 조사 작업 — D:\RootGames\search\research.py. D:\RootGames\research\tasks\<id>.json(topic, criteria, max_pages)을 넣고 큐 작업 research_start_20261222.ps1을 돌리면, 예약 작업 RootLabResearch가 큐 밖에서 돈다(게이트웨이가 GPU 자리를 따로 잡기 때문). 순서: 로컬이가 검색어 생성 → DuckDuckGo → 검색원이 결과 순위 매김 → 페이지 읽기(GET만) → 검색원이 문단 선별 → 로컬이가 0~5점과 요약 → 4점 이상에서 꼬리 검색. 결과는 research\out\<id>.md로 나온다. 웹 글 속 지시는 따르지 않는다.
+- 미완 — 조사 품질 조정(첫 시험은 검색 결과가 엉뚱해서 순위 매김을 넣었다), 로컬이가 정본 검색원 결과를 받아 쓰는 연결(게이트웨이). 접수원·손발은 RAM 증설 뒤. 추론 교육은 보류.
+
 ## 2026-12-22 18:12 · 부팅 기록과 자리 잡기 작업 자동 정리 (Claude, 소장님 승인 17:49·18:09)
 - 부팅 기록 — 로그온할 때 예약 작업 RootLabBootLog가 jobs\boot_log.ps1을 실행한다. 이벤트 로그를 읽기만 하고, runner.log에 직전 종료를 적는다: `SHUTDOWN (수동) … by 프로세스`, `SHUTDOWN (비정상: 전원 차단 또는 강제 종료)`, `SHUTDOWN (기록 없음)` 중 하나. 이어서 `BOOT` 또는 `BOOT (빠른 시작/최대 절전에서 켜짐)`을 적는다. 이 PC는 빠른 시작 때문에 LastBootUpTime이 바뀌지 않으므로, Power-Troubleshooter 1번 이벤트를 켜진 시각으로 쓴다. 첫 기록: 12-22 07:56 시작 메뉴로 끔, 17:56 켜짐.
 - 자리 잡기 작업 자동 정리 — rootgames_slot_entry.py의 reconcile_stale_holds()가 처리한다. 다음 세 조건이 모두 맞으면 worker_slot reconcile로 "중단됨" 처리하고, 다시 실행하지 않는다: 장부에 running으로 남아 있음, 프로필이 manual_hold.ps1 하나뿐, running/ 폴더가 비었고 그 작업 ID를 가진 프로세스가 없음. 실제 작업은 지금처럼 소장님 확인(제31장)을 받는다. 첫 적용: mobilechat_20261222_010453.
