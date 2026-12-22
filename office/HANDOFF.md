@@ -2,6 +2,11 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-22 20:42 · 결과 링크 규약(제37장)과 "결과 보기" (Claude, 소장님 지시)
+- 사고 — 노래 결과에서 Drive 링크가 안 나왔다. work_status.wait_link는 Pilot 폴더 바로 아래 파일만 찾아서, music 하위 폴더 파일은 못 찾았다. job_notices.drive_link(전체 경로를 따라가는 방식)로 바꿨다.
+- 추가 — gateway2.py(백업 .bak_20261222_notice, .bak_20261222_allresults): ① `결과 보기`/`결과`는 그림(artifacts의 result-delivery.json), 노래, 웹 조사 최근 3개씩을 링크와 함께 보여 준다. ② 새로 끝난 노래와 조사는 다음 답 맨 위에 링크로 알린다(gateway2-mr-seen.json). ③ 웹 조사 보고서를 Drive "RootLab LocalAI Pilot/research"에 복사한다.
+- 규약 — RULES.md 제37장. Drive에 저장하는 기능을 새로 붙이면 `결과 보기`에 넣고, 링크가 나오는지 시험한 뒤 완료로 보고한다.
+
 ## 2026-12-22 19:52 · ACE Music v1 Flash 노래 만들기 (Claude, 소장님 19:14 지시)
 - 설치 — 기존 이미지용 ComfyUI(0.47.0, D:)는 건드리지 않고, 음악 전용 ComfyUI 포터블 v0.49.0(SHA-256 e9b0c0ca…405d)을 E:\RootGamesTools\ComfyUI_music에 따로 두었다. 압축 해제에는 7-Zip 공식 GitHub의 7zr.exe(26.06, digest 확인)를 썼다. 체크포인트 ace_music_v1_flash_int8_convrot.safetensors(6.92GB, SHA-256 488199cc…a71f)는 models/checkpoints에 있다. 남은 임시 폴더: E:\RootGamesTools\_ext_music(py7zr 실패분), _dl, py7zr_lib — 삭제 권한이 없어 남겨 두었다.
 - 렌더 — 큐 작업 music_render_20261222.ps1(heavy 레인)이 D:\RootGames\search\music_render.py를 돌린다. 127.0.0.1:8190에 음악 ComfyUI를 띄워 music\tasks\*.ready.json을 처리하고, mp3는 E:\RootGamesOutputs\music, 사본과 가사 txt는 비공개 Drive "RootLab LocalAI Pilot/music"에 둔 뒤 ComfyUI를 끈다. 공식 템플릿 구성: ABC 악보 → 곡 생성 → KSampler 15스텝(ab3, CFG 1) → mp3 V0. 시험곡 60초를 70초 만에 만들었다.
