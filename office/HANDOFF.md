@@ -2,6 +2,12 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-22 19:52 · ACE Music v1 Flash 노래 만들기 (Claude, 소장님 19:14 지시)
+- 설치 — 기존 이미지용 ComfyUI(0.47.0, D:)는 건드리지 않고, 음악 전용 ComfyUI 포터블 v0.49.0(SHA-256 e9b0c0ca…405d)을 E:\RootGamesTools\ComfyUI_music에 따로 두었다. 압축 해제에는 7-Zip 공식 GitHub의 7zr.exe(26.06, digest 확인)를 썼다. 체크포인트 ace_music_v1_flash_int8_convrot.safetensors(6.92GB, SHA-256 488199cc…a71f)는 models/checkpoints에 있다. 남은 임시 폴더: E:\RootGamesTools\_ext_music(py7zr 실패분), _dl, py7zr_lib — 삭제 권한이 없어 남겨 두었다.
+- 렌더 — 큐 작업 music_render_20261222.ps1(heavy 레인)이 D:\RootGames\search\music_render.py를 돌린다. 127.0.0.1:8190에 음악 ComfyUI를 띄워 music\tasks\*.ready.json을 처리하고, mp3는 E:\RootGamesOutputs\music, 사본과 가사 txt는 비공개 Drive "RootLab LocalAI Pilot/music"에 둔 뒤 ComfyUI를 끈다. 공식 템플릿 구성: ABC 악보 → 곡 생성 → KSampler 15스텝(ab3, CFG 1) → mp3 V0. 시험곡 60초를 70초 만에 만들었다.
+- 로컬이 연결 — gateway2.py(백업 .bak_20261222_music): `노래 만들어줘: 요청, 2분`(`가사:` 블록 선택)을 받으면 music\tasks\m<시각>.json을 만들고 예약 작업 RootLabMusic(music_task.py)을 시작한다. 로컬이가 영어 곡 설명과 가사를 쓰면 렌더 큐 작업이 걸린다. `노래 결과`는 상태와 Drive 링크를 보여 준다. 길이는 30~300초. 가사 규칙: 성적·미성년 부적절·혐오, 실존 가수 흉내, 기존 가사 베끼기 금지.
+- 라이선스 — 개인 사용은 가능. 남에게 음악 생성 서비스로 제공하려면 별도 라이선스가 필요하다.
+
 ## 2026-12-22 18:45 · 검색원, 폰 채팅 웹 검색, 웹 조사 작업 (Claude, 소장님 승인 17:49·18:21)
 - 검색원 — bge-m3 Q8_0 GGUF(gpustack/bge-m3-GGUF, SHA-256 950f4a8e…1167 확인)를 E:\RootGamesModels\embed에 두었다. llama.cpp b12977 llama-server를 CPU 전용(`--device none`, CUDA_VISIBLE_DEVICES=-1)으로 돌리고, 127.0.0.1:17863에서만 받는다. 우선순위는 낮춤(BelowNormal), 메모리는 약 650MB. 로그온 예약 작업 RootLabSearchWon(jobs\searchwon_run.ps1)으로 뜬다.
 - 색인 — D:\RootGames\search\searchwon.py. `index`는 G: canon(*.md, ink)과 공개 RULES.md를 139조각으로 나눠 색인한다. `queries <UTF-8 파일>`로 시험할 수 있다(한글 질의는 Windows 인자 코드페이지 문제로 파일로 넘긴다). 시험 질의 5개 모두 맞는 문서가 1~2위로 나왔다.
