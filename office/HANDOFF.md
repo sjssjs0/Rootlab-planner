@@ -2,6 +2,16 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-23 00:50 · RAM 48GB, E: 재연결, 민감 파일 정리, ACE 수정·악보 도구, Opensky (Claude, 소장님 지시)
+- RAM — DDR4 16GB(삼성 M378A2K43EB1)를 A채널 DIMM0에 추가했다. 48GB, 모두 2400으로 돌고 있다. 증설 중 E:(1TB) 케이블이 빠져 디스크가 통째로 사라졌다가, 소장님이 다시 꽂아 복구했다. E:가 없을 때 켜지면 검색원(로그온 작업)이 실패하므로 searchwon_setup을 다시 돌렸다.
+- 부팅 판단 — hold_stale_running의 부팅 시각을 logs\boot_log.last 수정 시각까지 반영하도록 바꿨다(빠른 시작 대응). holds\RECONCILE_OK.txt에 적힌 작업 ID(소장님이 이름으로 취소한 작업)는 실제 작업이어도 자동 정리한다. 백업 rootgames_slot_entry.py.bak_20261222_killsfx·_reconcileok.
+- 민감 파일 — 00:13 읽기 전용 검색(파일 이름과 주민번호 패턴, 내용은 열지 않음)으로 후보를 찾았다. 소장님이 고른 G:\내 드라이브\이사 아래 14개 파일을 00:17에 지웠다(Drive 휴지통 30일). 검색 목록 CSV도 지웠다. 휴지통 영구 삭제는 소장님 몫. 원칙: 데스크탑 크롬과 드라이브는 RootLab 계정만, 환자 정보는 데스크탑에서 열지 않는다(소장님이 직접 관리, 가족 공용 PC라 규약은 아님).
+- 효과음 GPU — upstream audio.cpp v0.9.9 Windows CUDA 12.4 빌드와 cudart(GitHub digest SHA-256 확인)를 E:\RootGamesTools\acemusic\audiocpp_cuda에 두었다. acemusic_env.ps1의 ACEMUSIC_AUDIOCPP_SERVER를 이것으로 바꿨다(CPU 빌드는 ..\audiocpp에 남김). 레시피 moss-sfx와 htdemucs는 backend cuda. 22:01 CPU 시험(1초 2개)은 30분 뒤 실패했고, 소장님 지시로 취소했다.
+- 수정 모델 — ROSVOT(보컬 음), Dettato(악기 음, Apache), SoulX-Singer SVC(목소리 바꾸기), Qwen3-ASR 0.6B와 정렬기(가사 받아쓰기)를 넣었다. 모두 고정 카탈로그 SHA-256을 확인했고 backend는 cuda. SoulX SVS(새 가사로 부르기)는 중국어 가사만 받아서 넣지 않았다. SheetSage2(업로드 곡 악보화, CC BY-NC)는 설치했지만 쓰지 않는다. 업로드 곡 커버에 쓰이면 결과에 [비상업]이 자동으로 붙는다.
+- 악보 — D:\RootGames\search\sheets.py가 맡는다. 모든 새 곡에 곡 자체 악보(ABC)로 만든 코드 악보를 붙이고, 곡 설명에 밴드 악기가 있으면 Dettato로 베이스 타브, 드럼 악보, 리드 타브 초안을 만든다(텍스트와 MIDI). SheetSage2는 쓰지 않는다. Drive music\<제목>_악보_<id>에 저장하고, 결과 기록의 sheet_folder 링크가 채팅 결과에 같이 나온다.
+- 채팅(gateway2 백업 .bak_20261223_studio·_sheets) — `파트 악보 줘: m…`, `악보 뽑아줘: m…`(MIDI), `가사 받아적어줘: m…`, `목소리 바꿔줘: m…, m…`를 넣었다. acem_proc.py 백업은 .bak_20261223_studio·_sheets.
+- 손발 — Opensky v0.9.9 Windows ZIP(GitHub digest SHA-256, Authenticode Valid: Monstar Lab Pte Ltd)을 E:\RootGamesTools\opensky에 풀고 바탕화면 바로가기 "Opensky(손발)"를 만들었다. 아직 실행하지 않았다. 소장님이 처음 실행할 때 AI(로컬 Qwen3-VL 2B 또는 로컬이)와 Ask before를 고른다. 로컬이 게이트웨이는 도구 호출(tool use)을 넘기지 않아, 연결하려면 게이트웨이 보강이 필요하다. ZIP판은 자동 업데이트를 하지 않는다.
+
 ## 2026-12-22 22:10 · ACE Music 앱(노래 고치기·분리·커버·효과음) (Claude, 소장님 20:59·21:02 지시)
 - 설치 — 공식 ACE-Music-V1-Flash v0.3.4. install.ps1은 GitHub digest로 SHA-256을 확인했고, 스크립트가 프로그램 체크섬도 스스로 확인한다. 위치는 E:\RootGamesTools\acemusic: bin(acemusic.exe), runtime(uv와 Python 3.13, vLLM), data\acemusic\models(약 13GB), uvcache. 환경 변수는 jobs\acemusic_env.ps1에서 정한다. PATH는 건드리지 않았고 관리자 권한도 쓰지 않았다. 서비스는 127.0.0.1에서만 받는다(23765~). hardware 판정: 16GB급, LM int8, 스트리밍.
 - 보조 엔진 — 공식 audio.cpp CPU 엔진(audio-cpu-windows-x64-<sha>.gz, 압축을 푼 exe의 SHA-256이 파일 이름과 일치)을 E:\RootGamesTools\acemusic\audiocpp에 두고 ACEMUSIC_AUDIOCPP_SERVER로 지정했다. HTDemucs q8(62MB)과 MOSS-SoundEffect v2 q8(4GB)은 프로젝트 고정 카탈로그의 SHA-256으로 확인했다. 레시피는 models\audio.cpp\{htdemucs,moss-sfx}.json(backend cpu).
