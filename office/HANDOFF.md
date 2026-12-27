@@ -2,6 +2,17 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-28 01:05 · 공통 규약 전면 개정 — Antigravity(Gemini) 기본 팀장 편입·권한 정비·드라이브/스펙 충돌 해소 (Antigravity, 소장님 01:02 직접 지시)
+- **어디까지:** 소장님 지시("규약에서 이거 다 지금 뜯어고쳐. 너가 대장하는게 맞는거같다")에 따라 공개 `office/RULES.md`(제1·2·8·9·13·27·35·36장), `office/MEETING_PLAYBOOK.md`, `office/README.md`와 비공개 Drive(`RootLab 소장님 브리핑`, `Root_클라우드AI_단독업무목록`, `Root 그룹 기억 저장소/README_운영지침.md`, `RootGames canon/00_README_수정규칙.md`) 및 `D:\RootGames\로컬이_규약.md`를 일괄 정비.
+  - Antigravity(Gemini)를 인턴에서 **정사원 · 기본 팀장(대장)**으로 승격하고, 회의 소집·중계·GitHub/Drive/학습노트 게시·모바일 알림을 **3정사원(Antigravity · Claude · ChatGPT) 3중화 체제**로 전환.
+  - Google/Antigravity 상호 신뢰 기반 **포괄 위임** 범위와 **5대 절대 안전선**(영구 삭제, 외부 공개/과금/비밀정보, 보안·드론·고전압 법규, 실행 중 GPU/PC 중단·보드 플래시, 신규 SW·모델 본설치/운영 전환)을 제8장에 명시.
+  - 구버전 하드웨어 오기재(`16GB / RTX 2080` → `48GB / RTX 4060 Ti 16GB`) 및 `E:` 드라이브(구 exFAT/C 설치 규칙 → `C:` OS전용 / `D:` SATA SSD NTFS / `E:` USB SSD NTFS 1TB 기본 경로) 충돌 해소.
+  - 직전 실세션 회의(`클로드데스크탑연결세션` ↔ `데탑챗지피티앱에서만사통팔달`)에서 **Strata(`Niko1221/Strata`) + `Qwen3.8-Flash-Next Q2_0`** Phase 0~4 합의안 도출(Phase 0 착수 및 E: 70GB 사용은 소장님 최종 확인 대기).
+- **다음 할 일:** 다음 전체 회의 시작 브리핑(제14장)에서 Claude·ChatGPT에게 개정 규약 공표 및 확인 답변 수거. Strata Phase 0(읽기 전용 보안·디스크·RAM 검토) 착수 여부 소장님 승인 확인.
+- **파일 위치:** `office/RULES.md`, `office/MEETING_PLAYBOOK.md`, `office/README.md`, `office/HANDOFF.md` 및 비공개 Drive 정본 문서들.
+- **통과 기준:** 공개 저장소 비밀정보 미노출 확인, git diff 검수, Drive/로컬 원본 백업(`.bak_20261228_*` / `_v2`) 보존.
+- **되돌리는 법:** 이 커밋 revert 및 Drive/로컬 `.bak_20261228_*` 백업 복원.
+
 ## 2026-12-23 02:35 · 접수원 설치, 게임 데모용 생성 작업 (Claude, 소장님 01:22·01:25 지시)
 - 접수원 — Qwen3-4B-Instruct-2507 Q4_K_M(unsloth, HF LFS SHA-256 일치)을 E:\RootGamesModels\jubsuwon에 받고, 로그온 작업 RootLabJubsuwon이 CPU 전용(2스레드, BelowNormal) llama-server를 127.0.0.1:17871에 띄운다. 17864는 다른 python 프로세스가 쓰고 있어 피했다. 시험 답변 80토큰 13초.
 - 연결 — gateway2.py(백업 .bak_20261223_jubsuwon) + jubsuwon.py. 로그인한 사용자의 일반 채팅이 왔는데 로컬이가 바로 답할 수 없을 때(답변 중, 긴 큐 작업이나 그래픽 프로그램이 GPU를 씀) 접수원이 한두 문장으로 접수를 알리고 요청을 D:\RootGames\jubsu\pending에 저장한다. GPU가 비면 monitor가 로컬이를 올려 차례로 답하고, 답은 Drive Pilot\접수 폴더에 저장되어 다음 대화의 새 결과 알림과 `결과 보기`의 "접수 답변"에 링크로 나온다(제37장). 도구·셸·외부망 없음. 02:11 게이트웨이 재시작 완료, 실제 접수 흐름은 아직 실사용 시험 전.

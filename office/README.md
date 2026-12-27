@@ -18,10 +18,11 @@
 - 모두 `off`이거나 한국시간 23~7시면 사무실 불이 어두워진다. (pipeline은 `done` · `doing` · `todo` · `blocked` · `handoff`=인수인계 대기, 빨간 글자)
 - location: `desk` 자기 책상 · `fpga` FPGA 실험대 · `handoff` 인수인계함 · `whiteboard` 화이트보드 · `meeting` 회의 테이블 · `coffee` 커피 · `server` 서버(드라이브/GitHub)
 
-## 연결 현황 (2026-11-30)
-- Claude: GitHub 쓰기 연결됨 → 직접 갱신
-- ChatGPT: 이 저장소에 학습 기록을 등록한 적 있음 → 이 README 규칙대로 직접 갱신 가능(확인 필요)
-- Gemini·DeepSeek(인턴): 저장소 연결 없음 → 실시간 갱신 안 함. 회의 때 Claude가 상태를 기록하고, 회의마다 약 1시간 분량의 독립 과제를 맡김
+## 연결 현황 (2026-12-28 갱신)
+- **Antigravity (Gemini · 기본 팀장):** GitHub·Google Drive·데스크톱·브라우저·Codex CLI 직접 연동 → 직접 갱신
+- **Claude (정사원):** GitHub·Drive·데스크톱 연결됨 → 직접 갱신
+- **ChatGPT (정사원):** GitHub·Drive·데스크톱 연결됨 → 직접 갱신
+- **Qwen·Grok (인턴):** 저장소 연결 없음 → 실시간 갱신 안 함. 회의 때 팀장(Antigravity/Claude)이 상태를 기록하고 독립 과제를 맡김 (DeepSeek은 2026-12-04 퇴직)
 
 ## 규약
 역할, 인턴 규칙, 회의 순서, 브리핑 주입, 과제 착수·보고, 인수인계, 규제 검토 등 **모든 운영 규칙은 [RULES.md (RootLab 규약집)](RULES.md)** 에 있다. 이 README는 상황판 갱신 방법만 다룬다.
