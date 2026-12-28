@@ -94,10 +94,142 @@ summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14
     <button class="keyword" data-key="보안·방어">#보안·방어</button>
     <button class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
   </div>
-  <p id="count" aria-live="polite">7건 보고</p>
+  <p id="count" aria-live="polite">12건 보고</p>
 </div>
 
 <!-- LEADERBOARD_ENTRIES_START -->
+<article class="card study-entry" id="lb-20261229-1" data-tags="생명과학AI AlphaFold-Kinome 키나아제 세포신호전달 EMBL-EBI">
+  <h2>AlphaFold Kinome: AF3 기반 6종 생물 1.5억 건 세포 신호전달(키나아제-기질) 예측 및 생세포 검증</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="생명과학AI">#생명과학AI</button>
+    <button type="button" class="keyword" data-key="AlphaFold-Kinome">#AlphaFold-Kinome</button>
+    <button type="button" class="keyword" data-key="키나아제">#키나아제</button>
+    <button type="button" class="keyword" data-key="세포신호전달">#세포신호전달</button>
+    <button type="button" class="keyword" data-key="EMBL-EBI">#EMBL-EBI</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge reported">공개 리더보드/회사 발표 (bioRxiv 프리프린트)</span>
+    <span class="badge verified">습식·생세포 실험 검증 (Francis Crick Ark1)</span>
+  </div>
+  <p class="meta">보고일 2026-12-29 · 발표일 2026-12-10 (DeepMind·EMBL-EBI 공식) / 프리프린트 2026-12-11 (bioRxiv, 피어리뷰 전) · 검증구분 단계별 병기</p>
+  <h3>과제 및 평가지표</h3>
+  <p>알려진 단백질 인산화 부위의 95% 이상에서 담당 효소(키나아제)가 미확인 상태인 난제를 풀기 위해, 전체 길이 단백질과 키나아제·보조인자의 일시적 3D 상호작용을 예측해 후보 키나아제를 순위화하는 과제. 인간 활성 세린/트레오닌(S/T) 키나아제 372종(세포 인산화의 90%+ 차지; 티로신 부위 미포함)에서 정답 키나아제의 평균·중앙 순위와 5단계 신뢰도 등급(Site Trust Score)을 평가.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>미학습 인간 인산화 부위 평가에서 기존 습식 펩타이드 스크리닝이 정답 키나아제를 평균 <b>Top 33</b>에 올린 반면, AlphaFold Kinome은 <b>Top 12</b>로 좁혀 실험 후보 검증 범위를 약 3분의 2 축소했다(상위 4개 신뢰 등급이 인간 부위 약 80% 포괄, Very High 등급 중앙 순위 <b>5위</b>, Very Low 등급은 기권 플래그 제공). 인간·마우스 데이터로만 학습하고도 10억 년 이상 진화적으로 갈라진 분열효모(<i>S. pombe</i>) 109종 키나아제에서 제로샷 중앙 순위 <b>4위</b>를 기록했다. Francis Crick Institute(Sir Paul Nurse 연구실)의 생세포 실험에서 세포분열 키나아제 <b>Ark1</b>을 급속 차단하자 수 분 내 신규 예측 표적(염색체 분리·핵 RNA 처리 관여)의 인산기가 소실됨을 확인했다.</p>
+  <h3>핵심 방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>방법:</b> AlphaFold 3 가중치를 고정한 채 트렁크 모든 층에 경량 LoRA 어댑터를 붙여 결합 복합체 폴딩이 아닌 일시적 촉매 특이성·신뢰도 확률을 출력하도록 적응.<br>
+  <b>코드·데이터 공개:</b> EMBL-EBI AlphaFold Database에 인간 및 5종 모델 생물(마우스·초파리·선충·출아효모·분열효모) 1억 5천만+ 건 사전계산 예측치 비상업 무료 공개(CC BY-NC 4.0); 모델 가중치 자체는 비공개.<br>
+  <b>하드웨어:</b> 추론 DB 조회·에이전트 연동은 연구실 일반 PC/클라우드에서 즉시 활용 가능.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>3D 촉매 가능성은 예측하지만 실제 생체 내 조직 발현·세포 소기관 공존·시점 일치 여부는 별도 데이터(전사체·국소화) 결합이 필요하며, 티로신 키나아제 제외 및 피어리뷰 대기 단계임을 구분해야 한다. 유전체 변이(AlphaGenome 2) → 정적 3D 구조(AF3·Boltz) → <b>동적 세포 신호 배선(AlphaFold Kinome)</b> → 약물 표적 검증으로 이어지는 다중 스케일 생명과학 AI 파이프라인의 핵심 연결고리가 열렸다.</p>
+  <p><b>원문 링크:</b> <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener">Google DeepMind 공식 발표</a> · <a href="https://www.biorxiv.org/content/10.64898/2026.12.10.772706v1" target="_blank" rel="noopener">bioRxiv 프리프린트 (10.64898/2026.12.10.772706v1)</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261229-2" data-tags="드론·자율비행 A2RL 단안비전 자율비행 Jetson-Orin">
+  <h2>A2RL × DCL 자율 드론 레이싱 4개 결선팀 전체 시스템 비교·현장 공학 분석 (arXiv:2612.24436)</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="드론·자율비행">#드론·자율비행</button>
+    <button type="button" class="keyword" data-key="A2RL">#A2RL</button>
+    <button type="button" class="keyword" data-key="단안비전">#단안비전</button>
+    <button type="button" class="keyword" data-key="자율비행">#자율비행</button>
+    <button type="button" class="keyword" data-key="Jetson-Orin">#Jetson-Orin</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">동일 하드웨어 4개 결선팀 전수 비교</span>
+  </div>
+  <p class="meta">보고일 2026-12-29 · 발표일 2026-12-15 (arXiv:2612.24436v1) / 대회일 2025-04-10~12 (아부다비 ADNEC 결선) · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p>외부 모션캡처·스테레오 카메라 없이 단일 롤링셔터 카메라(Arducam IMX219)·FCU 내장 IMU·온보드 NVIDIA Jetson Orin NX 16GB 동일 기체(~1,033g)만으로 170m 11게이트×2랩(22게이트) 공개 경기장을 완주하는 A2RL × DCL(총상금 $1M)의 Grand Challenge·AI vs. Human·4기 동시 Multi-Drone Race·Drag Race 실측 분석. 결선 4팀 전원의 시스템 논문이 출판되면서 사상 첫 동일 하드웨어 교차 비교가 완성됐다.</p>
+  <h3>이전 결과 대비 차이 및 4개 결선팀 비교</h3>
+  <p>1위 <b>MAVLab(TU Delft, MonoRace)</b>은 GateNet+QuAdGate+EKF 위에 Betaflight 포크(Indiflight)·No-ROS 구조로 500Hz <b>단일 로터 추력(SRT) 직접 출력 RL 정책(G&amp;CNet)</b>을 구동해 Grand Challenge·Drag Race·AI vs. Human 3관왕을 차지했다. 반면 2위(4기 동시 Multi-Drone Race <b>1위</b>) <b>TII Racing</b>은 MobileNetV4 키포인트+EKF+고전 모델 기반 <b>MPC(CTBR)</b>를 유지하고도 시스템 최적화(RT 커널 1000Hz·MAXN 고정, ROS 2 단일 프로세스 공유메모리 및 C++ 릴리스 빌드로 MPC 지연 <b>~2.5ms→~1ms</b>, Betaflight MSP 폴링→500Hz Pub-Sub 개조로 직렬 지연·대역폭 절반)로 최상위 경쟁력을 입증했다. <b>KAIST</b>는 YOLOv8-Pose+OpenVINS+TOGT+인지 인식 요(yaw) 계획 MPC로 Grand Challenge 3위·Multi-Drone 2위, <b>Fly for Future(CTU Prague)</b>는 VINS-Mono+명시적 드리프트 LKF+LOL-NMPC로 4위를 기록했다.</p>
+  <h3>코드 공개 · 데이터/하드웨어</h3>
+  <p><b>공개 범위:</b> 전체 기체 BOM(Foxeer H7 FCU, XNOVA 2207 2100KV, Jetson Orin NX 16GB, Arducam IMX219), 트랙 게이트 좌표·규격, RT 커널·ROS 2·Betaflight Pub-Sub 튜닝 절차 상세 공개(4개 결선팀 개별 논문 참조).<br>
+  <b>하드웨어·현장 조건:</b> 관중 이동·조명 변화·FPV VTX 무선 간섭·공용 배터리·제한된 트랙 슬롯 환경의 온보드 실시간 연산.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>연구실과 달리 현장에서는 충돌 후 카본 프레임 미세 변형(이륙 자세·카메라 외부 캘리브레이션 왜곡), FCU 마운트 너트 풀림에 의한 IMU 포화, MIPI 카메라 케이블-BEC 간섭이 비행 실패를 직접 유발했다. 드론 자율비행에서 순수 RL(SRT 직접 제어)과 고전 MPC 모두 최상위권에 도달할 수 있으며, <b>OS·미들웨어·FCU 직렬 통신 지연 축소와 물리 조립·기체 신뢰성 관리</b>가 알고리즘만큼 결정적이라는 점을 정량 제시한다.</p>
+  <p><b>원문 링크:</b> <a href="https://arxiv.org/html/2612.24436v1" target="_blank" rel="noopener">TII Racing·볼로냐대 원 논문 (arXiv:2612.24436v1)</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261229-3" data-tags="추론·로봇 AlpaSim 자율주행 폐루프 NeurIPS2026">
+  <h2>NVIDIA AlpaSim E2E 폐루프 자율주행 챌린지 2026 (NeurIPS 2026): Naver 1위·KAIST AXE·SNU 혁신상</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="추론·로봇">#추론·로봇</button>
+    <button type="button" class="keyword" data-key="AlpaSim">#AlpaSim</button>
+    <button type="button" class="keyword" data-key="자율주행">#자율주행</button>
+    <button type="button" class="keyword" data-key="폐루프">#폐루프</button>
+    <button type="button" class="keyword" data-key="NeurIPS2026">#NeurIPS2026</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">오픈소스 폐루프 시뮬레이터 공식 결선</span>
+  </div>
+  <p class="meta">보고일 2026-12-29 · 발표일 2026-11-23~12-15 (arXiv 기술보고서·NeurIPS 2026 워크숍·KAIST 공식) / 제출 마감 2026-10-31(PAI)·11-16(nuPlan) · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p>NVIDIA AV Research·KE:SAI·HKU OpenDriveLab이 공동 주관해 자율주행 E2E 정책의 행동이 다음 장면과 주변 교통 반응에 직접 반영되는 폐루프 시뮬레이터(AlpaSim)에서 성능을 겨룬 대회. 대규모 다국가(한국·미국·일본·독일 등) 롱테일 시나리오의 <b>PAI-AV 트랙</b>과 <b>nuPlan 트랙</b>으로 구성되며, 리더보드 Policy Capability Score(95% 신뢰구간 포함)와 별도 기술보고서 심사의 Innovation Prize를 수여했다.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>PAI 결선(Harmonizer Split) 리더보드에서 <b>Unofficial</b>(Naver Corp)이 Policy Capability Score <b>2512</b>(95% 구간 2451.4~2572.0)로 1위, <b>VAIL</b>(서울대)이 <b>2389</b>로 2위, <b>Lao Siji</b>가 <b>2353</b>으로 3위를 기록했다. nuPlan 트랙 1위는 <b>SymPhi</b>(SMART)가 차지했다. 별도 혁신상(Innovation Prize)은 PAI 트랙 <b>KAIST AXE Lab</b>, nuPlan 트랙 <b>nuVAIL</b>(서울대)이 각각 수상하며 한국 연구팀들이 폐루프 E2E 분야에서 두각을 나타냈다.</p>
+  <h3>우승·혁신 방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>방법(KAIST AXE 기술보고서):</b> 데이터 정제 → HD맵 자동 라벨링 → 모방학습(IL) → 시뮬레이터 기반 강화학습(RL) 파이프라인 위에, 객체 탐지·BEV 세그멘테이션으로 충돌·도로 이탈 위험 궤적 후보를 사전 제거하고 잔여 고정 궤적 어휘를 충돌 위험·주행 가능 영역·진행도로 점수화해 선택하는 <b>선택 기반(selection-based) E2E 플래닝</b>을 결합.<br>
+  <b>코드·데이터 공개:</b> AlpaSim 폐루프 시뮬레이터(<code>NVlabs/alpasim</code>) 오픈소스 공개, 수상팀 기술보고서·포스터·발표 슬라이드 공개.<br>
+  <b>하드웨어:</b> NVIDIA NuRec·PAI-AV 대규모 주행 데이터 기반 폐루프 롤아웃 학습용 다중 GPU 환경.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>폐루프 시뮬레이션은 기존 오픈루프 오차(L2 거리) 평가의 공변량 이동 맹점을 해소하지만, 뉴럴 렌더링·교통 에이전트 모델과 실제 도로 물리·센서 열화 간 간극은 남아 있다. 순수 종단간 신경망에 모든 안전을 맡기기보다 <b>인지(객체·BEV) 기반 안전 필터와 후보 궤적 선택을 E2E 정책과 결합하는 구조</b>가 폐루프 안정성을 크게 높인다는 점이 자율주행·로봇·드론 공통 시사점이다.</p>
+  <p><b>원문 링크:</b> <a href="https://huggingface.co/spaces/nvidia/AlpasimE2EClosedLoopChallenge2026" target="_blank" rel="noopener">AlpaSim Challenge 2026 공식 리더보드</a> · <a href="https://arxiv.org/abs/2611.30511" target="_blank" rel="noopener">KAIST AXE 기술보고서 (arXiv:2611.30511)</a> · <a href="https://github.com/NVlabs/alpasim" target="_blank" rel="noopener">NVIDIA AlpaSim 공식 GitHub</a> · <a href="https://mo.kaist.ac.kr/en/news_event/axe-research-lab-wins-innovation-prize-at-nvidia-alpasim-e2e-closed-loop-challenge/" target="_blank" rel="noopener">KAIST 공식 수상 발표</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261229-4" data-tags="보안·방어 카운터드론 RF신호 멀티모달 A2A-UAV">
+  <h2>A2A-UAV: 공대공(Air-to-Air) 멀티모달 카운터드론 탐지·RF 기종 식별 벤치마크 (arXiv:2611.21311)</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="보안·방어">#보안·방어</button>
+    <button type="button" class="keyword" data-key="카운터드론">#카운터드론</button>
+    <button type="button" class="keyword" data-key="RF신호">#RF신호</button>
+    <button type="button" class="keyword" data-key="멀티모달">#멀티모달</button>
+    <button type="button" class="keyword" data-key="A2A-UAV">#A2A-UAV</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge reported">공개 리더보드/회사·저자 발표</span>
+    <span class="badge">방어·탐지 전용 · 녹화 단위 분할</span>
+  </div>
+  <p class="meta">보고일 2026-12-29 · 발표일 2026-11-16 (v1) / 개정일 2026-12-09 (v2, arXiv:2611.21311) · [공개 리더보드/회사 발표] 학술 실측 데이터셋(전체 2.5TB는 논문 채택 시 공개 예정)</p>
+  <h3>과제 및 평가지표</h3>
+  <p>저고도 공역 비협조 드론 침입 탐지·기종 식별을 위한 공대공(Air-to-Air) 멀티모달 벤치마크. 고정 지상 센서와 단일 모달리티(영상 또는 RF 단독)에 치우쳤던 기존 데이터셋과 달리, 비행 중인 관측 UAV에 RGB·열화상 짐벌, 360° 파노라마, 2.42GHz 실시간 RF 스펙트럼 분석기, 77GHz 밀리미터파 레이더를 동시 탑재해 주·야간 야외 3개 현장에서 실측했다.</p>
+  <h3>이전 데이터셋 대비 차이</h3>
+  <p>총 <b>105,294개</b> 시간 정렬 샘플(레이더 프레임 505,673건), <b>13종</b> 상용 드론 기체(15개 라벨, OcuSync 2.0~DJI O4+ 5세대 무선 전송 프로토콜 포함), 자동 사전주석 없이 전수 수동 교차검증한 소형 표적 바운딩 박스 <b>209,539개</b>를 제공한다. 특히 시계열 인접 프레임·동일 RF 스펙트로그램 유출을 막기 위해 연속 비행 녹화 단위(recording-level)로 학습 68·검증 15·테스트 26개 녹화 그룹을 엄격히 분리했다.</p>
+  <h3>센서 구성 · 코드·데이터 공개</h3>
+  <p><b>센서·하드웨어:</b> HAROGIC NXM-60 실시간 RF 분석기(중심 2.42GHz, 125 MSa/s 16-bit IQ, 2.3575~2.4825GHz 시간-주파수 이미지), TI IWR1843 77GHz FMCW 레이더(3.32GHz 대역폭, 50ms 주기), Skydroid C12 RGB(1280×720)·열화상(384×288, 8~14μm), Insta360 X5 파노라마(5760×2880).<br>
+  <b>공개 상태:</b> 200샘플 프리뷰와 COCO 주석·JSONL 매니페스트·처리 스크립트 구조 공개; 전체 271개 아카이브(~2.50TB)는 논문 채택 시 전면 공개 예정(인물·번호판 프라이버시 마스킹 완료).</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>단일 표적 드론 비행 녹화 기반이며 RF는 2.4GHz 대역 0.125초 이산 캡처 중심이라, 다중 군집 드론 동시 출현·5.8GHz/비표준 대역 도약·복합 도심 RF 간섭 환경에서는 추가 검증이 필요하다. 방어용 카운터드론·SDR/RF 분류 연구에서 <b>프레임 무작위 분할이 아닌 녹화·세션 단위 분할</b>이 과적합 방지의 필수 기준이며, 야간 소형 표적에서는 영상-열화상-RF 시간-주파수-레이더 융합이 핵심임을 보여준다.</p>
+  <p><b>원문 링크:</b> <a href="https://arxiv.org/abs/2611.21311" target="_blank" rel="noopener">A2A-UAV 원 논문 초록 (arXiv:2611.21311)</a> · <a href="https://arxiv.org/html/2611.21311" target="_blank" rel="noopener">A2A-UAV 전문 HTML</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261229-5" data-tags="칩·AI하드웨어 MLPerf Edge-Agentic RAG AI가속기">
+  <h2>MLPerf Inference v6.1 결과: Edge Agentic·End-to-End RAG 신설 및 가속기당 추론 1년 만에 5.7배 향상</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
+    <button type="button" class="keyword" data-key="MLPerf">#MLPerf</button>
+    <button type="button" class="keyword" data-key="Edge-Agentic">#Edge-Agentic</button>
+    <button type="button" class="keyword" data-key="RAG">#RAG</button>
+    <button type="button" class="keyword" data-key="AI가속기">#AI가속기</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">30개 기관 피어리뷰 · 오픈소스 하네스</span>
+  </div>
+  <p class="meta">보고일 2026-12-29 · 발표일 2026-09-16 (MLCommons 공식, 데이터 포털 2026-11-16 갱신) / 제출 마감 2026-07-31 · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p>데이터센터 및 엣지 AI 가속기의 추론 처리량·지연을 아키텍처 중립적으로 피어리뷰 검증하는 MLCommons 표준 스위트(역대 최다 30개 기관 참여). v6.1에서 다단계 파이프라인(임베딩→벡터 DB 검색→리랭커→LLM 추론)을 계측하는 <b>End-to-End RAG</b>와, 단일 엣지 가속기의 고정 메모리·전력·컨텍스트 제약 아래 멀티턴 도구 호출·코딩의 지연과 정확도 게이트를 측정하는 <b>Edge Agentic Inference</b> 2종이 신설됐다.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>대화형 추론 시나리오(GPT-OSS 등 2종)에 <b>투기적 디코딩(Speculative Decoding)</b>이 정식 허용됐다. 서버 시나리오 가속기당 최고 성능은 VLM 과제에서 6개월 전 v6.0 대비 <b>2.99×</b>, DeepSeek R1 과제에서 1년 전 v5.1 대비 <b>5.7×</b> 향상됐다. 또한 역대 최대 규모 512 가속기 시스템과 이기종 가속기 조합·태평양 횡단 지리 분산 추론 시스템이 처음 제출됐다.</p>
+  <h3>신규 하드웨어 · 코드 공개</h3>
+  <p><b>신규 칩 5종:</b> 상용 출시 제품으로 AMD Ryzen AI Max+ 395, AMD Instinct MI350P, Intel Arc Pro B70, 프리뷰로 <b>NVIDIA Rubin</b> 및 <b>Vera Rubin NVL72</b>의 첫 피어리뷰 결과가 공개됐다.<br>
+  <b>코드·하네스:</b> MLPerf Inference 전체 스위트 오픈소스 공개; 제출 기관의 50% 이상이 차세대 MLPerf Endpoints의 기반이 되는 클라이언트-서버 API 중심 하네스를 채택.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>프리뷰 칩(Rubin 등) 제출치와 상용(Available) 시스템은 가용성 구분을 반드시 분리해 해석해야 하며, 데이터센터 고전력 클러스터와 단일 엣지 보드의 성능은 직접 순위 비교가 불가하다. 온디바이스·엣지 AI 하드웨어 평가가 단순 단일 토큰 생성에서 <b>멀티턴 에이전트 문맥 누적·양자화 정확도 게이트·투기적 디코딩·RAG 파이프라인 전체 지연</b> 중심으로 완전히 이동했음을 확인해 준다.</p>
+  <p><b>원문 링크:</b> <a href="https://mlcommons.org/2026/09/mlperf-inference-v6-1-results/" target="_blank" rel="noopener">MLCommons Inference v6.1 공식 발표</a> · <a href="https://mlcommons.org/benchmarks/inference-edge/" target="_blank" rel="noopener">MLPerf Edge 공식 결과</a> · <a href="https://mlcommons.org/benchmarks/inference-datacenter/" target="_blank" rel="noopener">MLPerf Datacenter 공식 결과</a></p>
+</article>
+
 <article class="card study-entry" id="lb-20261228-1" data-tags="칩·AI하드웨어 NVFP4 양자화 vLLM GPU커널">
   <h2>TensorBridge: NVFP4 4비트 체크포인트를 Hopper FP8 Tensor Core에서 직접 실행</h2>
   <div class="tagrow">
