@@ -2,6 +2,19 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2026-12-28 13:40 · Antigravity 업무 인수인계 완료(동기화 2종·로컬이 3자 검수) + Strata Phase 1 격리 실측 (Antigravity, 소장님 13:26 지시)
+- **어디까지:**
+  1. **Strata `v0.2.44` + `Qwen3.8-Flash-Next Q2_0` Phase 1 격리 실측 (`127.0.0.1:52449`, 16K ctx, CPU vision, `jubsuwon`·`bge-m3` 유지):**
+     - 콜드 로드 `108.62s` (`<=160s` 권장 통과), 한국어 단문 TTFT `2.196s` / `9.93 tok/s`, 한국어 중문 공학(256tok) TTFT `2.148s` / `18.83 tok/s` (조건부 통과 `>=15 tok/s`, expert cache hit `89.6%`, DFlash2 채택 `114/158`), GPU 온도 피크 `53°C`, VRAM 피크 `15,956 MiB`, RAM 피크 `39.95 / 47.96 GB`.
+     - **안전 가드 작동 (핵심 실측 발견):** Windows 커밋이 `69.95 GB`까지 증가하며 `C:\pagefile.sys`가 약 `9.85 GB` 자동 확장(`C:` 여유 `18.15 GB → 8.30 GB`)되어 `C: < 10 GB` 안전 중단 가드가 Test 3(도구 호출) 직전 정상 발동. 종료 직후 VRAM `634 MiB`(기준 `735 MiB`, 100% 반환), RAM `14.21 GB`, `C:` 여유 `18.13 GB`로 완전 복구 확인. 도구 호출·CPU 비전·웜 리로드는 `C:\pagefile.sys` 해결(예: `D:` 이전 승인 또는 `--conversation-cache-mib 0`/RAM 상한 조정) 후 재측정 필요.
+  2. **동기화 #1 — RootGames 정본 → 비공개 GitHub 첫 실행 성공:** Drive `canon` 25개 파일 대조 후 변경분 2건(`00_README_수정규칙.md`, `10_결정기록.md`)을 비공개 저장소 `main`에 커밋·푸시 완료(비밀정보 없음, 저장소 전용 파일 0건).
+  3. **동기화 #2 — 질문 학습노트 → 공개 학습 사이트 첫 실행 성공:** 미등록 4건(`q-20261227-2`, `q-20261228-1~3`)을 `study/questions.html`·`study/index.html`에 반영(122→126개, 커밋 `e2ae10b`), GitHub Pages 실배포 확인, 원본 문서 `[사이트 등록 2026-12-28]` 갱신 및 상단 안내문 2줄 원복 확인. 3일 초과 미등록 0건.
+  4. **로컬이 인터넷 학습 3자 검수 총괄 구축 + 1차 블라인드 판정:** Drive `학습검수\` 8개 폴더 생성, PC 큐 스크립트 `netlearn_to_drive_20261228.ps1` 작성 및 `rootgames_slot_entry.py` `read` 프로필 등록(백업 `.bak_20261228_netlearn` + AST 통과), 대기 9건 복사(`learn_20261227_202714_3072.json` 후보 3건, 나머지 8건 후보 0건). 후보 3건에 대해 Gemini(`gemini\`)·ChatGPT(`chatgpt\`, 텍스트 전용 블라인드) 모두 3/3 `참(문헌)` 독립 판정 저장 완료. Claude 클라우드 판정(`claude\`) 도착 대기 중(24시간 경과 시 2자 합치기 규칙 적용).
+  5. **정기 예약 자동화 3종 생성(기본 비활성화):** Antigravity 예약 자동화는 로컬 PC 전원 켜짐 기준(클라우드 PC-off 미지원)임을 소장님께 명시 보고하고, 3개 자동화를 비활성화 상태로 생성 완료(소장님 Enable 대기).
+- **다음 할 일:** (1) 소장님 자동화 3종 Enable 여부 확인 및 PC-off 클라우드 실행(GitHub Actions 등) 도입 여부 결정, (2) Strata `pagefile.sys` 대책 승인 후 Tool/Vision/Warm 재측정, (3) `학습검수\claude\` 도착 또는 24시간 경과 후 판정 합치기 + `승인대기\` SFT 초안 생성 → 소장님 "반영" 승인 대기.
+- **파일 위치:** `study/questions.html`, `study/index.html`, `office/HANDOFF.md`, 로컬 `D:\RootLab\antigravity_jobs\*`, `D:\RootGames\jobs\netlearn_to_drive_20261228.ps1`, `E:\RootGamesTools\Strata\phase1_bench_20261228.json`.
+- **되돌리는 법:** 커밋 revert, `rootgames_slot_entry.py.bak_20261228_netlearn` 복원, `D:\RootLab\control\NETLEARN_OFF` 생성 시 3번 즉시 중단.
+
 ## 2026-12-28 01:05 · 공통 규약 전면 개정 — Antigravity(Gemini) 기본 팀장 편입·권한 정비·드라이브/스펙 충돌 해소 (Antigravity, 소장님 01:02 직접 지시)
 - **어디까지:** 소장님 지시("규약에서 이거 다 지금 뜯어고쳐. 너가 대장하는게 맞는거같다")에 따라 공개 `office/RULES.md`(제1·2·8·9·13·27·35·36장), `office/MEETING_PLAYBOOK.md`, `office/README.md`와 비공개 Drive(`RootLab 소장님 브리핑`, `Root_클라우드AI_단독업무목록`, `Root 그룹 기억 저장소/README_운영지침.md`, `RootGames canon/00_README_수정규칙.md`) 및 `D:\RootGames\로컬이_규약.md`를 일괄 정비.
   - Antigravity(Gemini)를 인턴에서 **정사원 · 기본 팀장(대장)**으로 승격하고, 회의 소집·중계·GitHub/Drive/학습노트 게시·모바일 알림을 **3정사원(Antigravity · Claude · ChatGPT) 3중화 체제**로 전환.
