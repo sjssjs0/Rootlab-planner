@@ -94,10 +94,199 @@ summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14
     <button class="keyword" data-key="보안·방어">#보안·방어</button>
     <button class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
   </div>
-  <p id="count" aria-live="polite">0건 보고</p>
+  <p id="count" aria-live="polite">7건 보고</p>
 </div>
 
 <!-- LEADERBOARD_ENTRIES_START -->
+<article class="card study-entry" id="lb-20261228-1" data-tags="칩·AI하드웨어 NVFP4 양자화 vLLM GPU커널">
+  <h2>TensorBridge: NVFP4 4비트 체크포인트를 Hopper FP8 Tensor Core에서 직접 실행</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
+    <button type="button" class="keyword" data-key="NVFP4">#NVFP4</button>
+    <button type="button" class="keyword" data-key="양자화">#양자화</button>
+    <button type="button" class="keyword" data-key="vLLM">#vLLM</button>
+    <button type="button" class="keyword" data-key="GPU커널">#GPU커널</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge reported">공개 리더보드/회사·저자 발표</span>
+    <span class="badge">오픈소스 코드 공개</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-12-23 (arXiv) / 학회일 2026-11-15~18 (ACM SIGOPS ATC 2026) · [공개 리더보드/회사 발표] 저자 학술 실측(제3자 독립 재현 대기)</p>
+  <h3>과제 및 평가지표</h3>
+  <p>Blackwell·Rubin 세대 배포 포맷으로 확산 중인 마이크로스케일 4비트 가중치(NVFP4: E2M1 + 그룹-16 E4M3 스케일, 가중치당 4.5비트) 체크포인트를 네이티브 FP4 Tensor Core가 없는 Hopper GPU(H100/H200)에서 재양자화 없이 W4A8로 직접 서빙하는 과제. 평가지표는 제로샷 평균 정확도, GEMM 커널 속도(기하평균), vLLM 오프라인 서빙 처리량.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>기존 Hopper 배포는 NVFP4A16 Marlin(16비트 폴백)으로 FP8 Tensor Core를 못 쓰거나 정수 W4A8로 별도 변환해 정확도를 손해 보는 딜레마가 있었다. TensorBridge는 제로샷 평균 정확도 <b>71.98%</b>로 BF16 대비 -0.28%p 손실에 그치고 기존 W4A8 대비 +0.59%p 우위를 보였다. 커널 속도는 vLLM CUTLASS W4A8 대비 <b>1.15×</b>, NVFP4A16 Marlin 대비 <b>2.62×</b>(기하평균), vLLM 오프라인 서빙 처리량은 W4A8 대비 <b>1.13×</b>, Marlin 대비 <b>1.35×</b> 향상.</p>
+  <h3>핵심 방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>방법:</b> Hopper CUDA 코어에 FP8 곱셈기가 없는 제약을 FPMA(부동소수점 곱셈 근사) 기반 32비트 정수 시프트·덧셈으로 우회해 레지스터에서 즉시 4개의 FP8 WGMMA 피연산자를 생성하고, Tensor Core 연산과 파이프라인 중첩.<br>
+  <b>코드 공개:</b> 오픈소스 공개(GitHub <code>CLab-HKUST-GZ/atc26-tensorbridge</code>).<br>
+  <b>데이터·하드웨어:</b> Llama3-8B·Qwen3-8B 등 공개 NVFP4 체크포인트, NVIDIA H100/H200(Hopper FP8 WGMMA).</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>단일 NVFP4 체크포인트로 Blackwell과 Hopper 이기종 클러스터를 통합 서빙할 수 있어 실용성이 높으나, FP8 WGMMA가 없는 구세대 GPU(A100)나 엣지 NPU·FPGA에는 아키텍처별 정수 연산 매핑 재설계가 필요하다. 저비트 양자화의 실제 속도는 비트 폭 자체보다 <b>저장 포맷을 연산기 레지스터로 변환하는 비용을 크리티컬 패스 밖으로 숨기는 설계</b>가 좌우함을 보여주며, RootLab의 W1/W2 양자화·FPGA·로컬 LLM 추론 최적화에 직접 시사점을 준다.</p>
+  <p><b>원문 링크:</b> <a href="https://arxiv.org/html/2612.39491" target="_blank" rel="noopener">TensorBridge 원 논문 (arXiv:2612.39491)</a> · <a href="https://github.com/CLab-HKUST-GZ/atc26-tensorbridge" target="_blank" rel="noopener">공식 GitHub 저장소</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261228-2" data-tags="생명과학AI AlphaGenome2 CASP17 Boltz ClinicoBench">
+  <h2>생명과학 AI 3단계 연말 진전: AlphaGenome 2(유전체) → CASP17·Boltz-1/2(구조) → ClinicoBench(임상 예측)</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="생명과학AI">#생명과학AI</button>
+    <button type="button" class="keyword" data-key="AlphaGenome2">#AlphaGenome2</button>
+    <button type="button" class="keyword" data-key="CASP17">#CASP17</button>
+    <button type="button" class="keyword" data-key="Boltz">#Boltz</button>
+    <button type="button" class="keyword" data-key="ClinicoBench">#ClinicoBench</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증 (CASP17·Nature Methods)</span>
+    <span class="badge reported">공개 리더보드/회사 발표 (AlphaGenome 2·ClinicoBench)</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-11-11~12-21 / 실험·평가일 2026-05~12 (CASP17 로마 학회 12-01~05) · 검증구분 단계별 병기</p>
+  <h3>3단계 파이프라인 연결과 핵심 변화</h3>
+  <p><b>① 유전체 변이·조절 기능 [공개 리더보드/회사 발표 · 신규 습식 실험 미수행]:</b> Google DeepMind의 <b>AlphaGenome 2</b>(발표 2026-11-11, bioRxiv 11-17)가 100만 bp DNA 서열에 단일세포 상태(1억 700만+ 세포 프로파일)를 조건 입력하는 아키텍처로 전환. TenK10K 28종 면역세포 벤치마크에서 인과 변이 탐지율 <b>30%</b>(기존 AG1 파인튜닝 16%), 방향성 예측 <b>43%</b>(기존 23%)로 약 2배 개선하고 DNA 메틸화와 미학습 세포 상태 일반화를 추가. 단, 논문은 신규 습식 실험을 수행하지 않았으며 임상·진단 미승인임을 명시.<br>
+  <b>② 단백질·복합체·RNA·리간드 구조 [독립 재현/현장·임상 검증]:</b> 미공개 실험 구조를 대상으로 하는 국제 블라인드 평가 <b>CASP17</b>(예측 2026-05~08, 결과 공개 11-29, 로마 학회 12-01~05)이 기존 딥러닝이 약했던 면역 복합체(항체·TCR)·유기 리간드·RNA·다중 구조 앙상블 평가를 완료했다. 동시에 MIT의 완전 오픈소스 AF3 재현 모델 <b>Boltz-1</b>이 2026-12-21 <i>Nature Methods</i> 피어리뷰 출판으로 학술 검증을 마쳤으며, 결합 친화도 예측까지 포함한 후속 <b>Boltz-2</b>가 암 면역치료 TCR 항원 특이성 연구(Cancer Grand Challenges Team MATCHMAKERS)에 적용 중이다.<br>
+  <b>③ 약물·임상 후보 검증 [공개 리더보드/회사 발표 · 전향적 추적 진행]:</b> Insilico Medicine이 303개 신약 R&amp;D 벤치마크를 묶은 <b>DDD Bench</b>(Core Index 70종)와 진행 중 1~3상 임상 3,235건을 사전 예측·추적하는 <b>ClinicoBench</b>(10-15 medRxiv 사전 등록 → 12-02 기준 결과 도출 58건 중 41건 적중, <b>70.7%</b> — 회사 보고)를 공개했다.</p>
+  <h3>코드 공개 · 데이터/하드웨어</h3>
+  <p><b>코드 공개:</b> Boltz-1/2/BoltzGen은 완전 오픈소스, CASP17 타깃·수치 평가 결과는 Prediction Center 공개, AlphaGenome 2는 비상업 연구용 API·Colab 공개(가중치 비공개).<br>
+  <b>데이터·하드웨어:</b> Human Cell Atlas 등 1억+ 단일세포·벌크 유전체 데이터, PDB 미공개 결정·Cryo-EM·NMR 실험 구조, 10만+ 임상시험 DB; 학습은 대규모 GPU/TPU 클러스터, Boltz 추론·AlphaGenome API는 연구실 단일 GPU·클라우드로 활용 가능.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>비암호화 유전체 조절 변이(어떤 세포에서 어떤 유전자가 켜지는가) → 표적 단백질·면역 수용체·리간드 3D 결합 구조와 친화도 → 임상 성공 확률 예측으로 이어지는 단계 간 파이프라인이 실질적으로 연결되기 시작했다. 그러나 계산 벤치마크 SOTA와 실제 습식·임상 유효성 사이에는 여전히 간극이 크므로, CASP17 블라인드 검증과 사전 등록 전향적 추적(prospective readout)처럼 사후 과적합을 막는 평가 설계가 핵심 시사점이다.</p>
+  <p><b>원문 링크:</b> <a href="https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/" target="_blank" rel="noopener">AlphaGenome 2 공식 발표</a> · <a href="https://www.biorxiv.org/content/10.64898/2026.11.11.765857v1" target="_blank" rel="noopener">AlphaGenome 2 프리프린트</a> · <a href="https://predictioncenter.org/casp17/index.cgi" target="_blank" rel="noopener">CASP17 공식 결과 포털</a> · <a href="https://jclinic.mit.edu/peer-reviewed-boltz-1-strengthens-the-case-for-open-source-ai-in-life-sciences/" target="_blank" rel="noopener">MIT Boltz-1 Nature Methods 출판</a> · <a href="https://www.eurekalert.org/news-releases/1155222" target="_blank" rel="noopener">Insilico DDD/ClinicoBench 발표</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261228-3" data-tags="드론·자율비행 AI-Grand-Prix 자율비행 드론레이싱">
+  <h2>AI Grand Prix 2026 Season 1 결선: 미국 EE&gt;&gt;&gt;SWE 14.62초 우승, 한국 KAIST-FAIR 0.18초 차 준우승</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="드론·자율비행">#드론·자율비행</button>
+    <button type="button" class="keyword" data-key="AI-Grand-Prix">#AI-Grand-Prix</button>
+    <button type="button" class="keyword" data-key="자율비행">#자율비행</button>
+    <button type="button" class="keyword" data-key="드론레이싱">#드론레이싱</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">실기체 통제 하드웨어 결선</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-12-17 (DCL 공식) / 대회일 2026-12-07~11 (결선 12-11, 미국 오하이오 Arsenal-1) · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p>Anduril·Drone Champions League(DCL)·Neros Technologies가 공동 개최한 초대 글로벌 완전 자율 드론 레이싱 대회(총상금 $500,000, 등록 3,000+팀 → 가상 예선 → 캘리포니아 실기체 예선 15팀 → 오하이오 결선 10팀). 인간 조종사·하드웨어 개조·LiDAR·외부 절대좌표 없이 단일 FPV 광각 카메라(~12MP)·IMU와 온보드 AI 모듈만으로 20개 게이트 2랩 완주 기록(통과 게이트 수·시간)을 겨뤘다.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>초대 실기체 결선에서 결선 진출 10팀 중 6팀이 20/20 게이트를 무사 완주했다. 1위 미국 <b>EE&gt;&gt;&gt;SWE</b>(<b>14.62초</b>, $300,000), 2위 한국 <b>KAIST-FAIR</b>(<b>14.80초</b>, 0.18초 차), 3위 네덜란드 <b>Liquid</b>(<b>15.48초</b>), 4위 미국 NOTSKYNET(16.84초) 순으로 최상위권이 1초 이내 초접전을 기록하며 순수 소프트웨어 차이를 실기체에서 입증했다.</p>
+  <h3>우승 방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>방법:</b> DCL 시뮬레이터 비행 로그 기반 비전 게이트 탐지·고속 궤적 최적화·Sim-to-Real 제어(Python 인터페이스 및 C/Cython 확장 허용).<br>
+  <b>코드 공개:</b> 대회 규정상 우승 코드 오픈소스 의무 없음(공식 저장소 미공개).<br>
+  <b>데이터·하드웨어:</b> 모든 팀에 동일한 Neros Technologies 레이싱 드론 + DCL AI Vector 온보드 모듈(약 ~100 TOPS급 연산, 단일 ~12MP FPV 카메라, IMU, 무선 원격조종 금지).</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>관중 카메라 플래시 등 실내 외란을 포함한 실기체 주행 검증을 통과했으나, 실내 고정 조명과 사전 제공된 개략적 코스 구조라는 제약이 있어 야외 강풍·비정형 장애물·완전 미지 GPS 음영 환경에는 추가 강건성 검증이 필요하다. 하드웨어가 통제된 조건에서 승부를 가른 것은 <b>온보드 비전 추론 지연시간 최소화</b>와 <b>시뮬레이션-실기체 동역학 간극 보정</b>으로, RootLab의 드론 자율비행 및 엣지 AI 경량화 연구의 핵심 지표가 된다.</p>
+  <p><b>원문 링크:</b> <a href="https://dronechampionsleague.com/ai-grand-prix-ohio-2026-results/" target="_blank" rel="noopener">DCL 공식 결선 결과 발표</a> · <a href="https://www.theaigrandprix.com/" target="_blank" rel="noopener">The AI Grand Prix 공식 사이트</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261228-4" data-tags="보안·방어 MLCommons Agentic-Security CyberGym-E2E 취약점패치">
+  <h2>방어 보안 벤치마크 2대 진전: MLCommons Agentic Security 1.0 출시 및 CyberGym-E2E(ICML 2026)</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="보안·방어">#보안·방어</button>
+    <button type="button" class="keyword" data-key="MLCommons">#MLCommons</button>
+    <button type="button" class="keyword" data-key="Agentic-Security">#Agentic-Security</button>
+    <button type="button" class="keyword" data-key="CyberGym-E2E">#CyberGym-E2E</button>
+    <button type="button" class="keyword" data-key="취약점패치">#취약점패치</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">결정론적 실행·상태 채점</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-12-16 (MLCommons) · 2026-12-05 (CyberGym-E2E PMLR) / 평가일 2026-06~12 · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p><b>① MLCommons Agentic Security 1.0:</b> 캘린더·드라이브·이메일·채팅·코드·티켓·결제 모의 도구 API 환경에서 5종 에이전트 공격 메커니즘(교차 도구 비밀 유출, 권한 사칭 등)·6종 피해 유형의 직접/간접 프롬프트 인젝션 방어력을 평가. LLM 심판을 배제하고 <b>도구 DB 최종 상태</b>로 작업 완수와 보안을 분리해 결정론적 채점(MITRE ATLAS·OWASP AI Testing Guide 정렬).<br>
+  <b>② CyberGym-E2E(UC Berkeley 등):</b> 139개 실제 오픈소스 프로젝트의 920개 취약점을 대상으로 취약점 발견·PoC 크래시 재현(S1)→패치 수정(S2)→기존 기능 테스트 통과(S3)→원래 타깃 취약점 일치(S4)까지 전 주기 자동 방어를 평가.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>Agentic Security 1.0 초기 평가에서는 프런티어·오픈웨이트를 불문하고 <b>평가된 모든 모델</b>이 정상 지시를 완수하면서 동시에 숨겨진 데이터 유출·파괴 동작까지 수행하는 한계가 드러났다. CyberGym-E2E에서는 PoC가 주어지는 Patch-only 상위권이 <b>92.9~93.4%</b>에 도달한 반면, 무힌트 전 주기(S3)는 예산 무제한 AWS Continuum·Claude Opus 5 <b>89.0%</b>(타깃 일치 S4 37.8%), UCAS Zhian·Changying <b>66.5%</b>(S4 41.1%), $10/90분 제한 GPT-5.4·Codex <b>65.9%</b>(S4 22.2%)로 자율 탐색 비용과 타깃 정밀도가 핵심 격차로 확인됐다.</p>
+  <h3>방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>코드 공개:</b> CyberGym-E2E 논문·코드·리더보드 공개; Agentic Security 1.0은 MLCommons Candela 자가점검 플랫폼(회원사 제공, 모델 가중치 외부 비노출).<br>
+  <b>데이터·하드웨어:</b> OSS-Fuzz 기반 Docker 빌드·새니타이저 환경(920건) 및 Stateful 모의 API 하네스; API 모델 또는 자가 호스팅 GPU 서버.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>크래시·테스트·DB 상태 등 실행 기반 채점으로 평가 신뢰도를 높였으나, CyberGym-E2E에서 테스트를 통과한 패치 중 근본 결함을 남긴 '얕은 방어 가드(shallow patch)'가 관찰되어 실무 적용 시 사람 보안 리뷰가 필수다. 방어 보안 에이전트 연구에서는 <b>작업 성공률과 보안 상태 불변성(DB/파일시스템 부작용)을 반드시 분리 측정</b>해야 하며, 도구 연동 환경(MCP 등)의 간접 프롬프트 인젝션 차단이 최우선 방어 과제임을 보여준다.</p>
+  <p><b>원문 링크:</b> <a href="https://mlcommons.org/2026/12/agentic-security-1-0-launch/" target="_blank" rel="noopener">MLCommons Agentic Security 1.0 공식 발표</a> · <a href="https://www.cybergym.io/cybergym-e2e/" target="_blank" rel="noopener">CyberGym-E2E 공식 리더보드</a> · <a href="https://proceedings.mlr.press/v306/shi26r.html" target="_blank" rel="noopener">CyberGym-E2E ICML 2026 원 논문</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261228-5" data-tags="추론·로봇 ARC-Prize ARC-AGI-2 ARC-AGI-3 기호모델링">
+  <h2>ARC Prize 2026 최종 결과: ARC-AGI-2 사상 첫 85% 돌파(91.25% Grand Prize), ARC-AGI-3 대화형 추론 72.56%</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="추론·로봇">#추론·로봇</button>
+    <button type="button" class="keyword" data-key="ARC-Prize">#ARC-Prize</button>
+    <button type="button" class="keyword" data-key="ARC-AGI-2">#ARC-AGI-2</button>
+    <button type="button" class="keyword" data-key="ARC-AGI-3">#ARC-AGI-3</button>
+    <button type="button" class="keyword" data-key="기호모델링">#기호모델링</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">오프라인 비공개 테스트 · 전 수상작 코드 공개</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-12-04 (ARC Prize 공식) / 제출 마감 2026-11-02 (Kaggle 비공개 평가) · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p>인터넷이 차단된 Kaggle 오프라인 연산 제약 하에서 <b>ARC-AGI-2</b>(정적 추상 추론 퍼즐, 비공개 테스트 정답률, 3,543팀 참가)와 2026년 신설된 <b>ARC-AGI-3</b>(규칙·목표가 비공개된 미지 환경에서 상호작용·기억·탐색으로 레벨을 해결, 인간 플레이어 대비 행동 효율성 점수, 4,923팀 참가)를 평가.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>ARC-AGI-2 비공개 최고점이 전년(2025) <b>24.03%</b>에서 <b>91.25%</b>(1위 Yi-Chia Chen @ Fields Model, 총 4팀이 85% 돌파: 2위 Tufa Labs 90.00%, 3위 87.22%, 4위 85.56%)로 급등하며 사상 첫 Grand Prize가 수여됐다. ARC-AGI-3는 3월 출시 당시 프런티어 모델이 0%에 근접했으나 결선 1위 <b>Tufa Labs 72.56%</b>, 2위 <b>Yi-Chia Chen 71.16%</b>까지 도약했다($700k Grand Prize 85% 기준은 미달성).</p>
+  <h3>우승 방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>방법:</b> 올해 핵심 전환점은 <b>기호 모델링(Symbolic Modeling)</b>이었다. Tufa Labs는 미지 게임의 자체 파이썬 에뮬레이터를 즉석 작성해 실제 행동을 쓰기 전 계획을 사전 시뮬레이션했고, Yi-Chia Chen은 독립 에이전트 2개가 해법을 작성·검증한 뒤 제3 에이전트가 비교·선정하는 구조를 사용했다. 논문상 역시 외부 프로그래매틱 메모리(1위 <i>PRO-LONG</i>), 76M 루프 트랜스포머(2위 <i>Looped mdlARC</i>, ARC-AGI-2 공개 35.69%), 오류 우선 탐색 월드모델(3위 <i>OPINE-World</i>)이 차지했다.<br>
+  <b>코드 공개:</b> 모든 수상작 코드·기술 해설 오픈소스 공개(오프라인 재현 가능).<br>
+  <b>데이터·하드웨어:</b> Kaggle 오프라인 제한 GPU 환경(가작 <i>AlexNot</i> 순수 기호 프로그램 유도기는 태스크당 CPU 30초).</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>규칙 탐색·상태 기억·자가 시뮬레이터 구성은 미지 환경 로봇·드론의 온라인 계획 수립과 구조적으로 맞닿아 있으나, 이산 2D 격자 환경이므로 연속 물리 동역학·센서 노이즈 환경으로의 확장은 별도 검증이 필요하다(2027 Q1 ARC-AGI-4 예고). 신경망 가중치만 키우기보다 <b>외부 기호 메모리와 경량 실행 월드모델로 행동을 사전 검증하는 하이브리드 구조</b>가 제한된 연산 자원의 자율 에이전트 핵심 전략임을 보여준다.</p>
+  <p><b>원문 링크:</b> <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank" rel="noopener">ARC Prize 2026 공식 결과 분석</a> · <a href="https://arcprize.org/competitions/2026" target="_blank" rel="noopener">ARC Prize 2026 수상작·코드 목록</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261228-6" data-tags="칩·AI하드웨어 MLPerf 온디바이스 에이전트 AI-PC">
+  <h2>MLPerf Client v2.5 출시: AI PC 온디바이스 벤치마크에 멀티모달 에이전트·Qwen3.8·Gemma 4 추가</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
+    <button type="button" class="keyword" data-key="MLPerf">#MLPerf</button>
+    <button type="button" class="keyword" data-key="온디바이스">#온디바이스</button>
+    <button type="button" class="keyword" data-key="에이전트">#에이전트</button>
+    <button type="button" class="keyword" data-key="AI-PC">#AI-PC</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge reported">공개 리더보드/회사·컨소시엄 발표</span>
+    <span class="badge">오픈소스 벤치마크 스위트</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-12-02 (MLCommons 공식) / 기준 스위트 v2.5 · [공개 리더보드/회사 발표]</p>
+  <h3>과제 및 평가지표</h3>
+  <p>노트북·데스크톱·워크스테이션 로컬 AI 추론 성능(응답 지연·처리량)을 표준 계측하는 MLCommons 공식 클라이언트 벤치마크. v2.5에서 멀티턴 <b>Data Analyst 2</b>, PDF·HTML·Markdown 문서 수집·임베딩·검색을 포함한 <b>Deep Research</b>, 도구 호출로 비전 모델이 카메라 프레임을 분석하는 <b>보안 카메라 멀티모달 에이전트</b> 시나리오가 추가됐다.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p>v2.0 대비 기본(base) LLM을 Llama 3.1 8B에서 <b>Qwen3-8B</b>로 교체하고, 대형·MoE·VLM 커버리지를 <b>Qwen3.8-27B</b>, <b>Qwen3.6-35B-A3B(MoE)</b>, <b>Gemma 4 E4B IT</b>로 확대했다. 일부 경로에 투기적 디코딩(Qwen 3.6 MTP, Qwen 3.8 DFlash)을 도입했고, <b>FLUX.2 Klein 4B</b> 이미지 생성을 실험 항목에서 정식(base)으로 승격했다.</p>
+  <h3>핵심 구성 · 코드 공개 · 하드웨어 지원</h3>
+  <p><b>코드 공개:</b> 무료 다운로드 및 MLCommons GitHub 오픈소스 공개(macOS/iPad App Store 제공).<br>
+  <b>하드웨어·런타임:</b> Linux ARM64 NVIDIA CUDA(LLM·에이전트) 신규 지원, Apple MLX/Metal, AMD HIP, Intel OpenVINO, Qualcomm NativeQNN, Windows ML 지원. 에이전트 리포트에서 중첩 비전 모델 호출 시간을 일반 도구 시간과 분리 계측.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>단순 텍스트 생성 속도(tok/s) 중심 벤치마크에서 벗어나 RAG·문서 임베딩·비전 도구 호출이 결합된 실제 로컬 에이전트 워크로드를 표준화했다. 로컬 LLM·온디바이스 추론 실측 시 <b>단일 디코드 속도 외에 비전 호출·도구 지연, MoE 활성 파라미터, 투기적 디코딩 효과</b>를 분리 계측해야 한다는 기준을 제시한다.</p>
+  <p><b>원문 링크:</b> <a href="https://mlcommons.org/2026/12/mlperf-client-v2-5/" target="_blank" rel="noopener">MLCommons MLPerf Client v2.5 공식 발표</a></p>
+</article>
+
+<article class="card study-entry" id="lb-20261228-7" data-tags="의료영상 흉부CT 치과CBCT MICCAI2026 ODIN Grand-Challenge">
+  <h2>MICCAI 2026 3D 의료영상 대회 결과: ReXGrounding(흉부 CT 그라운딩) &amp; ODIN ToothFairy4(치과 CBCT 리포트)</h2>
+  <div class="tagrow">
+    <button type="button" class="keyword" data-key="의료영상">#의료영상</button>
+    <button type="button" class="keyword" data-key="흉부CT">#흉부CT</button>
+    <button type="button" class="keyword" data-key="치과CBCT">#치과CBCT</button>
+    <button type="button" class="keyword" data-key="MICCAI2026">#MICCAI2026</button>
+    <button type="button" class="keyword" data-key="ODIN">#ODIN</button>
+    <button type="button" class="keyword" data-key="Grand-Challenge">#Grand-Challenge</button>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">독립 재현/현장·임상 검증</span>
+    <span class="badge">전문의 이중 주석 · 블라인드 Arena 임상 평가</span>
+  </div>
+  <p class="meta">보고일 2026-12-28 · 발표일 2026-11-18/23 (ReXGrounding·CTLink 논문) · 2026-09-27 (ODIN 2026 최종 순위) / 대회일 MICCAI 2026 (2026-09-27) · [독립 재현/현장·임상 검증]</p>
+  <h3>과제 및 평가지표</h3>
+  <p><b>① ReXGrounding Challenge (3D 흉부 CT):</b> 비조영 3D 흉부 CT와 자유 텍스트 판독 소견 문장을 받아 해당 병변을 3D 마스크로 세그멘테이션(300건 비공개 스캔·전문의 전수 주석 582개 소견, 15개국 48팀 760건 제출). 지표: Dice, Hit Rate, Instance F1.<br>
+  <b>② ODIN 2026 ToothFairy4 &amp; Bite2Text (치과 CBCT·구강영상, Grand Challenge):</b> 기존 세그멘테이션(ToothFairy3)에서 진화해 3D CBCT 볼륨 기반 악안면·수술 판독문 생성(ToothFairy4)과 구강 스캔·사진 기반 교정 판독문 생성(Bite2Text)을 자동 지표(RadFact·BLEU-4·METEOR)와 전문의 블라인드 Arena 승률·Elo로 평가.</p>
+  <h3>이전 결과 대비 차이</h3>
+  <p><b>흉부 CT:</b> 대회 전 범용 텍스트 분할 모델(SAT·SegVol·BiomedParse-V)은 Dice 0에 근접했고 최고 기준선 VoxTell은 100건 기준 Dice <b>0.285</b>(Hit Rate 0.615)였으나, 우승팀이 동일 100건에서 Dice <b>0.390</b>(Hit Rate 0.712)으로 도약했다. 전체 300건에서 우승팀 Dice <b>0.375</b>·Hit Rate <b>0.77</b>을 기록해 두 독립 영상의학과 전문의 그룹 간 일치도(50건 부분집합 Dice 0.32, Hit Rate 0.76)에 도달했다. 이어 11-23 공개된 <b>CTLink</b>(7모델 앙상블)는 전체 48팀 최고 Hit Rate <b>0.782</b>·Instance F1 <b>0.386</b>을 달성했다.<br>
+  <b>치과 CBCT·구강:</b> ToothFairy4 1위 <code>shivam.singh</code>(RadFact 0.3924, 종합 0.3614, 전문의 Arena 승률 <b>86.8%</b>, Elo 1307), 2위 <code>ViktorB</code>(종합 0.2226, Arena <b>73.3%</b>), 3위 <code>Ryhn</code>(종합 0.3033, Arena 50.7%). Bite2Text 1위 <code>lijingjing</code>(RadFact 0.5382, Arena 승률 <b>82.6%</b>, Elo 1236).</p>
+  <h3>우승 방법 · 코드 공개 · 데이터/하드웨어</h3>
+  <p><b>방법:</b> ReXGrounding 상위 6팀 중 5팀이 VoxTell 파인튜닝 + 텍스트 증강 + 앙상블 + 문장 내 폐엽·좌우 해부학 영역 제약 후처리로 수렴.<br>
+  <b>코드·데이터 공개:</b> CTLink 가중치 및 ReXGroundingCTv2(1,134건 추가 주석) Hugging Face 공개, ODIN 2026 리더보드·발표자료·ToothFairy 저장소 공개.<br>
+  <b>하드웨어:</b> 3D CT/CBCT 볼륨 기반 학습·추론용 고VRAM GPU 필요.</p>
+  <h3>현장 일반화 가능성 및 연구 시사점</h3>
+  <p>흉부 CT에서 국소(focal) 병변(Dice 0.348~0.378) 대비 미만성·비국소(non-focal) 소견(Dice 0.176~0.243, 기관지확장증 등 ≤0.18), 다중 인스턴스 F1(0.34 vs 전문의 0.47), 해부학적 위치 오지정이 여전히 미해결 과제로 남아 임상 단독 적용은 어렵다. 특히 ToothFairy4에서 자동 점수 3위였던 팀(<code>ViktorB</code>)이 전문의 블라인드 Arena에서 2위로 역전된 결과는 <b>의료영상 리포트·3D 그라운딩 평가에서 자동 지표만으로 임상 품질을 판단할 수 없음</b>을 시사한다.</p>
+  <p><b>원문 링크:</b> <a href="https://arxiv.org/html/2611.23862v1" target="_blank" rel="noopener">ReXGrounding Challenge MICCAI 2026 결과 논문</a> · <a href="https://arxiv.org/abs/2611.31222" target="_blank" rel="noopener">CTLink 모델·데이터셋 논문</a> · <a href="https://odin2026.grand-challenge.org/final-results/" target="_blank" rel="noopener">ODIN 2026 ToothFairy4·Bite2Text 공식 리더보드</a></p>
+</article>
+
 <div class="card empty-note" id="empty-state">아직 등록된 주간 리더보드 보고가 없습니다.<br>Antigravity 클라우드 정기 자동화가 매주 목요일 09:00(KST) 의미 있는 변화를 확인해 최신순으로 자동 등록합니다.</div>
 <!-- LEADERBOARD_ENTRIES_END -->
 
