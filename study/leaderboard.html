@@ -1,0 +1,136 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI·공학 대회·리더보드 · RootLab</title><style>
+:root {
+  --bg: #eef1f6; --card: #fff; --text: #1c2431; --muted: #6b7280;
+  --border: #e2e6ee; --accent: #c0392b; --accent2: #e74c3c;
+  --accent-soft: #fdecea; --ok: #16a34a; --warn: #d97706; --blue: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.header-title h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.header-title .sub { font-size: 12px; opacity: .9; }
+nav.tabs {
+  display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto;
+  background: var(--bg); position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 14px; border-radius: 10px 10px 0 0; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 13px;
+  font-weight: 500; border: none; transition: all .15s; text-decoration: none; display: inline-block;
+}
+.tab:hover { color: var(--text); background: rgba(255,255,255,.5); text-decoration: none; }
+.tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 -1px 3px rgba(0,0,0,.04); }
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { font-size: 19px; color: var(--accent); margin: 0 0 10px; }
+.card h3 { margin: 16px 0 6px; font-size: 15px; font-weight: 700; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text] {
+  width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 14px; background: #fafbfd; color: var(--text);
+}
+input:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+.keyword {
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; padding: 4px 9px;
+  border-radius: 14px; border: none; cursor: pointer; font-family: inherit;
+}
+.keyword:hover, .keyword.selected { background: var(--accent); color: #fff; }
+.study-entry[hidden] { display: none; }
+.study-entry { scroll-margin-top: 60px; }
+.meta { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #f1f5f9; color: #334155; font-weight: 600; }
+.badge.verified { background: #dcfce7; color: #15803d; }
+.badge.reported { background: #fef3c7; color: #b45309; }
+summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14px; }
+.scope-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.scope-list li { margin-bottom: 4px; }
+.empty-note { color: var(--muted); font-size: 14px; text-align: center; padding: 24px 12px; }
+.copy-study-row { display: flex; justify-content: flex-end; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.copy-study-btn {
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+  font-weight: 600; min-height: 40px; padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px;
+}
+.copy-study-btn:hover { background: var(--accent); color: #fff; }
+</style></head><body>
+<header><div class="header-title"><h1>🏆 AI·공학 대회·리더보드</h1><div class="sub">RootLab 주간 정기 추적 · 공식 발표·원 논문·독립 검증 구분</div></div></header>
+<nav class="tabs"><a class="tab" href="../index.html">🛠 진행 중인 실습</a><a class="tab" href="index.html">📚 배운 것</a><a class="tab active" href="leaderboard.html">🏆 리더보드</a></nav>
+<main>
+<p><a href="index.html">← 배운 것 목차</a></p>
+<div class="card">
+  <h2>🏆 AI·공학 주요 대회·리더보드 추적</h2>
+  <p>공식 주최 측 자료와 원 논문·프로젝트 발표를 우선 확인해, 지난 보고 이후 의미 있는 변화만 주간 단위로 기록합니다. 단순 순위 변동·홍보성 발표는 제외하며, <b>공개 리더보드/회사 발표</b>와 <b>독립 재현·현장/임상 검증</b>을 구분해 적습니다.</p>
+  <details style="margin:10px 0 14px">
+    <summary>추적 중점 분야 6종 보기</summary>
+    <ul class="scope-list">
+      <li><b>드론·자율비행:</b> 자율비행·드론 레이싱·군집·GPS 없는 환경 탐사 (AI Grand Prix, A2RL Drone Championship, ISRO Robotics Challenge, IROS/RoboCup)</li>
+      <li><b>생명과학 AI:</b> 유전체 변이·조절 기능(AlphaGenome, Borzoi, Enformer, Evo 등) → 단백질·복합체·RNA 구조·결합(AlphaFold, Boltz, Chai, CASP) → 약물·항체 생성·후보 검증(Isomorphic Labs, Insilico Medicine, Recursion, Xaira, Chai Discovery, TDC). 습식 실험·전임상·임상 구분</li>
+      <li><b>의료영상:</b> 치과 CBCT·구강영상, 흉부영상 (Grand Challenge, ODIN 등)</li>
+      <li><b>추론·로봇:</b> 범용 추론·로봇·자율주행·AI 컴퓨팅 (ARC Prize, embodied AI 대회, MLPerf)</li>
+      <li><b>보안·방어:</b> 방어 보안·자동 취약점 탐지/패치·RF/카운터드론 탐지 (DARPA AIxCC, CyberSecEval, Cybench, SWE-Sec, 무선/RF 신호 분류 벤치마크)</li>
+      <li><b>칩·AI 하드웨어:</b> FPGA·ASIC·엣지 NPU·저비트 양자화(W1/W2/FP4)·온디바이스 추론 (MLPerf Tiny/Edge/Inference, ISFPGA/FCCM/DAC 경연, OpenLane/Tiny Tapeout/RISC-V NPU, 로컬 LLM 추론 실측)</li>
+    </ul>
+  </details>
+  <label>키워드 검색<input id="search" type="text" placeholder="예: A2RL, AlphaFold, CBCT, AIxCC, MLPerf, FPGA"></label>
+  <div class="tagrow">
+    <button class="keyword selected" data-key="">전체</button>
+    <button class="keyword" data-key="드론·자율비행">#드론·자율비행</button>
+    <button class="keyword" data-key="생명과학AI">#생명과학AI</button>
+    <button class="keyword" data-key="의료영상">#의료영상</button>
+    <button class="keyword" data-key="추론·로봇">#추론·로봇</button>
+    <button class="keyword" data-key="보안·방어">#보안·방어</button>
+    <button class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
+  </div>
+  <p id="count" aria-live="polite">0건 보고</p>
+</div>
+
+<!-- LEADERBOARD_ENTRIES_START -->
+<div class="card empty-note" id="empty-state">아직 등록된 주간 리더보드 보고가 없습니다.<br>Antigravity 클라우드 정기 자동화가 매주 목요일 09:00(KST) 의미 있는 변화를 확인해 최신순으로 자동 등록합니다.</div>
+<!-- LEADERBOARD_ENTRIES_END -->
+
+</main>
+<script>
+const entries=[...document.querySelectorAll('article.study-entry')],search=document.getElementById('search'),emptyEl=document.getElementById('empty-state');
+if(emptyEl && entries.length>0) emptyEl.hidden=true;
+let tag='';
+function filter(){
+  const q=search.value.trim().toLowerCase();
+  let n=0;
+  entries.forEach(e=>{
+    const tags=(e.dataset.tags||'').split(' ');
+    const ok=(!tag||tags.includes(tag)||[...e.querySelectorAll('[data-key]')].some(b=>b.dataset.key===tag))&&(!q||e.textContent.toLowerCase().includes(q));
+    e.hidden=!ok;
+    if(ok) n++;
+  });
+  document.getElementById('count').textContent=n+'건 보고';
+  document.querySelectorAll('.keyword').forEach(b=>b.classList.toggle('selected',b.dataset.key===tag));
+}
+document.querySelectorAll('.keyword').forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.key?'':b.dataset.key;filter();window.scrollTo({top:0,behavior:'smooth'})}));
+search.addEventListener('input',filter);
+filter();
+document.querySelectorAll('article.study-entry').forEach(article=>{
+  const row=document.createElement('div');row.className='copy-study-row';
+  const btn=document.createElement('button');btn.type='button';btn.className='copy-study-btn';btn.textContent='📋 이 보고 복사';
+  row.append(btn);article.append(row);
+  btn.addEventListener('click',async()=>{
+    const clone=article.cloneNode(true);clone.querySelectorAll('button,.copy-study-row,script,style').forEach(e=>e.remove());
+    const content=clone.textContent.trim();
+    try{await navigator.clipboard.writeText(content);btn.textContent='✓ 복사 완료'}catch(e){btn.textContent='복사 실패'}
+    setTimeout(()=>{btn.textContent='📋 이 보고 복사'},2000);
+  });
+});
+</script>
+</body></html>
