@@ -74,7 +74,7 @@ summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14
   <h2>🏆 AI·공학 주요 대회·리더보드 추적</h2>
   <p>공식 주최 측 자료와 원 논문·프로젝트 발표를 우선 확인해, 지난 보고 이후 의미 있는 변화만 주간 단위로 기록합니다. 단순 순위 변동·홍보성 발표는 제외하며, <b>공개 리더보드/회사 발표</b>와 <b>독립 재현·현장/임상 검증</b>을 구분해 적습니다.</p>
   <details style="margin:10px 0 14px">
-    <summary>추적 중점 분야 6종 보기</summary>
+    <summary>추적 중점 분야 7종 보기</summary>
     <ul class="scope-list">
       <li><b>드론·자율비행:</b> 자율비행·드론 레이싱·군집·GPS 없는 환경 탐사 (AI Grand Prix, A2RL Drone Championship, ISRO Robotics Challenge, IROS/RoboCup)</li>
       <li><b>생명과학 AI:</b> 유전체 변이·조절 기능(AlphaGenome, Borzoi, Enformer, Evo 등) → 단백질·복합체·RNA 구조·결합(AlphaFold, Boltz, Chai, CASP) → 약물·항체 생성·후보 검증(Isomorphic Labs, Insilico Medicine, Recursion, Xaira, Chai Discovery, TDC). 습식 실험·전임상·임상 구분</li>
@@ -82,9 +82,10 @@ summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14
       <li><b>추론·로봇:</b> 범용 추론·로봇·자율주행·AI 컴퓨팅 (ARC Prize, embodied AI 대회, MLPerf)</li>
       <li><b>보안·방어:</b> 방어 보안·자동 취약점 탐지/패치·RF/카운터드론 탐지 (DARPA AIxCC, CyberSecEval, Cybench, SWE-Sec, 무선/RF 신호 분류 벤치마크)</li>
       <li><b>칩·AI 하드웨어:</b> FPGA·ASIC·엣지 NPU·저비트 양자화(W1/W2/FP4)·온디바이스 추론 (MLPerf Tiny/Edge/Inference, ISFPGA/FCCM/DAC 경연, OpenLane/Tiny Tapeout/RISC-V NPU, 로컬 LLM 추론 실측)</li>
+      <li><b>허깅페이스:</b> Hugging Face 모델(Models)·데이터셋(Datasets)·앱(Spaces) 주간 상위·화제작 및 RootLab 맞춤 추천(로컬 LLM·양자화·엣지·로봇/드론·바이오/의료·보안/RF·게임·오디오)</li>
     </ul>
   </details>
-  <label>키워드 검색<input id="search" type="text" placeholder="예: A2RL, AlphaFold, CBCT, AIxCC, MLPerf, FPGA"></label>
+  <label>키워드 검색<input id="search" type="text" placeholder="예: A2RL, AlphaFold, CBCT, AIxCC, MLPerf, FPGA, HuggingFace"></label>
   <div class="tagrow">
     <button class="keyword selected" data-key="">전체</button>
     <button class="keyword" data-key="드론·자율비행">#드론·자율비행</button>
@@ -93,6 +94,7 @@ summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 14
     <button class="keyword" data-key="추론·로봇">#추론·로봇</button>
     <button class="keyword" data-key="보안·방어">#보안·방어</button>
     <button class="keyword" data-key="칩·AI하드웨어">#칩·AI하드웨어</button>
+    <button class="keyword" data-key="허깅페이스">#허깅페이스</button>
   </div>
   <p id="count" aria-live="polite">12건 보고</p>
 </div>
