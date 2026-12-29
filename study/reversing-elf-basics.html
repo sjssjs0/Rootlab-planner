@@ -1,0 +1,514 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리눅스 바이너리 분석·리버싱 기초 · 학습 기록 · RootLab</title><style>
+:root {
+  --bg: #eef1f6; --card: #fff; --text: #1c2431; --muted: #6b7280;
+  --border: #e2e6ee; --accent: #c0392b; --accent2: #e74c3c;
+  --accent-soft: #fdecea; --ok: #16a34a; --warn: #d97706; --blue: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.header-title h1 { margin: 0; font-size: 20px; font-weight: 700; }
+.header-title .sub { font-size: 12px; opacity: .9; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: none;
+  cursor: pointer; transition: all .15s; background: rgba(255,255,255,.18); color: #fff;
+}
+button:hover { background: rgba(255,255,255,.3); }
+button.primary { background: #fff; color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.4); }
+
+.dashboard { background: rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.progress-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #fff; width: 0%; transition: width .3s; border-radius: 4px; }
+
+nav.tabs {
+  display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto;
+  background: var(--bg); position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 14px; border-radius: 10px 10px 0 0; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-size: 13px;
+  font-weight: 500; border: none; transition: all .15s;
+}
+.tab:hover { color: var(--text); background: rgba(255,255,255,.5); }
+.tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 -1px 3px rgba(0,0,0,.04); }
+.tab.add-btn { color: var(--blue); font-weight: bold; }
+
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+.card { background: var(--card); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3 .num { background: var(--accent-soft); color: var(--accent); width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date], input[type=url], input[type=password], textarea, select {
+  width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; font-size: 14px; background: #fafbfd; transition: all .15s; color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+textarea { resize: vertical; min-height: 60px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
+.checklist label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; color: var(--text); font-weight: 400; font-size: 14px; padding: 8px; border-radius: 8px; }
+.checklist label:hover { background: #f5f7fb; }
+.checklist input[type=checkbox] { margin: 4px 0 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+.lab-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+.lab-title { flex: 1; font-size: 18px; font-weight: 800; padding: 8px; border: none; border-bottom: 2px solid var(--border); background: transparent; border-radius: 0; min-width: 200px; }
+.lab-title:focus { border-bottom-color: var(--accent); box-shadow: none; }
+.status-select { width: auto; font-weight: bold; padding: 6px 10px; border-radius: 20px; }
+.status-준비중 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.status-컴파일완료 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.status-실행중 { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+.status-검증완료 { background: #dcfce7; color: #15803d; border-color: #86efac; }
+
+.warn-box { background: #fff7ed; border-left: 4px solid var(--warn); padding: 12px; border-radius: 8px; font-size: 13px; color: #9a3412; margin-bottom: 16px; }
+.info-box { background: #eff6ff; border-left: 4px solid var(--blue); padding: 12px; border-radius: 8px; font-size: 13px; color: #1e40af; margin-bottom: 16px; }
+
+.saved-badge { position: fixed; bottom: 16px; right: 16px; background: var(--ok); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none; z-index: 100; }
+.saved-badge.show { opacity: 1; transform: translateY(0); }
+
+.annot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin:12px 0}.annot>div{padding:12px;border-bottom:1px solid #dbe3ec;min-width:0}.annot .src{background:#14243a;color:#eaf2ff;font:13px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.annot .explain{background:#f1f6fb;color:#182b40;font-size:14px;line-height:1.75}.annot b{color:#17628b}.annot .src b{color:#8ed8ff}@media(max-width:680px){.annot{grid-template-columns:1fr}.annot .src{border-bottom:0}.annot .explain{margin-bottom:5px}}
+.card h2{font-size:19px;color:var(--accent)} .card h3{margin-top:20px} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline} pre{white-space:pre-wrap;overflow-wrap:anywhere} .entry{display:block;padding:12px 0;border-bottom:1px solid var(--border)} .entry:last-child{border:0} .entry small{display:block;color:var(--muted)} .annot .src{background:#26313f} .annot .explain{background:#f5f7fb} .annot b{color:var(--accent)} .annot .src b{color:#ffb7ad}.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.keyword{background:var(--accent-soft);color:var(--accent);font-size:12px;padding:4px 9px;border-radius:14px}.keyword:hover,.keyword.selected{background:var(--accent);color:white}.study-entry[hidden]{display:none}.study-entry{scroll-margin-top:60px}</style><style>.copy-study-row{display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}.copy-study-btn{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-weight:600;min-height:44px}.copy-study-btn:hover{background:var(--accent);color:white}</style><style>.tw{overflow-x:auto;margin:10px 0}.tw table{border-collapse:collapse;width:100%;font-size:14px}.tw th,.tw td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:break-word;min-width:64px}.tw td code,.tw th code{overflow-wrap:break-word}.tw th{background:#f5f7fb}code{font:.92em monospace;background:#f1f3f8;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}.tw td code,.tw th code{overflow-wrap:break-word}.annot .explain code{background:#e6ebf3}
+.term{background:#26313f;color:#eaf2ff;font:12.5px/1.6 monospace;padding:12px;border-radius:8px;margin:6px 0 12px;white-space:pre;overflow-x:auto;overflow-wrap:normal}.ev{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;vertical-align:1px}.ev-real{background:#dcfce7;color:#15803d}.ev-theory{background:#dbeafe;color:#1d4ed8}.ev-ex{background:#f1f5f9;color:#475569}.ev-guess{background:#fef3c7;color:#b45309}
+.fig{margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fafbfd}.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.node{background:#fff;border:1.5px solid var(--accent);border-radius:8px;padding:7px 10px;font-size:13px}.arr{color:var(--muted);font-weight:700}.layers{display:flex;flex-direction:column;gap:3px}.ly{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 10px;border-radius:6px;background:#f1f3f8;font-size:13px}.ly .ad{font-family:monospace;font-weight:700}.ly.a{background:#fdecea}.ly.b{background:#dbeafe}.ly.c{background:#dcfce7}
+.qa{border-bottom:1px solid var(--border);padding:10px 0}.qa summary{cursor:pointer;font-weight:600;color:var(--text);padding:6px 0}.qa[open] summary{color:var(--accent)}li{margin:4px 0}.toc a{display:block;padding:6px 0}@media(max-width:680px){.flow{flex-direction:column;align-items:stretch}.arr{transform:rotate(90deg);align-self:center;line-height:1}.ly{grid-template-columns:96px 1fr}}</style></head><body><header><div class="header-title"><h1>📚 배운 것</h1><div class="sub">RootLab 학습 기록</div></div></header><nav class="tabs"><a class="tab" href="../index.html">🛠 진행 중인 실습</a><a class="tab active" href="index.html">📚 배운 것</a><a class="tab" href="leaderboard.html">🏆 리더보드</a></nav><main><section class="card" id="daily-summary"><h2>🎧 학습 요약 <small style="font-size:12px;color:var(--muted)">2026.12.29 저녁 ~ 12.30 새벽</small></h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button type="button" id="summary-play">▶ 듣기</button><button type="button" id="summary-stop">■ 정지</button><label style="display:inline-flex;align-items:center;gap:5px">속도 <select id="summary-rate"><option value="0.85">0.85배</option><option value="1" selected>1배</option><option value="1.2">1.2배</option></select></label></div><p id="summary-text">어젯밤에는 리눅스 실행 파일을 실행하지 않고 읽는 법부터 조건문이 회로에서 어떻게 결정되는지까지 공부했습니다. 엘프 파일은 칠에프, 이, 엘, 에프로 시작하고, 프로그램 헤더는 실행용 지도, 섹션 헤더는 분석용 목차입니다. 해시는 파일의 지문이지만 같다고 안전하다는 뜻은 아니며, 플레임은 정상 파일의 해시를 맞춘 것이 아니라 두 인증서를 처음부터 함께 설계한 충돌 공격이었습니다. 프로그램은 파일이나 화면을 쓸 때 시스템 콜로 커널에 부탁하고, 에스트레이스는 그 부탁을 보여 줍니다. 엠맵은 주소만 예약하고 실제 메모리는 처음 만질 때 붙습니다. 해피크래킹 문자열은 여덟 바이트 숫자 두 개로 쪼개져 두 글자가 겹쳐 저장되었습니다. 마지막으로 이프문은 빼 보고, 영인지 적어 두고, 다음 주소를 고르는 세 동작입니다. 결국 비교기와 플립플롭과 멀티플렉서입니다.</p><p id="summary-status" aria-live="polite" style="font-size:12px;color:var(--muted)">기기의 한국어 음성으로 읽어 줍니다.</p></section>
+<div class="card"><h2>리눅스 바이너리 분석과 리버스 엔지니어링 기초</h2><p>2026.12.29 저녁 ~ 12.30 새벽 학습 · 보안 · 10개 단원 + Q&amp;A + 복습 문제 · 한 페이지 연속 열람 · 작성 Claude</p>
+<p>소장님이 ChatGPT와 공부한 범위를 혼자 다시 읽어도 이해되도록 풀어 쓴 복습 교재다. 앞 단원의 결과(파일 크기, 주소, 바이트)를 뒤 단원에서 다시 쓰므로 처음에는 순서대로 읽는 것이 좋다.</p>
+<h3>이 교재의 근거 표시</h3>
+<ul><li><span class="ev ev-real">실측</span> 이 교재를 쓰면서 Claude가 클라우드 Ubuntu 24.04(x86-64, gcc 13.3, glibc 2.39)에서 직접 실행한 결과. <b>소장님이나 강의의 실습 결과가 아니다.</b> 검은 상자의 출력은 읽기 쉽게 일부 줄과 칸을 줄였다.</li>
+<li><span class="ev ev-theory">이론</span> 공개 문서와 논문에 근거한 설명. 표시가 없는 본문 설명도 여기에 해당한다.</li>
+<li><b>강의 내용</b>: 학습 지시서에 적힌 주제와 질문 목록까지만 확인했다. 강의 화면은 확보하지 못해 싣지 않았고, 비슷하게 만들어 원본처럼 보이게 하지도 않았다.</li>
+<li><b>설명용 예제</b>: <code>hello.s</code>와 <code>crackme.c</code>는 이 교재용으로 새로 만들었다. 강의의 HappyCracking 바이너리와는 주소와 명령어가 다를 수 있다.</li></ul>
+<details class="toc"><summary>목차</summary><a href="#re-1">R1 | ELF 파일을 실행하지 않고 읽기: 매직 넘버와 헤더</a><a href="#re-2">R2 | 오프셋 계산, 숨은 ELF 찾기, dd로 꺼내기</a><a href="#re-3">R3 | 출력 가능한 문자, 리틀 엔디언, strings</a><a href="#re-4">R4 | 해시: 파일의 지문과 그 한계</a><a href="#re-5">R5 | 어셈블리로 실행 파일 만들기: hello.s → hello.o → hello</a><a href="#re-6">R6 | 시스템 콜과 strace: 프로그램이 커널에 부탁하는 순간</a><a href="#re-7">R7 | 동적 링커, 가상 메모리, 메모리 보호</a><a href="#re-8">R8 | 역어셈블과 GDB: main 함수 한 줄씩 읽기</a><a href="#re-9">R9 | if문의 정체: CMP, TEST, 플래그, 조건 점프</a><a href="#re-10">R10 | 악성코드 기초: 언어가 아니라 목적의 문제</a><a href="#re-qa">Q&amp;A | 소장님이 물어본 10가지</a><a href="#re-quiz">복습 문제 12개와 해설</a></details>
+<label style="margin-top:14px">키워드 검색<input id="search" type="text" placeholder="예: strace, ZF, RELRO, mmap"></label><div class="tagrow"><button class="keyword selected" data-key="">전체</button><button class="keyword" data-key="ELF">#ELF</button><button class="keyword" data-key="정적분석">#정적분석</button><button class="keyword" data-key="hexdump">#hexdump</button><button class="keyword" data-key="readelf">#readelf</button><button class="keyword" data-key="dd">#dd</button><button class="keyword" data-key="grep">#grep</button><button class="keyword" data-key="카빙">#카빙</button><button class="keyword" data-key="ASCII">#ASCII</button><button class="keyword" data-key="strings">#strings</button><button class="keyword" data-key="엔디언">#엔디언</button><button class="keyword" data-key="해시">#해시</button><button class="keyword" data-key="SHA256">#SHA256</button><button class="keyword" data-key="MD5">#MD5</button><button class="keyword" data-key="CRC32">#CRC32</button><button class="keyword" data-key="무결성">#무결성</button><button class="keyword" data-key="어셈블리">#어셈블리</button><button class="keyword" data-key="링커">#링커</button><button class="keyword" data-key="시스템콜">#시스템콜</button><button class="keyword" data-key="컴파일">#컴파일</button><button class="keyword" data-key="strace">#strace</button><button class="keyword" data-key="동적분석">#동적분석</button><button class="keyword" data-key="커널">#커널</button><button class="keyword" data-key="동적링커">#동적링커</button><button class="keyword" data-key="mmap">#mmap</button><button class="keyword" data-key="가상메모리">#가상메모리</button><button class="keyword" data-key="RELRO">#RELRO</button><button class="keyword" data-key="objdump">#objdump</button><button class="keyword" data-key="GDB">#GDB</button><button class="keyword" data-key="스택">#스택</button><button class="keyword" data-key="PLT">#PLT</button><button class="keyword" data-key="조건분기">#조건분기</button><button class="keyword" data-key="플래그">#플래그</button><button class="keyword" data-key="ALU">#ALU</button><button class="keyword" data-key="FPGA">#FPGA</button><button class="keyword" data-key="악성코드">#악성코드</button><button class="keyword" data-key="역컴파일">#역컴파일</button><button class="keyword" data-key="방어">#방어</button><button class="keyword" data-key="질문">#질문</button><button class="keyword" data-key="개념이해">#개념이해</button><button class="keyword" data-key="복습">#복습</button><button class="keyword" data-key="문제">#문제</button></div><p id="count" aria-live="polite">12개 단원</p></div>
+
+<article class="card study-entry" id="re-1" data-tags="ELF 정적분석 hexdump readelf"><h2>R1 | ELF 파일을 실행하지 않고 읽기: 매직 넘버와 헤더</h2><div class="tagrow"><button type="button" class="keyword" data-key="ELF">#ELF</button><button type="button" class="keyword" data-key="정적분석">#정적분석</button><button type="button" class="keyword" data-key="hexdump">#hexdump</button><button type="button" class="keyword" data-key="readelf">#readelf</button></div>
+<h3>학습 목적</h3>
+<p>파일을 한 번도 실행하지 않고 "이것이 무엇이고, 어디서 시작하며, 메모리에 어떻게 올라가는지"를 바이트만으로 읽어 낸다. 이후 모든 분석의 출발점이다.</p>
+<h3>핵심 원리</h3>
+<p>파일은 종류와 상관없이 바이트가 줄지어 있는 것뿐이다. "실행 파일"이란 운영체제가 그 바이트를 정해진 규칙대로 해석해 주는 파일이다. 리눅스의 그 규칙이 <b>ELF</b>(Executable and Linkable Format, 실행·연결 가능 형식)다. 규칙을 우리가 알면, 실행하지 않고도 운영체제와 똑같이 읽을 수 있다.</p>
+<p>ELF 파일의 첫 4바이트는 항상 <code>7F 45 4C 46</code>이다. <code>45 4C 46</code>은 ASCII로 E, L, F이고, 앞의 <code>7F</code>는 화면에 찍히지 않는 제어 문자(DEL)라서 일반 텍스트 파일과 우연히 겹칠 일을 줄인다. 이런 첫머리 고정값을 <b>매직 넘버</b>라고 한다.</p>
+<h3>명령어 해설</h3>
+<div class="annot"><div class="src"><b>[1] </b>file hello</div><div class="explain"><b>[1] </b>확장자를 보지 않고 <b>내용</b>(매직 넘버와 헤더)을 읽어 종류를 알려 준다. 이름이 <code>photo.jpg</code>여도 앞이 <code>7F 45 4C 46</code>이면 ELF라고 답한다.</div>
+<div class="src"><b>[2] </b>xxd -l 64 hello</div><div class="explain"><b>[2] </b><code>xxd</code>는 바이트를 16진수로 보여 준다. <code>-l 64</code>(length)는 앞에서 64바이트만. 64비트 ELF 헤더 크기가 정확히 64바이트라서 헤더만 보게 된다. 시작 위치를 옮기려면 <code>-s 오프셋</code>(seek)을 쓴다.</div>
+<div class="src"><b>[3] </b>hexdump -C -n 64 hello</div><div class="explain"><b>[3] </b><code>-C</code>(canonical)는 1바이트씩 순서대로 표시하고 오른쪽에 문자를 함께 보여 준다. <code>-n 64</code>는 읽을 바이트 수다. <b><code>-C</code>를 빼면</b> 2바이트씩 묶어 리틀 엔디언 숫자로 보여 주므로 순서가 뒤집혀 보인다.</div>
+<div class="src"><b>[4] </b>readelf -h hello</div><div class="explain"><b>[4] </b><code>-h</code>(header)는 같은 64바이트를 사람이 읽는 이름표로 풀어 준다. xxd가 원본이고 readelf는 해설이라고 생각하면 된다.</div>
+</div>
+<h3>바이트와 의미를 직접 대조</h3>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">$ xxd -l 64 hello
+00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............
+00000010: 0200 3e00 0100 0000 0010 4000 0000 0000  ..&gt;.......@.....
+00000020: 4000 0000 0000 0000 2021 0000 0000 0000  @....... !......
+00000030: 0000 0000 4000 3800 0300 4000 0600 0500  ....@.8...@.....</pre></div>
+<div class="tw"><table><thead><tr><th>오프셋</th><th>바이트</th><th>해석</th><th>readelf 표시</th></tr></thead><tbody><tr><td><code>0x00</code></td><td><code>7f 45 4c 46</code></td><td>매직 넘버</td><td>Magic</td></tr><tr><td><code>0x04</code></td><td><code>02</code></td><td>2 = 64비트</td><td>ELF64</td></tr><tr><td><code>0x05</code></td><td><code>01</code></td><td>1 = 리틀 엔디언</td><td>little endian</td></tr><tr><td><code>0x10</code></td><td><code>02 00</code></td><td>0x0002 = 고정 주소 실행 파일</td><td>EXEC</td></tr><tr><td><code>0x12</code></td><td><code>3e 00</code></td><td>0x003E = 62 = x86-64</td><td>X86-64</td></tr><tr><td><code>0x18</code></td><td><code>00 10 40 00 00 00 00 00</code></td><td>0x401000 = 첫 명령어 주소</td><td>Entry point</td></tr><tr><td><code>0x20</code></td><td><code>40 00 …</code></td><td>0x40 = 64, Program Header 위치</td><td>Start of program headers</td></tr><tr><td><code>0x28</code></td><td><code>20 21 …</code></td><td>0x2120 = 8480, Section Header 위치</td><td>Start of section headers</td></tr><tr><td><code>0x38</code></td><td><code>03 00</code></td><td>Program Header 3개</td><td>Number of program headers</td></tr><tr><td><code>0x3c</code></td><td><code>06 00</code></td><td>Section Header 6개</td><td>Number of section headers</td></tr></tbody></table></div>
+<h3>세 가지 헤더의 역할</h3>
+<figure class="fig"><div class="layers"><div class="ly a"><span class="ad">0x0000</span><span><b>ELF Header</b> · 표지. 종류, 시작 주소, 나머지 표의 위치</span></div><div class="ly b"><span class="ad">0x0040</span><span><b>Program Header</b> · 실행용 지도. 커널이 "어느 부분을 어떤 권한으로 메모리에 올릴지" 볼 때 사용</span></div><div class="ly c"><span class="ad">0x1000</span><span><code>.text</code> · 기계어 0x2A바이트 (읽기+실행)</span></div><div class="ly c"><span class="ad">0x2000</span><span><code>.data</code> · 문자열 0x10바이트 (읽기+쓰기)</span></div><div class="ly "><span class="ad">0x2010</span><span><code>.symtab</code> <code>.strtab</code> <code>.shstrtab</code> · 이름표. 실행에는 필요 없음</span></div><div class="ly b"><span class="ad">0x2120</span><span><b>Section Header</b> · 분석·링크용 목차. 링커, objdump, 디버거가 사용</span></div></div><figcaption>직접 만든 hello의 실제 배치. 왼쪽은 파일 오프셋이다.</figcaption></figure>
+<div class="annot"><div class="src"><b>[1] </b>readelf -l hello</div><div class="explain"><b>[1] </b><code>-l</code>(program headers, 세그먼트). <code>LOAD</code> 줄의 <code>Offset</code>은 파일 속 위치, <code>VirtAddr</code>는 올라갈 가상 주소, <code>Flg</code>는 권한(R 읽기, W 쓰기, E 실행)이다.</div>
+<div class="src"><b>[2] </b>readelf -S hello</div><div class="explain"><b>[2] </b><code>-S</code>(section headers). <code>Off</code>는 파일 위치, <code>Size</code>는 크기, <code>Flg</code>의 A는 메모리에 올림, X는 실행, W는 쓰기.</div>
+<div class="src"><b>[3] </b>readelf -s / -d / -r / -p .shstrtab / -a</div><div class="explain"><b>[3] </b><code>-s</code> 심볼(함수·변수 이름), <code>-d</code> 동적 정보(필요한 라이브러리), <code>-r</code> 재배치 목록, <code>-p 섹션</code> 그 섹션의 문자열, <code>-a</code> 전부. 줄이 길면 <code>-W</code>(wide)를 붙인다.</div>
+</div>
+<p><b>파일 크기 검산:</b> Section Header는 이 파일의 맨 끝에 있다. 0x2120 + 6개 × 64바이트 = 8480 + 384 = <b>8864바이트</b>이고, <code>ls -l</code>이 보여 준 크기도 8864였다. 헤더 숫자만으로 파일 크기를 맞힌 것이다. (표가 맨 끝에 놓인 파일에서만 통하는 계산이다.)</p>
+<h3>검증·더블체크 방법</h3>
+<ul><li><code>xxd</code>로 읽은 값과 <code>readelf -h</code> 값이 같은지 서로 독립된 두 도구로 대조한다.</li><li>EXEC와 DYN을 "실행 파일/라이브러리"로 단정하지 않는다. 최신 gcc의 기본 실행 파일(PIE)도 DYN으로 나온다.</li><li>헤더는 조작할 수 있다. <code>readelf</code>가 이상하다고 해도 커널은 실행할 수 있으므로 원본 바이트를 함께 본다.</li></ul>
+<h3>FPGA·디지털 회로와의 연결</h3>
+<p>비트스트림도 앞쪽의 약속된 동기 단어(Xilinx 7시리즈는 <code>AA 99 55 66</code>)를 찾은 뒤 해석을 시작한다. 매직 넘버와 같은 발상이다. ELF 헤더를 읽는 일은 고정된 비트 위치를 잘라 의미를 붙이는 Verilog의 <code>packet[31:16]</code> 같은 필드 디코더와 똑같다.</p></article>
+
+<article class="card study-entry" id="re-2" data-tags="ELF dd grep 카빙"><h2>R2 | 오프셋 계산, 숨은 ELF 찾기, dd로 꺼내기</h2><div class="tagrow"><button type="button" class="keyword" data-key="ELF">#ELF</button><button type="button" class="keyword" data-key="dd">#dd</button><button type="button" class="keyword" data-key="grep">#grep</button><button type="button" class="keyword" data-key="카빙">#카빙</button></div>
+<h3>학습 목적</h3>
+<p>큰 파일 속에 다른 실행 파일이 숨어 있을 때 위치를 찾고, 크기를 계산해, 그 부분만 잘라 낸다. 이를 <b>카빙</b>(carving)이라고 한다.</p>
+<h3>16진수와 10진수</h3>
+<p><b>파일 오프셋</b>은 "파일 맨 앞에서 몇 바이트 떨어졌는가"다. 0부터 센다. <code>xxd</code>와 <code>readelf</code>는 16진수, <code>grep -b</code>와 <code>dd</code>는 10진수를 쓰므로 변환이 꼭 필요하다.</p>
+<p>손계산: <code>0x3E8</code> = 3×256 + 14×16 + 8 = 768 + 224 + 8 = <b>1000</b>. 셸에서는 <code>echo $((0x3e8))</code> → 1000, 반대로 <code>printf "%x\n" 1000</code> → 3e8.</p>
+<h3>핵심 명령</h3>
+<div class="annot"><div class="src"><b>[1] </b>LC_ALL=C grep -abo $'\x7fELF' blob.bin</div><div class="explain"><b>[1] </b><code>-a</code>(text)는 바이너리도 텍스트처럼 검색, <code>-b</code>(byte offset)는 위치 표시, <code>-o</code>(only matching)는 일치한 부분만 출력. <b><code>-o</code>가 없으면</b> <code>-b</code>는 일치한 줄의 시작 위치를 알려 주므로 엉뚱한 값이 된다. <code>$'\x7f'</code>는 셸이 16진수 7F 바이트 하나로 바꿔 주는 표기, <code>LC_ALL=C</code>는 글자를 1바이트 단위로 다루게 하는 설정이다.</div>
+<div class="src"><b>[2] </b>dd if=blob.bin of=out.elf bs=1 skip=1000 count=8864</div><div class="explain"><b>[2] </b><code>if</code>(input file) 원본, <code>of</code>(output file) 결과, <code>bs</code>(block size) 한 번에 옮길 크기, <code>skip</code> 입력에서 건너뛸 <b>블록</b> 수, <code>count</code> 옮길 <b>블록</b> 수. <code>bs=1</code>이라서 블록 수가 곧 바이트 수다. <code>bs=512</code>로 바꾸면 skip과 count의 뜻도 512배가 되니 주의한다.</div>
+<div class="src"><b>[3] </b>cmp out.elf hello &amp;&amp; echo same</div><div class="explain"><b>[3] </b><code>cmp</code>는 두 파일을 바이트 단위로 비교한다. 다르면 위치를 알려 주고, 같으면 아무 말 없이 성공(0)을 돌려준다.</div>
+</div>
+<h3>실습과 결과</h3>
+<p>A 문자 1000개 뒤에 <code>hello</code>를 이어 붙인 <code>blob.bin</code>을 만들어 숨은 ELF를 꺼냈다.</p>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">$ file blob.bin
+blob.bin: data
+$ LC_ALL=C grep -abo $'\x7fELF' blob.bin
+1000:ELF
+$ dd if=blob.bin of=out.elf bs=1 skip=1000 count=8864
+8864 bytes (8.9 kB, 8.7 KiB) copied
+$ file out.elf
+out.elf: ELF 64-bit LSB executable, x86-64, statically linked, not stripped
+$ cmp out.elf hello &amp;&amp; echo same
+same</pre></div>
+<p><code>file</code>은 앞부분만 보고 "data"라고 했다. <b>도구가 모른다고 해서 안에 아무것도 없는 것은 아니다.</b> 크기 8864는 R1의 헤더 계산에서 나온 값이다.</p>
+<p>합격 기준: 꺼낸 파일이 원본과 바이트 단위로 같다(<code>cmp</code> 성공) → <b>PASS</b>.</p>
+<h3>주의</h3>
+<ul><li><code>dd</code>는 확인을 묻지 않는다. <code>of=</code>에 디스크 장치(<code>/dev/sda</code> 등)를 쓰면 디스크를 덮어쓴다.</li><li>4바이트 문자열이 우연히 나올 수 있다. 뒤의 클래스·엔디언 값까지 맞는지 확인해야 진짜 ELF다.</li><li>꺼낸 파일이 의심스러우면 실행하지 않는다. 분석은 읽기만으로 충분하다.</li></ul>
+<h3>연결</h3>
+<p>UART로 들어오는 연속 바이트에서 시작 표시를 찾고, 길이만큼 받아 저장하는 수신 FSM과 같다. grep이 시작 표시 비교기, count가 바이트 카운터다.</p></article>
+
+<article class="card study-entry" id="re-3" data-tags="ASCII strings 엔디언 정적분석"><h2>R3 | 출력 가능한 문자, 리틀 엔디언, strings</h2><div class="tagrow"><button type="button" class="keyword" data-key="ASCII">#ASCII</button><button type="button" class="keyword" data-key="strings">#strings</button><button type="button" class="keyword" data-key="엔디언">#엔디언</button><button type="button" class="keyword" data-key="정적분석">#정적분석</button></div>
+<h3>학습 목적</h3>
+<p>바이트 더미에서 사람이 남긴 글자를 골라내고, 숫자가 뒤집혀 저장되는 이유를 이해한다.</p>
+<h3>Printable Character를 식별하는 이유</h3>
+<p>ASCII에서 화면에 보이는 문자는 <code>0x20</code>(공백)부터 <code>0x7E</code>(~)까지 <b>95개</b>다. 256가지 바이트 값 중 약 37%다. 무작위 바이트 4개가 모두 이 범위일 확률은 약 0.37⁴ ≈ 1.9%이고, 길이가 늘수록 급격히 줄어든다. 그래서 연속된 출력 가능 문자는 우연이 아니라 <b>사람이 넣은 문자열</b>일 가능성이 크다.</p>
+<p>문자열은 오류 메시지, 파일 경로, 인터넷 주소, 함수 이름처럼 프로그램의 의도를 직접 드러낸다. 기계어를 읽기 전에 가장 싸게 얻는 단서다.</p>
+<h3>핵심 명령</h3>
+<div class="annot"><div class="src"><b>[1] </b>strings -n 6 -t x crackme</div><div class="explain"><b>[1] </b>연속된 출력 가능 문자를 뽑는다. <code>-n 6</code>은 최소 길이(기본 4), <code>-t x</code>는 파일 오프셋을 16진수(x)로 함께 표시(d는 10진수). 오프셋이 있어야 <code>xxd -s</code>로 원래 자리를 찾아갈 수 있다.</div>
+<div class="src"><b>[2] </b>strings -e l 파일</div><div class="explain"><b>[2] </b><code>-e</code>(encoding)의 <code>l</code>은 16비트 리틀 엔디언. 윈도우 프로그램의 UTF-16 문자열은 글자 사이에 00이 끼어 기본 설정으로는 안 보인다.</div>
+</div>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">$ strings -t x hello
+   2000 Hello, RootLab!
+   20d1 hello.o
+   20e1 __bss_start
+$ xxd -s 0x2000 -l 16 hello
+00002000: 4865 6c6c 6f2c 2052 6f6f 744c 6162 210a  Hello, RootLab!.</pre></div>
+<h3>strings가 보여 주지 못하는 것</h3>
+<p>암호 비교 예제 <code>crackme</code>에는 <code>HappyCracking</code>이라는 문자열이 들어 있다. 그런데 strings 결과는 이랬다.</p>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">$ strings crackme | grep -iE "happy|crack|king"
+HappyCraH
+racking
+crackme.c</pre></div>
+<p>컴파일러가 문자열을 통째로 저장하지 않고 <b>두 개의 8바이트 숫자로 쪼개 명령어 안에 넣었기</b> 때문이다. 앞 조각 <code>HappyCra</code> 뒤의 <code>H</code>는 문자열이 아니라 다음 명령어의 첫 바이트 <code>48</code>이 우연히 H로 보인 것이다. 자세한 복원은 R8에서 한다.</p>
+<h3>리틀 엔디언</h3>
+<p>여러 바이트로 된 <b>숫자</b>를 저장할 때 낮은 자리 바이트를 낮은 주소에 먼저 두는 방식이다. x86-64가 이 방식이다. 바이트 안의 비트나, 한 글자씩 놓인 문자열은 뒤집히지 않는다.</p>
+<div class="tw"><table><thead><tr><th>보는 방법</th><th>결과</th><th>해석</th></tr></thead><tbody><tr><td><code>xxd -s 24 -l 8</code></td><td><code>00 10 40 00 00 00 00 00</code></td><td>메모리에 놓인 순서 그대로</td></tr><tr><td><code>xxd -e -g8 -s 24 -l 8</code></td><td><code>0000000000401000</code></td><td><code>-e</code> 리틀 엔디언 해석, <code>-g8</code> 8바이트 묶음</td></tr><tr><td><code>hexdump -n 16</code></td><td><code>457f 464c 0102 0001</code></td><td>2바이트 묶음으로 뒤집혀 보임. 파일이 바뀐 것이 아니다</td></tr></tbody></table></div>
+<h3>검증·더블체크 방법</h3>
+<ul><li>strings에 안 나왔다고 "문자열이 없다"고 결론 내리지 않는다. 쪼개기, 암호화, 압축이면 안 보인다.</li><li>strings에 나왔다고 "실제로 쓰인다"고 단정하지 않는다. 쓰이지 않는 데이터이거나 일부러 넣은 미끼일 수 있다.</li></ul>
+<h3>연결</h3>
+<p>Verilog에서 32비트 워드를 8비트 UART로 보낼 때 <code>data[7:0]</code>부터 보내면 리틀 엔디언, <code>data[31:24]</code>부터 보내면 빅 엔디언이다. 보내는 쪽과 받는 쪽의 약속이 다르면 값이 뒤집힌다.</p></article>
+
+<article class="card study-entry" id="re-4" data-tags="해시 SHA256 MD5 CRC32 무결성"><h2>R4 | 해시: 파일의 지문과 그 한계</h2><div class="tagrow"><button type="button" class="keyword" data-key="해시">#해시</button><button type="button" class="keyword" data-key="SHA256">#SHA256</button><button type="button" class="keyword" data-key="MD5">#MD5</button><button type="button" class="keyword" data-key="CRC32">#CRC32</button><button type="button" class="keyword" data-key="무결성">#무결성</button></div>
+<h3>학습 목적</h3>
+<p>해시가 무엇을 보장하고 무엇을 보장하지 않는지 구분한다. 특히 "충돌이 깨졌다"와 "정상 파일로 위장할 수 있다"가 다른 말임을 이해한다.</p>
+<h3>핵심 원리</h3>
+<p>해시 함수는 어떤 크기의 입력이든 정해진 길이의 값으로 바꾼다. SHA-256은 항상 256비트, 즉 16진수 64글자다.</p>
+<ul><li><b>결정성:</b> 같은 입력이면 언제 어디서나 같은 값. 그래서 비교할 수 있다.</li><li><b>일방향성:</b> 해시값에서 원래 입력을 되찾는 것이 현실적으로 불가능하다. 암호화와 달리 복호화 열쇠가 없다.</li><li><b>눈사태 효과:</b> 입력 1비트만 바뀌어도 출력의 약 절반이 바뀐다.</li></ul>
+<h3>핵심 명령과 결과</h3>
+<div class="annot"><div class="src"><b>[1] </b>sha256sum 파일1 파일2</div><div class="explain"><b>[1] </b>파일마다 <code>해시값  파일명</code>을 출력한다. <code>md5sum</code>, <code>sha1sum</code>도 사용법이 같다.</div>
+<div class="src"><b>[2] </b>sha256sum -c SHA256SUMS</div><div class="explain"><b>[2] </b><code>-c</code>(check)는 목록 파일에 적힌 해시와 실제 파일을 비교해 OK 또는 FAILED로 알려 준다. 목록은 반드시 믿을 수 있는 경로에서 받아야 한다.</div>
+</div>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">입력: RootLab / RootLac   (마지막 글자 b=0x62, c=0x63, 1비트 차이)
+
+SHA-256 RootLab 0295304fc846dba11c21064b7f51548134f6131cc10d93c2b849b07bf7dac747
+SHA-256 RootLac e804966f5619ca18bc14ffe5e18a86ccf78421f4bfb2457b92a05103583277e0
+서로 다른 비트: 256개 중 139개 (54.3%)</pre></div>
+<h3>세 가지 공격은 난이도가 전혀 다르다</h3>
+<div class="tw"><table><thead><tr><th>공격</th><th>공격자가 하는 일</th><th>이상적인 n비트 해시의 비용</th><th>비유</th></tr></thead><tbody><tr><td>충돌</td><td>서로 같은 해시를 갖는 두 파일을 <b>둘 다 자유롭게</b> 만든다</td><td>약 2^(n/2)</td><td>생일이 같은 아무 두 사람 찾기</td></tr><tr><td>제2역상</td><td><b>이미 정해진</b> 정상 파일과 해시가 같은 다른 파일을 만든다</td><td>약 2^n</td><td>나와 생일이 같은 사람 찾기</td></tr><tr><td>역상</td><td>해시값만 보고 그 값이 나오는 입력을 찾는다</td><td>약 2^n</td><td>생일만 듣고 해당하는 사람 만들기</td></tr></tbody></table></div>
+<p>SHA-256이면 충돌은 약 2^128, 나머지 둘은 약 2^256이다.</p>
+<h3>알고리즘 비교</h3>
+<div class="tw"><table><thead><tr><th>이름</th><th>길이</th><th>목적</th><th>현재 상태</th></tr></thead><tbody><tr><td>CRC32</td><td>32비트</td><td>전송 중 <b>우연한</b> 오류 검출</td><td>보안용이 아님. 선형 구조라 원하는 값으로 맞추기 쉽다</td></tr><tr><td>MD5</td><td>128비트</td><td>암호학적 해시</td><td>충돌이 실용적으로 깨짐. 서명·보안 용도 금지</td></tr><tr><td>SHA-1</td><td>160비트</td><td>암호학적 해시</td><td>충돌이 실제로 공개됨(2017). 신규 사용 금지</td></tr><tr><td>SHA-256</td><td>256비트</td><td>암호학적 해시</td><td>알려진 실용 공격 없음. 현재 기본 선택</td></tr></tbody></table></div>
+<p><span class="ev ev-real">실측</span> 공개된 MD5 충돌 예제(128바이트 두 개, 6바이트만 다름)를 직접 계산했다. MD5는 둘 다 <code>79054025255fb1a26e4bc422aef54eb4</code>로 같았고, SHA-256은 <code>8d12236e…</code>와 <code>b9fef2a8…</code>로 달랐다. 즉 MD5만 비교하면 두 파일을 구별하지 못한다.</p>
+<h3>Flame 악성코드 사례</h3>
+<p><span class="ev ev-theory">이론</span> 2012년에 발견된 Flame은 Windows 업데이트로 위장해 로컬 네트워크에 퍼졌다. 공격자는 터미널 서버 라이선스 서비스가 MD5로 서명하던 점을 이용해 <b>선택 접두사 충돌</b>을 만들었고, 정상으로 보이는 인증서에 받은 서명을 자기 코드 서명 인증서에도 쓸 수 있었다.</p>
+<p>핵심은 이것이 <b>충돌</b> 공격이라는 점이다. 이미 존재하는 정상 파일의 해시를 맞춘 것이 아니라, 처음부터 해시가 같도록 설계한 두 인증서 중 하나에 서명을 받아 냈다.</p>
+<h3>다형성 악성코드와 해시 탐지의 한계</h3>
+<p>해시 목록 탐지는 "이미 아는 바로 그 파일"만 잡는다. 1비트만 바뀌어도 해시가 완전히 달라지기 때문이다. <b>다형성</b>(polymorphic) 악성코드는 복제할 때마다 암호화 키 등을 바꿔 겉모양을 다르게 만든다. 그래서 실제 방어에서는 코드 특징(YARA), 행위 탐지, 평판, 서명을 함께 쓴다.</p>
+<h3>검증·더블체크 방법</h3>
+<ul><li>해시가 같다는 것은 "비교 기준과 같다"는 뜻일 뿐, "안전하다"는 뜻이 아니다.</li><li>같은 웹페이지에서 받은 파일과 해시는 함께 바뀔 수 있다. 다른 경로의 해시나 전자서명으로 확인한다.</li></ul>
+<h3>연결</h3>
+<p>CRC는 FPGA에서 시프트 레지스터와 XOR 몇 개(LFSR)로 만든다. 잡음 때문에 뒤집힌 비트는 잘 찾지만, CRC까지 다시 계산해 넣는 사람은 막지 못한다. <b>오류 검출과 위조 방지는 다른 문제다.</b></p></article>
+
+<article class="card study-entry" id="re-5" data-tags="어셈블리 링커 시스템콜 컴파일"><h2>R5 | 어셈블리로 실행 파일 만들기: hello.s → hello.o → hello</h2><div class="tagrow"><button type="button" class="keyword" data-key="어셈블리">#어셈블리</button><button type="button" class="keyword" data-key="링커">#링커</button><button type="button" class="keyword" data-key="시스템콜">#시스템콜</button><button type="button" class="keyword" data-key="컴파일">#컴파일</button></div>
+<h3>학습 목적</h3>
+<p>C도 라이브러리도 없이, CPU 명령어만으로 화면에 글을 쓰고 끝나는 프로그램을 만든다. 소스, 기계어, 실행 파일의 관계를 가장 짧은 예로 본다.</p>
+<h3>네 단어의 방향</h3>
+<figure class="fig"><div class="flow"><div class="node">C 소스 <code>.c</code></div><span class="arr" aria-hidden="true">→</span><div class="node"><b>컴파일</b> (Compilation)</div><span class="arr" aria-hidden="true">→</span><div class="node">어셈블리 <code>.s</code></div><span class="arr" aria-hidden="true">→</span><div class="node"><b>어셈블</b> (Assembly, <code>as</code>)</div><span class="arr" aria-hidden="true">→</span><div class="node">오브젝트 <code>.o</code></div><span class="arr" aria-hidden="true">→</span><div class="node"><b>링크</b> (Linking, <code>ld</code>)</div><span class="arr" aria-hidden="true">→</span><div class="node">실행 파일</div></div><figcaption>만드는 방향. 디스어셈블은 기계어 → 어셈블리, 디컴파일은 기계어 → C와 비슷한 코드로 거슬러 간다.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>이름</th><th>입력 → 출력</th><th>정확도</th></tr></thead><tbody><tr><td>Compilation</td><td>C → 어셈블리</td><td>변수 이름, 타입, 주석 같은 정보가 사라진다</td></tr><tr><td>Assembly</td><td>어셈블리 → 기계어</td><td>거의 1:1. <code>mov</code> → <code>48 c7 …</code></td></tr><tr><td>Linking</td><td>여러 <code>.o</code> + 라이브러리 → 실행 파일</td><td>비어 있던 주소를 채운다</td></tr><tr><td>Disassembly</td><td>기계어 → 어셈블리</td><td>명령어 하나하나는 정확. 단 코드와 데이터의 경계를 잘못 잡을 수 있다</td></tr><tr><td>Decompilation</td><td>기계어 → C 비슷한 코드</td><td><b>추정</b>이다. 원본 소스가 아니다</td></tr></tbody></table></div>
+<h3>핵심 코드</h3>
+<div class="annot"><div class="src"><b>[1] </b>.section .data</div><div class="explain"><b>[1] </b>지금부터 나오는 내용을 <code>.data</code>(읽기+쓰기 데이터) 구역에 넣으라는 지시. 점으로 시작하는 말은 CPU 명령어가 아니라 <b>어셈블러에게 하는 지시</b>(directive)다.</div>
+<div class="src"><b>[2] </b>msg: .ascii "Hello, RootLab!\n"</div><div class="explain"><b>[2] </b><code>msg:</code>는 라벨, 즉 이 위치 주소에 붙인 이름. <code>.ascii</code>는 글자를 바이트로 그대로 넣는다. 끝에 0을 붙이지 않는다(0을 붙이려면 <code>.asciz</code>). 길이를 따로 알려 주므로 0이 필요 없다.</div>
+<div class="src"><b>[3] </b>len = . - msg</div><div class="explain"><b>[3] </b><code>.</code>은 "지금 위치"다. 현재 위치에서 msg의 위치를 빼면 문자열 길이 16이 된다. 이 값은 어셈블할 때 계산되는 상수이고 메모리를 차지하지 않는다. <b>msg 바로 다음 줄에 써야</b> 한다. 뒤에 다른 데이터가 끼면 길이가 커진다.</div>
+<div class="src"><b>[4] </b>.section .text
+.global _start
+_start:</div><div class="explain"><b>[4] </b><code>.text</code>는 기계어 구역. <code>.global</code>은 이 이름을 링커가 볼 수 있게 공개한다. <code>_start</code>는 링커가 기본 시작 주소로 쓰는 이름이다. C의 <code>main</code>은 라이브러리의 <code>_start</code>가 준비를 마친 뒤 부르는 함수다.</div>
+<div class="src"><b>[5] </b>mov $1, %rax
+mov $1, %rdi</div><div class="explain"><b>[5] </b><code>rax</code>에 시스템 콜 번호 1(write), <code>rdi</code>에 첫 번째 인자 1(표준 출력). <code>$</code>는 숫자 자체, <code>%</code>는 레지스터라는 AT&amp;T 표기다.</div>
+<div class="src"><b>[6] </b>lea msg(%rip), %rsi
+mov $len, %rdx</div><div class="explain"><b>[6] </b><code>lea</code>(Load Effective Address)는 메모리 내용이 아니라 <b>주소</b>를 계산해 넣는다. <code>rsi</code>는 두 번째 인자(글자가 있는 곳), <code>rdx</code>는 세 번째 인자(글자 수).</div>
+<div class="src"><b>[7] </b>syscall</div><div class="explain"><b>[7] </b>커널에게 요청을 넘긴다. 돌아오면 <code>rax</code>에 실제로 쓴 바이트 수가 들어 있다.</div>
+<div class="src"><b>[8] </b>mov $60, %rax
+xor %rdi, %rdi
+syscall</div><div class="explain"><b>[8] </b>60은 exit. 자기 자신과 XOR하면 0이므로 <code>rdi</code>=0(정상 종료). <b>이 부분이 없으면</b> CPU가 뒤에 있는 엉뚱한 바이트를 계속 명령어로 읽다가 보통 오류로 죽는다.</div>
+</div>
+<h3>만들고 실행하기</h3>
+<div class="annot"><div class="src"><b>[1] </b>as hello.s -o hello.o</div><div class="explain"><b>[1] </b>GNU 어셈블러. <code>-o</code>는 출력 이름. 결과는 아직 주소가 정해지지 않은 relocatable 파일이다.</div>
+<div class="src"><b>[2] </b>ld hello.o -o hello</div><div class="explain"><b>[2] </b>링커. 구역을 배치하고 최종 주소를 정하고 시작 주소를 헤더에 적는다.</div>
+<div class="src"><b>[3] </b>objdump -d hello</div><div class="explain"><b>[3] </b><code>-d</code>(disassemble)는 실행 구역을 어셈블리로 되돌린다. <code>-M intel</code>을 붙이면 Intel 문법, <code>-r</code>을 붙이면 <code>.o</code>의 미완성 주소 목록도 보인다.</div>
+</div>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">$ as hello.s -o hello.o &amp;&amp; ld hello.o -o hello &amp;&amp; ./hello
+Hello, RootLab!
+$ file hello.o hello
+hello.o: ELF 64-bit LSB relocatable, x86-64, not stripped
+hello:   ELF 64-bit LSB executable, x86-64, statically linked, not stripped</pre></div>
+<h3>링커가 실제로 한 일</h3>
+<div class="tw"><table><thead><tr><th>단계</th><th><code>lea msg(%rip), %rsi</code>의 기계어</th></tr></thead><tbody><tr><td><code>hello.o</code></td><td><code>48 8d 35 00 00 00 00</code> · 주소 칸이 비어 있음</td></tr><tr><td><code>hello</code></td><td><code>48 8d 35 eb 0f 00 00</code> · 0x00000FEB가 채워짐</td></tr></tbody></table></div>
+<p>RIP 기준 주소는 <b>다음 명령어 주소</b>에서 더한다. 다음 명령어 0x401015 + 0xFEB = <b>0x402000</b>, 바로 <code>.data</code>의 msg 주소다.</p>
+<h3>정적 링크와 동적 링크, stripped</h3>
+<div class="tw"><table><thead><tr><th>구분</th><th>내용</th><th>실측</th></tr></thead><tbody><tr><td>정적 링크</td><td>라이브러리 코드를 실행 파일 안에 복사</td><td>같은 C 예제가 915,856바이트</td></tr><tr><td>동적 링크</td><td>필요한 라이브러리 이름만 적고 실행할 때 연결</td><td>16,152바이트 (약 1/57)</td></tr><tr><td>not stripped</td><td>함수·변수 이름표(<code>.symtab</code>)가 있음</td><td>hello 8,864바이트</td></tr><tr><td>stripped</td><td><code>strip</code>으로 이름표 제거. 동작은 같음</td><td>hello 8,488바이트, 실행 정상</td></tr></tbody></table></div>
+<p>strip해도 기계어는 그대로라 분석은 가능하다. 다만 <code>&lt;_start&gt;</code> 같은 이름 대신 주소만 보인다. 동적 링크 파일은 외부 함수를 찾아야 하므로 <code>strcmp</code> 같은 이름이 <code>.dynsym</code>에 남는다.</p>
+<h3>AT&amp;T 문법과 Intel 문법</h3>
+<div class="tw"><table><thead><tr><th></th><th>AT&amp;T (GNU 기본)</th><th>Intel (Ghidra·IDA에서 흔함)</th></tr></thead><tbody><tr><td>순서</td><td>원본, 목적지</td><td>목적지, 원본</td></tr><tr><td>예</td><td><code>mov $0x1,%rax</code></td><td><code>mov rax,0x1</code></td></tr><tr><td>메모리</td><td><code>-0x8(%rbp)</code></td><td><code>[rbp-0x8]</code></td></tr><tr><td>크기</td><td>명령어 끝 글자 <code>movl</code></td><td><code>DWORD PTR</code></td></tr></tbody></table></div>
+<p>기계어는 완전히 같고 적는 방법만 다르다. 화살표로 읽으면 헷갈리지 않는다. AT&amp;T는 왼쪽 → 오른쪽, Intel은 오른쪽 → 왼쪽이다.</p>
+<h3>검증·더블체크 방법</h3>
+<p>합격 기준: 출력이 정확히 16바이트이고 종료 코드(<code>echo $?</code>)가 0 → <b>PASS</b>. 화면만 보지 말고 R6의 strace로 <code>write(…, 16) = 16</code>까지 확인한다.</p>
+<h3>연결</h3>
+<p>Verilog → 합성 → 배치배선 → 비트스트림의 흐름과 닮았다. 합성된 넷리스트가 <code>.o</code>, 물리 위치를 정하는 배치배선이 링커에 해당한다. 비트스트림에서 원래 Verilog를 완전히 되찾을 수 없는 이유도 디컴파일의 한계와 같다.</p></article>
+
+<article class="card study-entry" id="re-6" data-tags="시스템콜 strace 동적분석 커널"><h2>R6 | 시스템 콜과 strace: 프로그램이 커널에 부탁하는 순간</h2><div class="tagrow"><button type="button" class="keyword" data-key="시스템콜">#시스템콜</button><button type="button" class="keyword" data-key="strace">#strace</button><button type="button" class="keyword" data-key="동적분석">#동적분석</button><button type="button" class="keyword" data-key="커널">#커널</button></div>
+<h3>학습 목적</h3>
+<p>프로그램이 파일, 화면, 네트워크를 쓰려면 반드시 커널을 거친다는 사실을 이해하고, 그 창구를 관찰한다.</p>
+<h3>User Space와 Kernel Space</h3>
+<p>CPU에는 권한 단계가 있다. 일반 프로그램은 낮은 권한(ring 3, <b>User Space</b>)에서, 커널은 높은 권한(ring 0, <b>Kernel Space</b>)에서 돈다. 낮은 권한에서는 디스크나 랜카드를 직접 만질 수 없다. 하나의 프로그램이 잘못돼도 전체가 무너지지 않게 하는 하드웨어 장치다.</p>
+<figure class="fig"><div class="flow"><div class="node">프로그램: RAX·RDI·RSI·RDX 준비</div><span class="arr" aria-hidden="true">→</span><div class="node"><code>syscall</code></div><span class="arr" aria-hidden="true">→</span><div class="node">커널: 번호 확인, 권한 검사, 실제 작업</div><span class="arr" aria-hidden="true">→</span><div class="node">RAX에 결과</div><span class="arr" aria-hidden="true">→</span><div class="node">프로그램 계속</div></div><figcaption>User Space → Kernel Space → User Space</figcaption></figure>
+<h3>x86-64 호출 규약</h3>
+<div class="tw"><table><thead><tr><th>레지스터</th><th>역할</th><th>write에서</th><th>exit에서</th></tr></thead><tbody><tr><td><code>rax</code></td><td>시스템 콜 번호, 돌아올 때 결과</td><td>1</td><td>60</td></tr><tr><td><code>rdi</code></td><td>1번 인자</td><td>1 (표준 출력)</td><td>종료 코드</td></tr><tr><td><code>rsi</code></td><td>2번 인자</td><td>글자 주소</td><td>–</td></tr><tr><td><code>rdx</code></td><td>3번 인자</td><td>글자 수</td><td>–</td></tr><tr><td><code>r10</code> <code>r8</code> <code>r9</code></td><td>4·5·6번 인자</td><td>–</td><td>–</td></tr></tbody></table></div>
+<p>실패하면 커널은 <code>rax</code>에 -1~-4095의 음수를 넣는다(예: -2는 "파일 없음", ENOENT). <code>syscall</code> 명령은 돌아갈 주소와 플래그를 보관하느라 <code>rcx</code>와 <code>r11</code>을 덮어쓴다. 일반 <b>함수 호출</b>은 4번째 인자가 <code>r10</code>이 아니라 <code>rcx</code>라는 점이 다르다.</p>
+<h3>strace 사용법</h3>
+<div class="annot"><div class="src"><b>[1] </b>sudo apt install strace</div><div class="explain"><b>[1] </b>Ubuntu·Debian 설치 명령.</div>
+<div class="src"><b>[2] </b>strace ./hello</div><div class="explain"><b>[2] </b>프로그램을 <b>실제로 실행</b>하면서 시스템 콜을 <code>이름(인자) = 결과</code>로 표시한다. 표시는 표준 에러로 나간다.</div>
+<div class="src"><b>[3] </b>strace -f -e trace=openat,read -o log.txt ./prog</div><div class="explain"><b>[3] </b><code>-f</code>(follow)는 자식 프로세스까지, <code>-e trace=</code>는 볼 종류 선택(<code>file</code>, <code>network</code> 묶음도 가능), <code>-o</code>는 파일로 저장.</div>
+<div class="src"><b>[4] </b>strace -c ./prog</div><div class="explain"><b>[4] </b><code>-c</code>(count)는 하나씩 보여 주지 않고 종류별 횟수와 시간을 표로 요약.</div>
+<div class="src"><b>[5] </b>strace -p PID</div><div class="explain"><b>[5] </b>이미 실행 중인 프로세스에 붙는다. 다른 사람의 프로세스에는 권한이 필요하다.</div>
+</div>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">$ strace ./hello
+execve("./hello", ["./hello"], 0x7ffe48125650 /* 249 vars */) = 0
+write(1, "Hello, RootLab!\n", 16)       = 16
+exit(0)                                 = ?
++++ exited with 0 +++</pre></div>
+<p>R5에서 직접 넣은 레지스터 값이 그대로 보인다. 반면 C로 만든 동적 링크 예제는 비밀번호를 한 번 물어보는 데 시스템 콜이 <b>51번</b> 나왔다(시험 환경 값이며 환경마다 다르다). 대부분은 R7의 라이브러리 준비 과정이다.</p>
+<h3>ptrace와 성능 저하</h3>
+<p>strace는 커널의 <b>ptrace</b> 기능을 쓴다. 대상이 시스템 콜에 들어갈 때와 나올 때마다 멈춰 세우고 strace로 전환했다가 돌아온다. 그래서 시스템 콜 횟수에 비례해 느려진다.</p>
+<p><span class="ev ev-real">실측</span> 시스템 콜만 20만 번 하는 극단적인 시험: 0.016~0.018초 → strace를 붙이면 10.5~10.7초(약 600배). 시스템 콜 한 번에 약 53마이크로초가 더 든 셈이다. 계산만 하는 프로그램은 시스템 콜이 거의 없어 훨씬 덜 느려진다. 이 배율을 일반 프로그램에 적용하면 안 된다.</p>
+<h3>strace와 Wireshark</h3>
+<div class="tw"><table><thead><tr><th></th><th>strace</th><th>Wireshark</th></tr></thead><tbody><tr><td>보는 대상</td><td>한 프로세스와 커널 사이의 요청</td><td>네트워크 카드를 지나는 패킷</td></tr><tr><td>범위</td><td>파일·메모리·프로세스·네트워크 요청</td><td>네트워크만, 여러 프로그램 것이 섞임</td></tr><tr><td>대상 프로그램</td><td>매번 멈춰 세움</td><td>멈추지 않고 복사본을 봄</td></tr><tr><td>암호화 통신</td><td><code>write</code>로 넘긴 내용. TLS 라이브러리를 쓰면 이미 암호화된 뒤</td><td>키가 없으면 암호문</td></tr></tbody></table></div>
+<h3>정적 분석과 동적 분석</h3>
+<div class="tw"><table><thead><tr><th></th><th>정적 분석</th><th>동적 분석</th></tr></thead><tbody><tr><td>실행</td><td>하지 않음</td><td>실제로 실행</td></tr><tr><td>도구</td><td>file, readelf, strings, objdump, Ghidra</td><td>strace, GDB, 샌드박스</td></tr><tr><td>강점</td><td>실행되지 않은 경로까지 볼 수 있음</td><td>실제 값과 순서를 봄</td></tr><tr><td>약점</td><td>암호화·압축되면 막힘</td><td>실행된 경로만 보임. 감시를 알아채고 숨을 수 있음</td></tr></tbody></table></div>
+<div class="warn-box">strace는 관찰 도구이지 격리 장치가 아니다. 의심 파일을 strace로 실행하면 악성 동작도 <b>그대로 일어난다</b>. 규약 제32장에 따라 격리된 환경에서 사전회의 뒤에만 한다.</div>
+<h3>연결</h3>
+<p>레지스터에 번호와 인자를 써 놓고 시작 신호를 주면 하드웨어가 처리한 뒤 상태 레지스터에 결과를 남기는 AXI-Lite IP 제어와 같은 구조다. <code>rax</code>가 명령 레지스터, <code>syscall</code>이 start 비트, 돌아온 <code>rax</code>가 status다. strace는 그 버스에 꽂은 로직 분석기(ILA)지만, ILA와 달리 대상을 멈춘다.</p></article>
+
+<article class="card study-entry" id="re-7" data-tags="동적링커 mmap 가상메모리 RELRO strace"><h2>R7 | 동적 링커, 가상 메모리, 메모리 보호</h2><div class="tagrow"><button type="button" class="keyword" data-key="동적링커">#동적링커</button><button type="button" class="keyword" data-key="mmap">#mmap</button><button type="button" class="keyword" data-key="가상메모리">#가상메모리</button><button type="button" class="keyword" data-key="RELRO">#RELRO</button><button type="button" class="keyword" data-key="strace">#strace</button></div>
+<h3>학습 목적</h3>
+<p><code>main</code>이 시작되기 전에 일어나는 일을 strace 기록 한 줄씩 읽는다. 그 과정에서 가상 메모리와 보호 장치를 이해한다.</p>
+<h3>동적 링커의 작동 과정</h3>
+<figure class="fig"><div class="flow"><div class="node">커널 <code>execve</code>: 프로그램과 동적 링커를 메모리에 올림</div><span class="arr" aria-hidden="true">→</span><div class="node">동적 링커 <code>ld-linux-x86-64.so.2</code> 시작</div><span class="arr" aria-hidden="true">→</span><div class="node">필요한 라이브러리 찾기</div><span class="arr" aria-hidden="true">→</span><div class="node"><code>mmap</code>으로 올리고 주소 연결</div><span class="arr" aria-hidden="true">→</span><div class="node"><code>mprotect</code>로 잠금</div><span class="arr" aria-hidden="true">→</span><div class="node"><code>_start</code> → <code>main</code></div></div></figure>
+<p><code>libc.so.6</code>은 <code>printf</code>, <code>scanf</code>, <code>strcmp</code> 등이 들어 있는 C 표준 라이브러리다. 실행 파일에는 "libc.so.6이 필요함"(<code>readelf -d</code>의 NEEDED)이라는 이름만 있고, 실제 코드는 실행할 때 연결된다.</p>
+<div class="tw"><table><thead><tr><th>파일</th><th>역할</th><th>없으면</th></tr></thead><tbody><tr><td><code>/etc/ld.so.preload</code></td><td>모든 프로그램에 <b>먼저</b> 끼워 넣을 라이브러리 목록. 보통은 없는 파일</td><td>정상. 그냥 넘어감</td></tr><tr><td><code>/etc/ld.so.cache</code></td><td>라이브러리 이름 → 실제 경로의 <b>색인</b>. <code>ldconfig</code>가 미리 만들어 둠</td><td>기본 폴더(<code>/lib</code>, <code>/usr/lib</code> 등)를 직접 찾음</td></tr></tbody></table></div>
+<p>캐시는 라이브러리의 내용이 아니라 <b>전화번호부</b>다. 시험 환경에서는 854개의 항목이 있었다. <code>/etc/ld.so.preload</code>는 시스템 전체에 영향을 주므로 모르는 항목이 있으면 점검 대상이다.</p>
+<h3>시작 과정의 시스템 콜 읽기</h3>
+<p>주소는 실행할 때마다 바뀐다(ASLR). 이름과 인자를 보자. 아래는 직접 얻은 기록에서 대표 줄만 고른 것이다.</p>
+<div class="annot"><div class="src"><b>[1] </b>execve("./crackme", ["./crackme"], …) = 0</div><div class="explain"><b>[1] </b>지금 프로세스의 내용을 새 프로그램으로 바꾼다. 인자는 경로, 인자 목록, 환경 변수.</div>
+<div class="src"><b>[2] </b>brk(NULL) = 0x559c739bb000</div><div class="explain"><b>[2] </b>힙(heap)의 현재 끝 주소를 묻는다. 나중에 <code>brk(더 큰 주소)</code>로 힙을 늘린다. <code>malloc</code>이 내부에서 쓴다.</div>
+<div class="src"><b>[3] </b>access("/etc/ld.so.preload", R_OK)</div><div class="explain"><b>[3] </b>읽을 수 있는지 확인. 일반 Ubuntu에서는 <code>-1 ENOENT</code>(파일 없음)가 흔하고 오류가 아니다. 시험 환경(클라우드)에는 이 파일이 있어 결과가 0이었고 관련 줄이 더 나왔다.</div>
+<div class="src"><b>[4] </b>openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</div><div class="explain"><b>[4] </b>파일을 연다. <code>AT_FDCWD</code>는 상대 경로를 현재 폴더 기준으로 풀라는 뜻, <code>O_RDONLY</code>는 읽기 전용, <code>O_CLOEXEC</code>는 다른 프로그램으로 바뀔 때 자동으로 닫기. 결과 3이 <b>파일 디스크립터</b>다.</div>
+<div class="src"><b>[5] </b>read(3, "\177ELF…", 832) = 832</div><div class="explain"><b>[5] </b>3번 파일에서 최대 832바이트를 읽는다. <code>\177</code>은 8진수로 0x7F, 즉 R1의 매직 넘버다. 링커도 헤더부터 확인한다.</div>
+<div class="src"><b>[6] </b>pread64(3, …, 784, 64) = 784</div><div class="explain"><b>[6] </b>읽는 위치를 직접 지정(오프셋 64)해 784바이트를 읽는다. 현재 읽기 위치를 바꾸지 않는다. 64는 Program Header 시작이고 784 = 56 × 14개다.</div>
+<div class="src"><b>[7] </b>mmap(NULL, 2170256, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0)</div><div class="explain"><b>[7] </b>libc 전체가 들어갈 자리를 한 번에 잡는다. 인자 순서: 원하는 주소(NULL은 알아서), 크기, 권한, 방식, 파일 디스크립터, 파일 오프셋.</div>
+<div class="src"><b>[8] </b>mmap(0x7fc19ec28000, …, PROT_READ|PROT_EXEC, …|MAP_FIXED|…, 3, 0x28000)</div><div class="explain"><b>[8] </b>잡아 둔 자리 안에 코드 구역을 실행 가능으로 겹쳐 올린다. 그래서 정확한 주소를 뜻하는 <code>MAP_FIXED</code>가 필요하다.</div>
+<div class="src"><b>[9] </b>close(3) = 0</div><div class="explain"><b>[9] </b>디스크립터를 닫는다. 이미 mmap한 내용은 계속 쓸 수 있다.</div>
+</div>
+<p><b>파일 디스크립터</b>는 프로세스마다 갖는 번호표다. 0은 표준 입력, 1은 표준 출력, 2는 표준 에러라서 처음 여는 파일은 대개 3번이 된다. 닫으면 번호가 다시 쓰이므로 기록에서 3이 반복된다.</p>
+<h3>권한과 방식</h3>
+<div class="tw"><table><thead><tr><th>값</th><th>뜻</th></tr></thead><tbody><tr><td><code>PROT_READ</code> / <code>PROT_WRITE</code> / <code>PROT_EXEC</code></td><td>읽기 / 쓰기 / 실행 허용. 쓰기와 실행을 동시에 주지 않는 것이 원칙(W^X)</td></tr><tr><td><code>MAP_PRIVATE</code></td><td>내가 고쳐도 원본 파일은 안 바뀜. 쓰는 순간 복사본을 만든다(copy-on-write)</td></tr><tr><td><code>MAP_ANONYMOUS</code></td><td>파일과 상관없는 빈 메모리. 0으로 채워져 있고 fd는 -1</td></tr><tr><td><code>MAP_FIXED</code></td><td>정확히 그 주소에. 기존 매핑이 있으면 <b>조용히 덮어씀</b></td></tr><tr><td><code>munmap(주소, 크기)</code></td><td>매핑 해제. 그 뒤에 접근하면 SIGSEGV</td></tr><tr><td><code>mprotect(주소, 크기, 권한)</code></td><td>이미 있는 매핑의 권한 변경</td></tr></tbody></table></div>
+<h3>마무리 단계의 낯선 호출들</h3>
+<div class="tw"><table><thead><tr><th>호출</th><th>하는 일</th></tr></thead><tbody><tr><td><code>arch_prctl(ARCH_SET_FS, …)</code></td><td>FS 레지스터의 기준 주소를 스레드 전용 공간(TLS)으로 설정. R8의 <code>FS:0x28</code>이 여기서 출발</td></tr><tr><td><code>set_tid_address</code></td><td>스레드가 끝날 때 커널이 지워 줄 주소 등록. 스레드 종료를 기다리는 데 사용</td></tr><tr><td><code>set_robust_list</code></td><td>잠금을 쥔 채 스레드가 죽어도 풀 수 있도록 잠금 목록 등록</td></tr><tr><td><code>rseq</code></td><td>실행 도중 CPU가 바뀌면 처음부터 다시 하는 짧은 구간(restartable sequence) 등록. CPU별 데이터를 빠르게 처리</td></tr><tr><td><code>prlimit64(0, RLIMIT_STACK, NULL, …)</code></td><td>스택 크기 제한 조회. 결과는 8192×1024 = 8MiB. <code>ulimit -s</code>의 8192(KiB)와 일치</td></tr></tbody></table></div>
+<h3>가상 메모리와 MMU</h3>
+<p>프로그램이 보는 주소는 모두 <b>가상 주소</b>다. CPU 안의 <b>MMU</b>(메모리 관리 장치)가 <b>페이지 테이블</b>을 보고 실제 RAM의 물리 주소로 바꾼다. 변환 단위는 보통 4096바이트(4KiB)짜리 페이지다. 프로세스마다 표가 달라서 같은 0x401000이라도 서로 다른 RAM을 가리킨다.</p>
+<figure class="fig"><div class="flow"><div class="node">가상 주소 <code>0x401000</code></div><span class="arr" aria-hidden="true">→</span><div class="node">페이지 번호 <code>0x401</code> + 오프셋 <code>0x000</code></div><span class="arr" aria-hidden="true">→</span><div class="node">TLB → 없으면 페이지 테이블</div><span class="arr" aria-hidden="true">→</span><div class="node">있음·권한 맞음: 물리 주소</div><span class="arr" aria-hidden="true">→</span><div class="node">없음·위반: <b>페이지 폴트</b></div></div></figure>
+<p>일반적인 4단계 표에서는 48비트 주소를 9+9+9+9+12비트로 나눈다. 앞의 네 묶음은 각 표의 몇 번째 칸인지, 마지막 12비트는 페이지 안의 위치다(2¹² = 4096).</p>
+<p><b>페이지 폴트</b>는 고장이 아니라 "커널아, 이 주소를 처리해 줘"라는 CPU의 예외다. 커널이 해결할 수 있으면 RAM을 연결하고 프로그램을 이어 가고, 허용되지 않은 접근이면 <b>SIGSEGV</b>(Segmentation fault)를 보낸다.</p>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">256페이지(1MiB)를 mmap한 뒤 각 페이지에 1바이트씩 쓰기
+page=4096 first-touch faults=256 second=0
+mprotect(PROT_READ) 후: read ok: 2 / 쓰기 → SIGSEGV si_code=2 (SEGV_ACCERR)</pre></div>
+<p>mmap은 주소만 예약하고, <b>처음 만지는 순간</b> 페이지마다 폴트가 한 번씩 나며 실제 RAM이 붙었다. 두 번째에는 0번이다. 권한을 읽기 전용으로 바꾸자 읽기는 되고 쓰기만 막혔다.</p>
+<h3>RELRO</h3>
+<p><b>RELRO</b>(Relocation Read-Only)는 라이브러리 함수 주소를 적어 둔 표(GOT) 등을 주소 연결이 끝난 뒤 읽기 전용으로 잠그는 보호다. strace 끝부분의 <code>mprotect(…, 4096, PROT_READ)</code>가 바로 그 순간이다. 표를 다른 주소로 바꿔치기하는 공격을 막는다.</p>
+<ul><li>Partial RELRO: 일부만 잠그고, 함수 주소는 처음 부를 때 채운다(lazy binding).</li><li>Full RELRO: 시작할 때 모두 채우고 전부 잠근다. <code>readelf -d</code>에 <code>BIND_NOW</code>, <code>readelf -l</code>에 <code>GNU_RELRO</code>가 함께 보인다. 시험한 예제가 이 상태였다.</li></ul>
+<h3>검증·더블체크 방법</h3>
+<ul><li><code>ldd</code>는 신뢰할 수 없는 파일에 쓰지 않는다. 상황에 따라 파일의 코드가 실행될 수 있다. <code>readelf -d</code>로 NEEDED를 본다.</li><li>strace 줄 수와 순서는 배포판, glibc 버전, 컴파일 옵션마다 다르다. 외우지 말고 역할로 읽는다.</li></ul>
+<h3>연결</h3>
+<p>MMU는 주소를 받아 어느 장치로 보낼지 정하는 AXI 인터커넥트의 주소 디코더에 "권한 검사"를 더한 회로다. TLB는 최근 변환 결과를 담는 작은 고속 메모리(CAM)로, BRAM 앞에 둔 캐시와 같은 역할이다. <code>/etc/ld.so.cache</code>도 매번 뒤지지 않으려고 만든 색인이라는 점에서 같은 발상이다.</p></article>
+
+<article class="card study-entry" id="re-8" data-tags="objdump GDB 스택 어셈블리 PLT"><h2>R8 | 역어셈블과 GDB: main 함수 한 줄씩 읽기</h2><div class="tagrow"><button type="button" class="keyword" data-key="objdump">#objdump</button><button type="button" class="keyword" data-key="GDB">#GDB</button><button type="button" class="keyword" data-key="스택">#스택</button><button type="button" class="keyword" data-key="어셈블리">#어셈블리</button><button type="button" class="keyword" data-key="PLT">#PLT</button></div>
+<h3>학습 목적</h3>
+<p>암호를 비교하는 작은 C 프로그램의 기계어를 처음부터 끝까지 읽는다. 스택, 문자열 저장, 라이브러리 호출을 실제 바이트로 확인한다.</p>
+<div class="info-box">강의에서 본 HappyCracking 바이너리와 화면은 확보하지 못했다. 아래는 같은 문자열로 <b>새로 만든 설명용 예제</b>이며, 주소와 명령어 순서는 강의 화면과 다를 수 있다.</div>
+<h3>C 소스 핵심</h3>
+<div class="annot"><div class="src"><b>[1] </b>char secret[] = "HappyCracking";</div><div class="explain"><b>[1] </b>14바이트 지역 배열(글자 13개 + 끝의 0). 스택에 복사된다.</div>
+<div class="src"><b>[2] </b>char input[32];
+scanf("%31s", input);</div><div class="explain"><b>[2] </b>입력 공간 32바이트. <code>%31s</code>로 최대 31글자만 받아 끝의 0 자리를 남긴다. 그냥 <code>%s</code>면 긴 입력이 스택을 넘친다.</div>
+<div class="src"><b>[3] </b>if (strcmp(input, secret) == 0)
+    puts("Correct!");
+else
+    puts("Wrong!");</div><div class="explain"><b>[3] </b><code>strcmp</code>는 같으면 0, 다르면 0이 아닌 값을 돌려준다. <b>같을 때 0</b>이라는 점이 헷갈리기 쉽다.</div>
+</div>
+<p>직접 해 보려면 아래를 <code>crackme.c</code>로 저장하고 컴파일한다. <code>-O0</code>은 최적화 끄기(소스와 비슷한 순서 유지), <code>-fcf-protection=full</code>은 endbr64 넣기, <code>-fstack-protector-strong</code>은 카나리 넣기, <code>-o</code>는 출력 이름이다. gcc 버전이 다르면 주소와 배치가 달라질 수 있다.</p>
+<details class="qa"><summary>전체 소스와 컴파일 명령 보기</summary><pre class="term">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char secret[] = "HappyCracking";
+    char input[32];
+
+    printf("password: ");
+    if (scanf("%31s", input) != 1) return 1;
+    if (strcmp(input, secret) == 0)
+        puts("Correct!");
+    else
+        puts("Wrong!");
+    return 0;
+}
+
+$ gcc -O0 -fcf-protection=full -fstack-protector-strong -o crackme crackme.c
+$ ./crackme</pre></details>
+<h3>두 가지 도구</h3>
+<div class="annot"><div class="src"><b>[1] </b>objdump -d crackme</div><div class="explain"><b>[1] </b>파일을 실행하지 않고 역어셈블. <code>주소: 기계어 바이트  어셈블리</code> 세 칸으로 나온다.</div>
+<div class="src"><b>[2] </b>gdb crackme
+(gdb) disassemble main</div><div class="explain"><b>[2] </b>GDB는 디버거. <code>disassemble main</code>은 그 함수만 보여 준다. 아직 <code>run</code>하지 않았다면 정적 분석이다. <code>/r</code>을 붙이면 바이트도, <code>set disassembly-flavor intel</code>이면 Intel 문법.</div>
+<div class="src"><b>[3] </b>(gdb) break *main+133
+(gdb) run
+(gdb) p $eax
+(gdb) stepi</div><div class="explain"><b>[3] </b><code>break *주소</code>는 그 명령어 직전에 정지. <code>p</code>(print)는 값 출력, <code>stepi</code>는 기계어 한 개만 실행. <code>x/14xb 주소</code>는 메모리를 1바이트(b)씩 16진수(x)로 14개 보기.</div>
+</div>
+<h3>함수 시작: 스택 프레임</h3>
+<div class="annot"><div class="src"><b>[1] </b>11c9: f3 0f 1e fa   endbr64</div><div class="explain"><b>[1] </b>간접 점프가 도착해도 되는 자리라는 표시(Intel CET). 지원하지 않는 CPU에서는 아무 일도 하지 않는다.</div>
+<div class="src"><b>[2] </b>11cd: 55            push %rbp</div><div class="explain"><b>[2] </b>부른 함수의 RBP를 스택에 저장. RSP가 8 줄고 그 자리에 값이 들어간다.</div>
+<div class="src"><b>[3] </b>11ce: 48 89 e5      mov %rsp,%rbp</div><div class="explain"><b>[3] </b>지금 스택 꼭대기를 이 함수의 기준점으로 삼는다. 이제 지역변수는 "RBP에서 얼마 아래"로 찾는다.</div>
+<div class="src"><b>[4] </b>11d1: 48 83 ec 40   sub $0x40,%rsp</div><div class="explain"><b>[4] </b>RSP를 64 내려 지역변수 공간 64바이트를 확보. 스택은 <b>낮은 주소 쪽으로</b> 자란다. 기계어 끝의 <code>40</code>이 바로 64다.</div>
+</div>
+<figure class="fig"><div class="layers"><div class="ly b"><span class="ad">+0x08</span><span>돌아갈 주소 (<code>call</code>이 넣음)</span></div><div class="ly "><span class="ad">RBP → 0x00</span><span>이전 RBP</span></div><div class="ly a"><span class="ad">−0x08</span><span><b>Stack Canary</b> 8바이트</span></div><div class="ly "><span class="ad">−0x10</span><span>빈칸(정렬용) 8바이트</span></div><div class="ly c"><span class="ad">−0x30 ~ −0x11</span><span><code>input[32]</code> · 입력은 아래에서 <b>위로</b> 채워짐</span></div><div class="ly c"><span class="ad">−0x3e ~ −0x31</span><span><code>secret[14]</code> = HappyCracking + 0</span></div><div class="ly "><span class="ad">RSP → −0x40</span><span>빈칸 2바이트</span></div></div><figcaption>예제의 실제 스택 배치. 위쪽이 높은 주소다. 입력이 32바이트를 넘으면 위로 넘쳐 돌아갈 주소보다 카나리를 먼저 망가뜨린다.</figcaption></figure>
+<h3>Stack Canary와 FS:0x28</h3>
+<div class="annot"><div class="src"><b>[1] </b>mov %fs:0x28,%rax
+mov %rax,-0x8(%rbp)</div><div class="explain"><b>[1] </b>시작할 때 비밀 난수를 꺼내 돌아갈 주소 앞에 둔다. FS는 스레드 전용 공간을 가리키고(R7의 arch_prctl), 그 0x28번째에 원본이 있다.</div>
+<div class="src"><b>[2] </b>mov -0x8(%rbp),%rdx
+sub %fs:0x28,%rdx
+je 128b
+call __stack_chk_fail</div><div class="explain"><b>[2] </b>끝날 때 원본을 뺀다. 0이면 그대로이므로 정상 종료, 아니면 누군가 덮어쓴 것이므로 즉시 중단한다. 탄광의 카나리아에서 따온 이름이다.</div>
+</div>
+<p><span class="ev ev-real">실측</span> 두 번 실행한 카나리 값은 <code>0x3e4433f1d4a50a00</code>과 <code>0x47b24c5213a7ce00</code>이었다. 실행마다 바뀌고 맨 아래 바이트는 항상 00이다. 문자열 함수가 0에서 멈추므로 값이 새거나 문자열 복사로 똑같이 써 넣기 어렵게 만든다.</p>
+<p>카나리는 넘침을 <b>막지</b> 않고 돌아가기 전에 <b>발견</b>한다. 순서대로 넘치지 않는 덮어쓰기는 잡지 못한다.</p>
+<h3>기계어 속 문자열 복원: HappyCracking</h3>
+<div class="termwrap"><span class="ev ev-real">실측</span> <pre class="term">11e4: 48 b8 48 61 70 70 79 43 72 61   movabs $0x6172437970706148,%rax
+11ee: 48 89 45 c2                     mov    %rax,-0x3e(%rbp)
+11f2: 48 b8 72 61 63 6b 69 6e 67 00   movabs $0x676e696b636172,%rax
+11fc: 48 89 45 c8                     mov    %rax,-0x38(%rbp)</pre></div>
+<ol><li><code>movabs</code>는 8바이트 숫자를 레지스터에 통째로 넣는다. <code>48 b8</code> 뒤의 8바이트가 그 숫자다.</li><li>어셈블리 숫자 <code>0x6172437970706148</code>을 2글자씩 끊어 <b>뒤에서부터</b> 읽는다: 48 61 70 70 79 43 72 61 → <code>HappyCra</code>. 기계어 바이트는 이미 메모리 순서라 앞에서부터 읽으면 된다.</li><li>둘째 숫자도 같은 방법: 72 61 63 6b 69 6e 67 00 → <code>racking</code> + 0.</li><li>저장 위치 차이는 0x3e − 0x38 = 6. 첫 조각은 0~7번째, 둘째 조각은 6~13번째에 쓰인다. 6·7번째 글자 <code>ra</code>가 <b>겹친다</b>.</li><li><code>HappyCra</code> + <code>racking</code>에서 겹친 <code>ra</code>를 한 번만 세면 <b>HappyCracking</b>. 8+8−2 = 14바이트로 배열 크기와 맞는다.</li></ol>
+<p>두 조각을 그냥 이어 붙이면 <code>HappyCraracking</code>이라는 틀린 답이 나온다. 반드시 <b>저장 주소까지</b> 봐야 한다. GDB로 메모리를 직접 본 결과도 <code>48 61 70 70 79 43 72 61 63 6b 69 6e 67 00</code>으로 일치했다. → <b>PASS</b></p>
+<h3>자주 나오는 명령어</h3>
+<div class="tw"><table><thead><tr><th>명령어</th><th>하는 일</th><th>주의</th></tr></thead><tbody><tr><td><code>push X</code> / <code>pop X</code></td><td>RSP −8 후 저장 / 꺼낸 뒤 RSP +8</td><td></td></tr><tr><td><code>mov</code></td><td>복사 (이동이 아니라 원본이 남음)</td><td>괄호가 있으면 메모리</td></tr><tr><td><code>movabs</code></td><td>8바이트 숫자 또는 절대 주소</td><td></td></tr><tr><td><code>lea</code></td><td>주소 계산만, 메모리를 읽지 않음</td><td>덧셈·곱셈 용도로도 쓰임</td></tr><tr><td><code>call X</code></td><td>다음 명령어 주소를 push하고 X로 이동</td><td>돌아올 자리를 남긴다</td></tr><tr><td><code>ret</code></td><td>스택에서 주소를 꺼내 RIP에 넣음</td><td>그 주소가 바뀌면 흐름이 바뀜</td></tr><tr><td><code>leave</code></td><td><code>mov %rbp,%rsp</code> + <code>pop %rbp</code></td><td>프레임 정리</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>레지스터</th><th>역할</th></tr></thead><tbody><tr><td><code>RIP</code></td><td>다음에 실행할 명령어 주소</td></tr><tr><td><code>RSP</code></td><td>스택 꼭대기</td></tr><tr><td><code>RBP</code></td><td>현재 함수의 기준점. 최적화하면 일반 레지스터로 쓰이기도 한다</td></tr></tbody></table></div>
+<h3>데이터 크기</h3>
+<div class="tw"><table><thead><tr><th>명령어</th><th>크기</th><th>C 타입 예</th><th>레지스터</th></tr></thead><tbody><tr><td><code>movb</code></td><td>1바이트 (byte)</td><td><code>char</code></td><td><code>al</code></td></tr><tr><td><code>movw</code></td><td>2바이트 (word)</td><td><code>short</code></td><td><code>ax</code></td></tr><tr><td><code>movl</code></td><td>4바이트 (long)</td><td><code>int</code></td><td><code>eax</code></td></tr><tr><td><code>movq</code></td><td>8바이트 (quad)</td><td><code>long</code>, 포인터</td><td><code>rax</code></td></tr></tbody></table></div>
+<p>여기서 word가 2바이트인 것은 16비트 시절의 이름이 남아서다. <code>eax</code>에 쓰면 <code>rax</code>의 위쪽 32비트는 자동으로 0이 되지만, <code>al</code>이나 <code>ax</code>에 쓰면 나머지는 그대로 남는다.</p>
+<h3>printf, scanf, strcmp 호출과 PLT</h3>
+<div class="annot"><div class="src"><b>[1] </b>lea 0xdfd(%rip),%rax
+mov %rax,%rdi
+mov $0x0,%eax
+call 10b0 &lt;printf@plt&gt;</div><div class="explain"><b>[1] </b>첫 인자 RDI에 문자열 주소. <code>eax</code>=0은 "실수(벡터) 인자 0개"라는 약속으로, printf처럼 인자 수가 변하는 함수에 필요하다.</div>
+<div class="src"><b>[2] </b>lea -0x30(%rbp),%rax
+mov %rax,%rsi
+…
+call 10d0 &lt;__isoc99_scanf@plt&gt;</div><div class="explain"><b>[2] </b>둘째 인자 RSI에 <code>input</code>의 <b>주소</b>. scanf가 그 자리에 써야 하므로 주소를 준다. 이름의 <code>isoc99</code>는 C99 규격판이라는 표시.</div>
+<div class="src"><b>[3] </b>call 10c0 &lt;strcmp@plt&gt;</div><div class="explain"><b>[3] </b>RDI=input, RSI=secret. 결과는 EAX로 온다. 기계어 <code>e8 72 fe ff ff</code>의 뒤 4바이트는 −0x18E이고, 다음 주소 0x124E − 0x18E = 0x10C0이 맞는다.</div>
+<div class="src"><b>[4] </b>10c4: jmp *0x2efe(%rip)   # 3fc8 &lt;strcmp&gt;</div><div class="explain"><b>[4] </b><b>PLT</b>(Procedure Linkage Table)의 짧은 중계 코드. 표(<b>GOT</b>) 0x3FC8 칸에 적힌 실제 주소로 뛴다. 라이브러리 위치가 매번 달라도 실행 파일의 코드는 고칠 필요가 없다.</div>
+</div>
+<h3>연결</h3>
+<p>PLT/GOT는 고정된 포트 이름 뒤에서 실제 연결 대상을 고르는 주소 레지스터와 같다. 스택은 쓰기 포인터가 하나인 LIFO 메모리이고, RSP가 그 포인터다.</p></article>
+
+<article class="card study-entry" id="re-9" data-tags="조건분기 플래그 ALU GDB FPGA"><h2>R9 | if문의 정체: CMP, TEST, 플래그, 조건 점프</h2><div class="tagrow"><button type="button" class="keyword" data-key="조건분기">#조건분기</button><button type="button" class="keyword" data-key="플래그">#플래그</button><button type="button" class="keyword" data-key="ALU">#ALU</button><button type="button" class="keyword" data-key="GDB">#GDB</button><button type="button" class="keyword" data-key="FPGA">#FPGA</button></div>
+<h3>학습 목적</h3>
+<p>C의 <code>if</code>가 CPU 안에서 "빼 보고, 0인지 적어 두고, 다음 주소를 고르는" 세 동작이 됨을 이해한다.</p>
+<h3>CMP와 TEST</h3>
+<div class="tw"><table><thead><tr><th>명령어</th><th>ALU가 하는 일</th><th>버리는 것</th><th>주 용도</th></tr></thead><tbody><tr><td><code>cmp B, A</code> (AT&amp;T)</td><td>A − B</td><td>뺄셈 결과</td><td>두 값의 크기 비교</td></tr><tr><td><code>test B, A</code></td><td>A AND B</td><td>AND 결과</td><td>0인지, 특정 비트가 켜졌는지</td></tr></tbody></table></div>
+<p>둘 다 결과값은 버리고 <b>상태 플래그만</b> 남긴다. <code>test %eax,%eax</code>는 자기 자신과 AND하므로 결과가 자기 자신이고, 따라서 "eax가 0인가?"를 묻는 가장 짧은 방법이다. 기계어로 <code>85 c0</code> 두 바이트다.</p>
+<div class="tw"><table><thead><tr><th>플래그</th><th>1이 되는 때</th></tr></thead><tbody><tr><td>ZF (Zero)</td><td>결과가 0</td></tr><tr><td>SF (Sign)</td><td>결과의 최상위 비트가 1(음수)</td></tr><tr><td>CF (Carry)</td><td>부호 없는 계산에서 자리올림·빌림</td></tr><tr><td>OF (Overflow)</td><td>부호 있는 계산의 범위를 넘음</td></tr></tbody></table></div>
+<h3>CPU 내부에서 JE가 하는 일</h3>
+<figure class="fig"><svg viewBox="0 0 340 330" role="img" aria-label="조건 분기 회로: 뺄셈 결과가 ZF를 만들고 ZF가 다음 RIP를 고르는 MUX를 제어한다" style="width:100%;max-width:440px;height:auto;display:block;margin:auto" font-family="inherit" font-size="13">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6b7280"/></marker></defs>
+<g fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ar)"><path d="M90 42V72"/><path d="M250 42V72"/><path d="M170 116V142"/><path d="M170 178V214"/><path d="M60 236H112"/><path d="M280 236H228"/><path d="M170 260V288"/></g>
+<g fill="#fff" stroke="#c0392b" stroke-width="1.5"><rect x="30" y="10" width="120" height="32" rx="6"/><rect x="190" y="10" width="120" height="32" rx="6"/><rect x="50" y="74" width="240" height="42" rx="6"/><rect x="100" y="144" width="140" height="34" rx="6"/><path d="M112 216H228L212 260H128Z"/><rect x="90" y="290" width="160" height="32" rx="6"/></g>
+<g text-anchor="middle" fill="#1c2431"><text x="90" y="31">값 A</text><text x="250" y="31">값 B</text><text x="170" y="92">ALU: A − B (CMP)</text><text x="170" y="109">또는 A AND B (TEST)</text><text x="170" y="166">결과가 0이면 ZF = 1</text><text x="170" y="243">MUX (JE)</text><text x="36" y="222">다음 줄</text><text x="36" y="254">ZF=0</text><text x="304" y="222">목적지</text><text x="304" y="254">ZF=1</text><text x="170" y="311">새 RIP</text></g></svg><figcaption>JE의 개념도. 실제 CPU는 분기 예측으로 미리 진행하지만, 최종 결과는 이 그림과 같다.</figcaption></figure>
+<p><b>JE</b>(Jump if Equal)는 스스로 비교하지 않는다. <b>앞 명령어가 남긴 ZF만</b> 본다. ZF가 1이면 RIP에 목적지를 넣고, 0이면 RIP는 바로 다음 명령어를 가리킨다.</p>
+<h3>점프 명령어</h3>
+<div class="tw"><table><thead><tr><th>명령어</th><th>뜻</th><th>조건</th><th>기계어(짧은 형태)</th></tr></thead><tbody><tr><td><code>jmp</code></td><td>무조건</td><td>없음</td><td><code>eb</code></td></tr><tr><td><code>je</code> = <code>jz</code></td><td>같으면 = 0이면</td><td>ZF=1</td><td><code>74</code></td></tr><tr><td><code>jne</code> = <code>jnz</code></td><td>다르면 = 0이 아니면</td><td>ZF=0</td><td><code>75</code></td></tr><tr><td><code>jg</code></td><td>크면 (부호 있음)</td><td>ZF=0 그리고 SF=OF</td><td><code>7f</code></td></tr><tr><td><code>jl</code></td><td>작으면 (부호 있음)</td><td>SF≠OF</td><td><code>7c</code></td></tr></tbody></table></div>
+<p><b>JE와 JZ는 같은 기계어 <code>74</code>다.</b> A와 B가 같다 ⇔ A−B가 0이다 ⇔ ZF=1이기 때문이다. 사람이 읽기 좋게 이름만 둘이다. 직접 <code>je</code>와 <code>jz</code>를 어셈블해 되돌려 보니 둘 다 <code>74 … je</code>로 나왔다. 부호 없는 비교는 <code>ja</code>(above), <code>jb</code>(below)를 쓴다.</p>
+<p>AT&amp;T 문법 주의: <code>cmp %rbx,%rax</code> 다음의 <code>jg</code>는 "rax &gt; rbx이면"이다. 오른쪽 값이 기준이다.</p>
+<h3>C, 어셈블리, 기계어 대응</h3>
+<div class="tw"><table><thead><tr><th>C</th><th>주소</th><th>기계어</th><th>어셈블리</th></tr></thead><tbody><tr><td><code>strcmp(input, secret)</code></td><td>1249</td><td><code>e8 72 fe ff ff</code></td><td><code>call strcmp@plt</code></td></tr><tr><td><code>== 0</code></td><td>124e</td><td><code>85 c0</code></td><td><code>test %eax,%eax</code></td></tr><tr><td><code>if (…)</code></td><td>1250</td><td><code>75 11</code></td><td><code>jne 1263</code></td></tr><tr><td><code>puts("Correct!")</code></td><td>125c</td><td><code>e8 2f fe ff ff</code></td><td><code>call puts@plt</code></td></tr><tr><td>if 블록의 끝</td><td>1261</td><td><code>eb 0f</code></td><td><code>jmp 1272</code></td></tr><tr><td><code>else puts("Wrong!")</code></td><td>126d</td><td><code>e8 1e fe ff ff</code></td><td><code>call puts@plt</code></td></tr></tbody></table></div>
+<p>C는 "같으면 실행"인데 어셈블리는 "<b>다르면 건너뛰기</b>(jne)"로 뒤집혀 있다. 컴파일러가 if 블록을 바로 아래에 두기 위해서다. 목적지 계산: 다음 주소 0x1252 + 0x11 = <b>0x1263</b>.</p>
+<h3>GDB로 플래그가 바뀌는 순간 확인</h3>
+<div class="tw"><table><thead><tr><th>입력</th><th>strcmp 결과(EAX)</th><th>TEST 후 플래그</th><th>다음 주소</th><th>출력</th></tr></thead><tbody><tr><td><code>wrong</code></td><td>47</td><td><code>[ IF ]</code> (ZF=0)</td><td>0x…5263</td><td>Wrong!</td></tr><tr><td><code>HappyCracking</code></td><td>0</td><td><code>[ PF ZF IF ]</code> (ZF=1)</td><td>0x…5252</td><td>Correct!</td></tr></tbody></table></div>
+<p>47은 첫 글자 차이 w(119) − H(72)다. C 표준은 양수·0·음수만 약속하므로 정확한 숫자에 의존하면 안 된다. 다른 구현에서는 1이 나올 수도 있다.</p>
+<p>합격 기준: 입력에 따라 ZF와 다음 RIP가 예측대로 갈리고 출력도 일치 → <b>PASS</b>.</p>
+<h3>FPGA·디지털 회로와의 연결</h3>
+<div class="annot"><div class="src"><b>[1] </b>assign diff = a - b;</div><div class="explain"><b>[1] </b>ALU의 뺄셈기.</div>
+<div class="src"><b>[2] </b>assign zf = ~|diff;</div><div class="explain"><b>[2] </b>모든 비트를 NOR. 모두 0일 때만 1이 되는 Zero Flag 회로 그 자체다. 실제 CPU는 이 값을 클록에 맞춰 플래그 레지스터에 저장한다.</div>
+<div class="src"><b>[3] </b>assign pc_next = (is_je &amp; zf) ? target : pc + len;</div><div class="explain"><b>[3] </b>2입력 MUX. 분기란 <b>다음 주소를 고르는 MUX</b>다. x86은 명령어 길이가 제각각이라 고정값 4가 아니라 <code>len</code>을 더한다.</div>
+</div>
+<p>위 Verilog는 원리를 보여 주는 설명용이며 합성·시뮬레이션하지 않았다. 신경망의 임계값 비교(FINN의 MultiThreshold)도 "빼고 부호를 본다"는 같은 회로다.</p></article>
+
+<article class="card study-entry" id="re-10" data-tags="악성코드 역컴파일 정적분석 방어"><h2>R10 | 악성코드 기초: 언어가 아니라 목적의 문제</h2><div class="tagrow"><button type="button" class="keyword" data-key="악성코드">#악성코드</button><button type="button" class="keyword" data-key="역컴파일">#역컴파일</button><button type="button" class="keyword" data-key="정적분석">#정적분석</button><button type="button" class="keyword" data-key="방어">#방어</button></div>
+<h3>학습 목적</h3>
+<p>악성코드가 특별한 언어나 특별한 명령어로 만들어진다는 오해를 바로잡고, 왜 어셈블리를 배우는지 정리한다.</p>
+<h3>작성 언어</h3>
+<p>악성코드가 꼭 어셈블리어로 만들어지는 것은 아니다. C와 C++이 많고 Rust, Go, Python, 스크립트 언어도 쓰인다. <b>분석하는 사람이</b> 어셈블리를 읽는 이유는, 원본 소스 없이 남는 것이 기계어이기 때문이다.</p>
+<div class="tw"><table><thead><tr><th>언어</th><th>남는 형태</th><th>분석에서 만나는 특징</th></tr></thead><tbody><tr><td>C / C++</td><td>기계어</td><td>함수 구조가 비교적 단순. C++은 가상 함수 표가 등장</td></tr><tr><td>Rust</td><td>기계어</td><td>표준 라이브러리가 함께 들어가 크기가 크고 함수가 많음</td></tr><tr><td>Go</td><td>기계어</td><td>실행기(runtime)가 포함돼 크지만 함수 이름 정보가 남는 경우가 많음</td></tr><tr><td>Python</td><td>바이트코드 + 실행기로 묶음</td><td>기계어보다 묶음을 풀어 바이트코드를 보는 것이 먼저</td></tr></tbody></table></div>
+<h3>정상 프로그램과 같은 기능을 쓴다</h3>
+<div class="tw"><table><thead><tr><th>운영체제 기능</th><th>정상 용도</th><th>악용될 때 의심할 맥락</th></tr></thead><tbody><tr><td>파일 읽기·쓰기</td><td>문서 저장, 백업</td><td>짧은 시간에 수많은 파일을 바꿈</td></tr><tr><td>네트워크 연결</td><td>업데이트, 메신저</td><td>알 수 없는 곳에 주기적으로 접속</td></tr><tr><td>자동 시작 등록</td><td>백신, 클라우드 동기화</td><td>사용자 모르게 등록, 이름 위장</td></tr><tr><td>메모리 권한 변경</td><td>JIT 컴파일러(브라우저)</td><td>받은 데이터를 풀어 실행 가능으로 바꿈</td></tr><tr><td>프로세스 추적</td><td>디버거, strace</td><td>다른 프로그램을 몰래 들여다봄</td></tr></tbody></table></div>
+<p>그래서 함수 하나, 시스템 콜 하나로 악성 여부를 판정할 수 없다. <b>순서, 대상, 빈도, 사용자의 동의</b>를 함께 본다.</p>
+<h3>역어셈블과 역컴파일이 필요한 이유</h3>
+<figure class="fig"><div class="flow"><div class="node">해시·<code>file</code>·<code>strings</code></div><span class="arr" aria-hidden="true">→</span><div class="node">헤더·라이브러리 목록</div><span class="arr" aria-hidden="true">→</span><div class="node">역컴파일로 큰 흐름 보기</div><span class="arr" aria-hidden="true">→</span><div class="node">중요한 곳은 역어셈블로 확인</div><span class="arr" aria-hidden="true">→</span><div class="node">격리 환경에서 동적 분석</div><span class="arr" aria-hidden="true">→</span><div class="node">탐지 규칙·보고서</div></div><figcaption>싸고 안전한 단계부터 진행한다.</figcaption></figure>
+<ul><li><b>역컴파일</b>은 빠르게 전체를 이해하는 데 좋지만 추정이라 틀릴 수 있다.</li><li><b>역어셈블</b>은 느리지만 CPU가 실제로 실행할 명령이다. 의견이 갈리면 이쪽이 근거다.</li><li>동적 분석은 실행된 경로만 보여 주므로 "이 날짜에만 작동" 같은 조건은 코드에서 찾아야 한다.</li></ul>
+<div class="warn-box">이 교재의 예제는 모두 직접 만든 무해한 프로그램이다. 실제 악성 표본은 사용하지 않았다. 표본을 다루는 실습은 규약 제6장·제32장에 따라 격리 환경과 소장님의 당일 승인이 필요하다.</div>
+<h3>연결</h3>
+<p>해시 목록은 "아는 불량품 번호표", 행위 탐지는 "동작 중 이상 검출"이다. 회로 검사에서 외관 검사와 기능 시험을 함께 하는 이유와 같다.</p></article>
+
+<article class="card study-entry" id="re-qa" data-tags="질문 개념이해"><h2>Q&amp;A | 소장님이 물어본 10가지</h2><div class="tagrow"><button type="button" class="keyword" data-key="질문">#질문</button><button type="button" class="keyword" data-key="개념이해">#개념이해</button></div>
+<p>질문을 누르면 답이 열린다. 질문은 학습 지시서에 적힌 그대로이고, 답은 이 교재를 쓰면서 새로 정리했다.</p>
+<details class="qa"><summary>Printable Character를 왜 식별하는가?</summary><p><b>사람이 남긴 흔적을 가장 싸게 찾기 위해서다.</b> 무작위 바이트가 연속으로 화면에 보이는 문자일 확률은 길이가 늘수록 급격히 낮아진다. 그래서 길게 이어진 문자는 메시지, 주소, 함수 이름일 가능성이 크다. 단, 암호화하거나 쪼갠 문자열은 놓친다. → R3</p></details>
+<details class="qa"><summary>실행하지 않고 바이너리 파일을 어떻게 열어보는가?</summary><p><b>실행과 읽기는 다른 동작이다.</b> 실행은 커널에게 "이 파일을 프로그램으로 올려 줘"라고 하는 것이고, <code>xxd</code>나 <code>readelf</code>는 사진 파일을 열듯 바이트를 데이터로 읽기만 한다. 파일 속 명령어는 CPU에 전달되지 않는다. 다만 분석 도구 자체에 결함이 있을 수 있으니 의심 파일은 읽을 때도 격리 환경이 안전하다. → R1</p></details>
+<details class="qa"><summary>SHA-256 해시값이란 무엇인가?</summary><p><b>파일 전체를 256비트(16진수 64글자)로 줄인 지문이다.</b> 같은 파일이면 항상 같고, 1비트만 바뀌어도 완전히 달라진다. 되돌릴 수 없으므로 암호화가 아니며, 같다고 해서 안전하다는 뜻도 아니다. → R4</p></details>
+<details class="qa"><summary>정상 파일의 해시값을 맞추는 악성코드도 존재하는가?</summary><p><b>이미 있는 정상 파일의 SHA-256을 맞춘 사례는 알려져 있지 않다.</b> 그것은 제2역상 공격이고, MD5에서도 실용적인 방법이 알려져 있지 않다. Flame이 한 것은 다르다. 해시가 같은 <b>두 인증서를 처음부터 함께 설계</b>한 충돌 공격이었다. 현실에서는 해시를 맞추기보다 해시 목록 자체를 바꾸거나 서명 키를 훔치거나 배포 과정을 오염시키는 쪽이 더 쉽다. → R4</p></details>
+<details class="qa"><summary>strace는 Wireshark처럼 무거운가?</summary><p><b>무거운 이유가 다르다.</b> Wireshark는 패킷 양이 많을 때 저장과 분석이 부담이고 대상 프로그램을 멈추지 않는다. strace는 시스템 콜마다 대상을 멈춘다. 그래서 시스템 콜이 많은 프로그램은 크게 느려지고, 계산만 하는 프로그램은 별 차이가 없다. 극단 시험에서는 약 600배였다. <code>-e trace=</code>로 표시를 줄여도 기본 방식에서는 멈추는 비용이 남고, <code>--seccomp-bpf</code>(<code>-f</code>와 함께)를 쓰면 관심 없는 호출은 멈추지 않게 할 수 있다. → R6</p></details>
+<details class="qa"><summary>동적 라이브러리가 없어서 캐시 파일을 여는 것인가?</summary><p><b>아니다. 있는 곳을 빨리 찾으려고 여는 것이다.</b> <code>/etc/ld.so.cache</code>는 라이브러리 이름과 경로를 적은 색인이다. 라이브러리가 멀쩡히 있어도 매번 연다. 정말 없으면 <code>cannot open shared object file</code> 오류가 나고 시작하지 못한다. 헷갈리는 원인은 바로 앞의 <code>ld.so.preload … ENOENT</code>인데, 이것은 "추가로 끼워 넣을 목록이 없다"는 정상 표시다. → R7</p></details>
+<details class="qa"><summary>동적 분석 도구가 메모리 보호 조치를 수행하는 것인가?</summary><p><b>아니다. strace는 보여 줄 뿐이다.</b> <code>mprotect</code>를 부른 것은 대상 프로그램 안에서 도는 동적 링커이고, 권한을 실제로 바꾸는 것은 커널, 지키게 하는 것은 CPU의 MMU다. strace 없이 실행해도 똑같이 일어난다. → R7</p></details>
+<details class="qa"><summary>어셈블리어를 만들어 내는데 왜 Disassembly라고 부르는가?</summary><p><b>이름은 결과물이 아니라 방향을 가리킨다.</b> Assemble은 "조립하다"이고, 어셈블리어를 기계어로 조립하는 일이다. 그 반대로 기계어를 분해해 어셈블리어로 되돌리므로 dis-(반대로)를 붙인다. 완성된 조립품을 분해하면 부품이 나오는 것과 같다. → R5</p></details>
+<details class="qa"><summary>바이러스도 일반적인 C언어로 작성할 수 있는가?</summary><p><b>그렇다.</b> 악성 여부는 언어가 아니라 목적과 동의 여부로 정해진다. C, C++, Rust, Go, Python 모두 쓰인다. 분석할 때 어셈블리가 나오는 이유는 소스 없이 기계어만 남기 때문이다. → R10</p></details>
+<details class="qa"><summary>JE 명령어는 무엇이며 CPU 내부에서는 어떻게 작동하는가?</summary><p><b>앞 비교에서 같았으면(ZF=1) 지정한 주소로 건너뛰라는 명령이다.</b> ① CMP나 TEST가 ALU로 계산하고 ② 결과가 0이면 ZF를 1로 적어 두고 ③ JE가 ZF를 보고 다음 RIP를 고른다. 회로로 보면 비교기, 플립플롭, MUX다. 실제 CPU는 기다리지 않으려고 방향을 예측해 먼저 실행하고, 틀리면 버리고 다시 한다. → R9</p></details></article>
+
+<article class="card study-entry" id="re-quiz" data-tags="복습 문제"><h2>복습 문제 12개와 해설</h2><div class="tagrow"><button type="button" class="keyword" data-key="복습">#복습</button><button type="button" class="keyword" data-key="문제">#문제</button></div>
+<p>먼저 풀고 눌러서 확인한다. 계산기와 교재를 봐도 된다.</p>
+<details class="qa"><summary>1. 바이트 <code>00 10 40 00 00 00 00 00</code>을 64비트 리틀 엔디언 주소로 읽으면?</summary><p>뒤에서부터 읽어 <b>0x401000</b>.</p></details>
+<details class="qa"><summary>2. <code>grep -abo</code>가 4096을 알려 줬다. <code>xxd -s</code>에 넣을 16진수는?</summary><p>4096 = 16³ = <b>0x1000</b>. <code>xxd -s 0x1000</code>. (<code>xxd -s 4096</code>도 된다.)</p></details>
+<details class="qa"><summary>3. <code>dd bs=512 skip=2 count=4</code>는 어디부터 몇 바이트를 꺼내는가?</summary><p>오프셋 <b>1024부터 2048바이트</b>. skip과 count는 바이트가 아니라 블록 수다.</p></details>
+<details class="qa"><summary>4. Section Header를 지웠는데 프로그램이 실행된다. 왜인가?</summary><p>커널은 <b>Program Header</b>만 보고 메모리에 올린다. Section Header는 링커와 분석 도구용이다.</p></details>
+<details class="qa"><summary>5. 두 파일의 MD5가 같다. 같은 파일이라고 확신할 수 있는가?</summary><p><b>없다.</b> 누군가 일부러 만든 충돌일 수 있다. SHA-256으로 비교하거나 <code>cmp</code>로 바이트를 직접 비교한다.</p></details>
+<details class="qa"><summary>6. <code>len = . - msg</code>를 다른 문자열을 하나 더 선언한 뒤에 쓰면?</summary><p>두 문자열 길이의 <b>합</b>이 되어 write가 둘 다 출력한다.</p></details>
+<details class="qa"><summary>7. <code>write</code>가 12를 돌려줬다. 16바이트를 부탁했다면 무슨 뜻인가?</summary><p><b>12바이트만 썼다</b>는 뜻이며 오류가 아니다. 파이프나 소켓에서 생길 수 있고, 제대로 된 프로그램은 나머지 4바이트를 다시 쓴다.</p></details>
+<details class="qa"><summary>8. 100MiB를 mmap했는데 실제 RAM 사용량이 거의 늘지 않았다. 왜인가?</summary><p>주소만 예약했기 때문이다. <b>처음 접근할 때</b> 페이지 폴트가 나며 4KiB씩 RAM이 붙는다.</p></details>
+<details class="qa"><summary>9. 주소 0x100에 <code>movl $0x44434241</code>로, 0x103에 <code>movl $0x48474644</code>로 4바이트씩 저장한다. 완성된 문자열은?</summary><p>첫 조각은 41 42 43 44 = <code>ABCD</code>(0x100~0x103), 둘째는 44 46 47 48 = <code>DFGH</code>(0x103~0x106). 0x103의 <code>D</code>가 겹쳐 <b>ABCDFGH</b>. HappyCracking과 같은 원리다.</p></details>
+<details class="qa"><summary>10. <code>cmp $5,%eax</code> 다음에 <code>jg</code>가 뛰는 조건은? (EAX는 부호 있는 정수)</summary><p>AT&amp;T는 오른쪽이 기준이므로 <b>eax &gt; 5</b>. 플래그로는 ZF=0 그리고 SF=OF.</p></details>
+<details class="qa"><summary>11. <code>75 11</code>이 주소 0x1250에 있다. 뛰는 목적지는?</summary><p>명령어 길이가 2이므로 다음 주소 0x1252 + 0x11 = <b>0x1263</b>.</p></details>
+<details class="qa"><summary>12. 설명 문제: <code>if (a == b)</code>가 CPU에서 실행되는 과정을 ALU, ZF, RIP를 넣어 세 문장으로 말해 보자.</summary><p>예시: ALU가 a에서 b를 빼되 결과값은 버린다. 결과가 0이면 ZF에 1을, 아니면 0을 적는다. 이어지는 조건 점프가 ZF를 보고 RIP에 목적지 또는 다음 명령어 주소를 넣어 갈 길을 정한다.</p></details></article>
+
+<div class="card"><h2>참고 자료와 남은 확인</h2>
+<h3>참고 자료</h3><ul><li><a href="https://man7.org/linux/man-pages/man2/syscall.2.html">syscall(2)</a> · 시스템 콜 레지스터 규약</li><li><a href="https://man7.org/linux/man-pages/man8/ld.so.8.html">ld.so(8)</a> · 라이브러리 검색 순서, cache, preload</li><li><a href="https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained/">Microsoft MSRC · Flame 충돌 공격 설명</a></li><li><a href="https://ir.cwi.nl/pub/22243/22243B.pdf">CWI · Flame의 MD5 선택 접두사 충돌 분석</a></li></ul>
+<h3>함께 볼 기존 노트</h3><ul><li><a href="questions.html#q-20261226-1">ELF 내부 4구조와 섹션 헤더 제거의 효과</a></li><li><a href="questions.html#q-20261227-1">readelf -S 화면으로 확인하는 ELF 핵심 개념</a></li><li><a href="questions.html#q-20261228-2">ELF 21~26강 핵심 정리</a></li><li><a href="questions.html#q-20261228-3">ELF 27~29강 핵심 정리</a></li></ul>
+<h3>확보하지 못한 원자료</h3><ul><li>강의 스크린샷 원본과 강의 회차·제목</li><li>소장님과 ChatGPT의 대화 원문. 답변의 표현이 당시 대화와 다를 수 있다.</li><li>강의에서 분석한 HappyCracking 실행 파일. 확보하면 R8의 주소와 명령어를 실제 화면과 대조할 수 있다.</li><li>소장님이 직접 실행한 명령의 기록. 그래서 이 교재는 소장님의 실습을 "완료"로 적지 않았다.</li></ul></div>
+</main><script>const entries=[...document.querySelectorAll('.study-entry')],search=document.getElementById('search');let tag='';function filter(){const q=search.value.trim().toLowerCase();let n=0;entries.forEach(e=>{const ok=(!tag||e.dataset.tags.split(' ').includes(tag)||[...e.querySelectorAll('[data-key]')].some(b=>b.dataset.key===tag))&&(!q||e.textContent.toLowerCase().includes(q));e.hidden=!ok;if(ok)n++});document.getElementById('count').textContent=n+'개 단원';document.querySelectorAll('.keyword').forEach(b=>b.classList.toggle('selected',b.dataset.key===tag))}document.querySelectorAll('.keyword').forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.key?'':b.dataset.key;filter();window.scrollTo({top:0,behavior:'smooth'})}));search.addEventListener('input',filter);</script><script>(()=>{const play=document.getElementById('summary-play'),stop=document.getElementById('summary-stop'),status=document.getElementById('summary-status');if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){play.disabled=true;stop.disabled=true;status.textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.';return}const synth=window.speechSynthesis;let active=null;play.addEventListener('click',()=>{synth.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('summary-text').textContent);active=u;u.lang='ko-KR';u.rate=Number(document.getElementById('summary-rate').value);const v=synth.getVoices().find(v=>v.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;u.onstart=()=>{if(active===u)status.textContent='재생 중'};u.onend=()=>{if(active===u)status.textContent='재생 완료'};u.onerror=()=>{if(active===u)status.textContent='음성 재생 실패: 기기의 한국어 음성 설정을 확인하세요.'};synth.speak(u)});stop.addEventListener('click',()=>{active=null;synth.cancel();status.textContent='정지됨'});window.addEventListener('pagehide',()=>synth.cancel())})();</script><script>(()=>{const c=document.getElementById("count");if(!c)return;const fix=()=>{const vis=[...document.querySelectorAll(".study-entry")].filter(e=>!e.hidden);const n=vis.filter(e=>!e.classList.contains("supplement")).length,m=vis.length-n;const t=n+"개 단원"+(m?" · 보충 "+m:"");if(c.textContent!==t)c.textContent=t};new MutationObserver(fix).observe(c,{childList:true,characterData:true,subtree:true});fix()})();</script><script>(()=>{document.querySelectorAll('article.study-entry').forEach(article=>{const row=document.createElement('div');row.className='copy-study-row';const btn=document.createElement('button');btn.type='button';btn.className='copy-study-btn';btn.textContent='📋 이 단원 전체 복사';row.append(btn);article.append(row);btn.addEventListener('click',async()=>{const clone=article.cloneNode(true);clone.querySelectorAll('button,.copy-study-row,script,style').forEach(e=>e.remove());clone.querySelectorAll('details').forEach(d=>d.open=true);const text=clone.textContent;const holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:800px;white-space:normal';holder.append(clone);document.body.append(holder);const content=clone.innerText.trim()||text.trim();holder.remove();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(content)}else{const ta=document.createElement('textarea');ta.value=content;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(ta);ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('copy')}btn.textContent='✓ 복사 완료'}catch(e){btn.textContent='복사 실패 · 다시 시도'}setTimeout(()=>{btn.textContent='📋 이 단원 전체 복사'},2200)})})})();</script></body></html>
