@@ -2,6 +2,17 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2027-01-01 17:40 · 로컬이 디버거 동적 분석 허용(RULES 제39장) + binary_lab `debug` 실배포 (Claude, 소장님 17:09~17:10 지시)
+- **지시:** "1,3,4 해서 반영, 2번은 그냥 자유롭게 반영. 5는 창 띄워서 하는거 로컬이가 할 방법 찾아봐." / "규약이나 규칙까지 반영하고 안티랑 챗지피티한테 알려둬." / "반영하고 로컬이가 할 수 있는건 하게 만들어둬."
+- **어디까지:**
+  1. 정본: `office/RULES.md` 제39장 신설(격리 실행 · GDB 명령 자유 · 해시 허용목록 · 60초/최대 180초·출력 20KB·기록 · GUI 디버거는 cdb/x64dbg 자동화+Windows Sandbox 이후 · 제3자 시스템 공격 금지 유지), 기존 "실행 금지" 줄에 제39장 예외 표기. PC `D:\RootGames\로컬이_규약.md` v3.8 제8장 추가(백업 `.bak_20270101_dynamic_debug`).
+  2. 로컬이 도구: binary_lab에 `action=debug` 추가. 허용목록(`D:\RootGames\binary_lab\dynamic_allowlist.txt`, sha256)에 있는 Linux ELF만, WSL Ubuntu-24.04 안에서 임시 폴더 복사 → `unshare -r -n -m`(네트워크 lo만, /mnt는 tmpfs로 가림) → `gdb -nx -batch`. shell/python/pipe/source/target/attach/dump 등 탈출 명령과 system()/exec*() 호출 차단. 기록 `D:\RootGames\binary_lab\_dynamic_log.jsonl`.
+  3. 게이트웨이(로컬 전용 코드, GitHub 미게시) 3개 파일 교체·프롬프트 한 줄 수정, 백업 `*.bak_20270101_dynamic_debug`. 17:31 재시작(사전 공지, 소장님 채팅 종료 후).
+- **증거(실측):** 큐 `live_dyn_check_20270101_b` — 실배포 모듈로 sample_alpha에 "test" 입력 시 strcmp 상대값 "rootlab2027", sample_bravo에 "AAAA" 입력 시 복호화된 키 "ColdMango" 확인. `tdyn_selftest_20270101_b` — 격리 확인(/mnt 항목 0, lo만, 외부망 없음), 차단 명령 2종 거부, 허용목록 밖 해시 거부.
+- **다음 할 일:** (1) 소장님이 휴대폰 로컬이로 실제 debug 요청 1회 확인, (2) 창 띄우는 디버거(5번): x64dbg 폴더에 `headless.exe` 있음 / WinDbg 콘솔판 cdb 없음(공식 Windows SDK Debugging Tools 설치 필요) / Windows Sandbox 기능 켜기는 소장님(관리자+재부팅) / x64dbg Automate 플러그인은 비공식 → 안전선 ⑤ 승인 필요, (3) RootSandbox에는 gdb 없음(현재는 Ubuntu-24.04 + unshare 격리로 대체), (4) `rootlab_tools.py` 사용 팁 1줄은 다음 게이트웨이 재시작 때 반영됨.
+- **파일 위치:** `office/RULES.md` 제39장, PC `D:\RootGames\binary_lab\`, `D:\RootGames\localai_lab\bintest_20270101\`.
+- **되돌리는 법:** 게이트웨이 `*.bak_20270101_dynamic_debug` 3개 복원 후 재시작, 이 커밋 revert, 허용목록 파일을 비우면 debug 즉시 전부 거부.
+
 ## 2026-12-30 01:31 · 학습노트 "리눅스 바이너리 분석과 리버스 엔지니어링 기초" 등록 (Claude, 소장님 01:18 지시)
 - **어디까지:** 12-29 저녁~12-30 새벽 학습 범위를 한 페이지 교재로 작성해 `study/index.html`의 실습 교재 목록과 전체 검색에 연결. 10개 단원 + 소장님 질문 10개 Q&A + 복습 문제 12개. 기존 노트 페이지는 수정하지 않음.
 - **증거:** 예제(hello.s, crackme.c, 해시, dd 카빙, strace, mmap/mprotect, GDB 플래그)는 Claude가 클라우드 Ubuntu 24.04에서 직접 만들어 실행. 소장님·강의의 실습 결과가 아님을 본문에 표시. 데스크탑 큐·GPU 미사용, 실제 악성 표본 미사용.
