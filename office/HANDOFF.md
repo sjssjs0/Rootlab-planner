@@ -2,6 +2,12 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2027-01-02 09:07 · 로컬이 답변 규칙·자습 기록 목록·글꼴 (Claude, 소장님 08:53 지시)
+- **어디까지:** (1) `gateway2.py` CHAT_CAPABILITIES에 3줄 추가(쉬운 설명·결론 먼저, 표 3칸 이하, 코드·명령어·어셈블리·에러 원문 유지) — 정적 프리픽스 유지. (2) 새 도구 없이 `library_tool.py` `experience_search`에 `mode=study_log` 확장: 경험DB·study_state(+results/logs)·library.sqlite(verified_3party/pdf)·드라이브 학습검수\대기 4곳 읽기 전용, 분류(독서/일반/심화)·합격(pass/fail/pending)·날짜 필터, 결과 5200자 이내. free_mode는 같은 도구를 자동 상속. self_capabilities 한 줄 추가. (3) Open WebUI `frontend/static/custom.css` + `static/fonts/`(Pretendard 동적 분할 woff2, D2Coding woff2) — 시작할 때 STATIC_DIR 최상위 파일이 지워지고 frontend/static에서 다시 복사되므로 원본 쪽에 둠.
+- **증거:** 자체 시험 잡 study_selftest_20270102_c(138건 읽음, 필터 4종 정상, 무검열판 상속 True), 09:05 재시작, gate_check_20270102: 글꼴·CSS 200 응답, `upgrade_gate.py` 5/5 ALL PASS.
+- **백업:** `gateway2.py`·`library_tool.py`·`self_capabilities.py` `.bak_20270102_study_style`, `custom.css.bak_20270102_font`.
+- **다음 할 일:** 소장님 휴대폰 실사용 확인(자습 질문, 글꼴). Open WebUI 업데이트 시 frontend/static의 custom.css·fonts가 덮일 수 있으니 재적용.
+
 ## 2027-01-01 22:50 · RULES 제41장 신설 — 연구용 PC 펌웨어 분기 점검 (Claude, 소장님 22:49 "반영")
 - **어디까지:** 분기마다 BIOS·펌웨어 새 버전 확인, 보안 패치는 즉시 알림, 플래시는 소장님 직접. Claude 정기 작업(1·4·7·10월 1일 20:17 KST) 생성.
 - **다음 할 일:** 2단계 메인보드(라이젠 5 5600 + B550 예정)로 바뀌면 제41장 대상 목록 갱신.
