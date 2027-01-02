@@ -2,6 +2,12 @@
 
 사용량 한도 등으로 다른 AI가 이어받을 때 보는 파일이다. 새 항목에는 **어디까지 / 다음 할 일 / 파일 위치 / 통과 기준 / 증거(로그·커밋) / 되돌리는 법**을 남긴다. 기존 항목을 보존하고 위에 새 항목을 추가한다. 적용되지 않는 항목은 사유와 함께 표시한다.
 
+## 2027-01-02 13:55 · 자습 실습장 수리 + 채점 사실 검수 (Claude, 소장님 13:41 지시)
+- **어디까지:** `D:\RootLab\strata_coder\deep_physics_runner.py`(백업 `.bak_20270102_harness`): CFD 압력 측정 수리(`postProcess -func`·surfaceFieldValue가 이 OpenFOAM 1912 빌드에서 "sha1" FATAL로 죽어 dP가 늘 None이었음 → 기록된 p 필드에서 입구 인접 셀 평균 읽기, wsl bash -lc의 `$` 변수 깨짐 피함), CFD 합격 기준에 "두 속도 모두 |dP| 측정 + |dP(12)|>|dP(4)|" 추가, FEA 같은 입력 두 번 풀어 `repeat_identical` 확인 후 합격, 고정값 `rounds_used: 2` → 1. 새 `grade_audit.py`: 드릴 풀이 돌연변이 검출률·빈 풀이 통과 여부, 심화 보고서 측정값·재현성(읽기 전용, 결과 `D:\RootGames\localai_lab\grade_audit\`).
+- **증거:** 경험DB 안 쓰는 건식 실행(harness_test_20270102_c): FEA 합격·재현 동일, CFD dP 4 m/s −2.80 / 12 m/s −25.69 (비 9.17 ≈ U² 이론 9). 채점 검수: 14개 드릴 모두 빈 풀이는 걸러냄, 돌연변이 검출률 18~96%(대부분 20~60%).
+- **중요 발견:** 심화 자습은 로컬이(LLM)가 푸는 게 아니라 설계·조건이 코드에 고정된 스크립트다(LLM 호출 없음). 12-29 불합격 3건은 01:37 스크립트 수정 전 실행분.
+- **다음 할 일:** 소장님 결정 대기 — 심화 주제는 로컬이가 고르게 재설계, 문제 난이도·채점 기준 정정 절차. 재자습(경험DB 기록)은 보류.
+
 ## 2027-01-02 09:07 · 로컬이 답변 규칙·자습 기록 목록·글꼴 (Claude, 소장님 08:53 지시)
 - **어디까지:** (1) `gateway2.py` CHAT_CAPABILITIES에 3줄 추가(쉬운 설명·결론 먼저, 표 3칸 이하, 코드·명령어·어셈블리·에러 원문 유지) — 정적 프리픽스 유지. (2) 새 도구 없이 `library_tool.py` `experience_search`에 `mode=study_log` 확장: 경험DB·study_state(+results/logs)·library.sqlite(verified_3party/pdf)·드라이브 학습검수\대기 4곳 읽기 전용, 분류(독서/일반/심화)·합격(pass/fail/pending)·날짜 필터, 결과 5200자 이내. free_mode는 같은 도구를 자동 상속. self_capabilities 한 줄 추가. (3) Open WebUI `frontend/static/custom.css` + `static/fonts/`(Pretendard 동적 분할 woff2, D2Coding woff2) — 시작할 때 STATIC_DIR 최상위 파일이 지워지고 frontend/static에서 다시 복사되므로 원본 쪽에 둠.
 - **증거:** 자체 시험 잡 study_selftest_20270102_c(138건 읽음, 필터 4종 정상, 무검열판 상속 True), 09:05 재시작, gate_check_20270102: 글꼴·CSS 200 응답, `upgrade_gate.py` 5/5 ALL PASS.
